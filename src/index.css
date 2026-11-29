@@ -65,6 +65,61 @@ body:has(dialog[open]) {
   background: linear-gradient(135deg, #f0c65c 0%, #dca433 52%, #ad7618 100%);
 }
 
+/* Global 0.3s button & CTA hover animation and transition */
+button:not(:disabled),
+.btn-hover {
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  button:not(:disabled):not(.book-spine-item):not(.dock-app-btn):hover,
+  .btn-hover:hover {
+    transform: translateY(-2px);
+  }
+}
+
+button:not(:disabled):active,
+.btn-hover:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 3D iPhone Hero Showcase Transforms */
+.hero-phone-stage {
+  perspective: 1400px;
+}
+
+.hero-phone-left {
+  transform: rotateX(8deg) rotateY(18deg);
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-phone-left:hover {
+  transform: rotateX(3deg) rotateY(8deg) translateY(-8px);
+}
+
+.hero-phone-center {
+  transform: rotateX(6deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-phone-center:hover {
+  transform: rotateX(0deg) rotateY(0deg) translateY(-8px);
+}
+
+.hero-phone-right {
+  transform: rotateX(8deg) rotateY(-18deg);
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-phone-right:hover {
+  transform: rotateX(3deg) rotateY(-8deg) translateY(-8px);
+}
+
 /* Marqo-inspired Hero atmosphere using Brand Charcoal (#1A1A1A) + Metallic Gold (#D49A2A) */
 .marqo-hero-surface {
   background:
@@ -167,10 +222,37 @@ body:has(dialog[open]) {
   background: #ffffff;
   color: #1a1a1a;
   width: min(940px, calc(100% - 28px));
-  max-height: min(840px, 90dvh);
-  overflow: auto;
+  max-height: min(820px, 90dvh);
+  overflow: hidden;
   overscroll-behavior: contain;
   box-shadow: 0 28px 90px rgba(26, 26, 26, 0.35);
+}
+
+.reader-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 154, 42, 0.55) transparent;
+}
+
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(212, 154, 42, 0.45);
+  border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 154, 42, 0.75);
 }
 
 .reader-dialog::backdrop {

@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
+import { useLanguage } from '../lib/language';
 
 type Props = {
   english: readonly string[];
@@ -29,38 +30,11 @@ export default function BilingualCopy({
   skipEnglish = 0,
   skipArabic = 0,
 }: Props) {
-  const [language, setLanguage] = useState<'en' | 'ar'>('en');
+  const { language, isArabic } = useLanguage();
   const id = useId();
-  const isArabic = language === 'ar';
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
-      <div
-        className="inline-flex w-fit rounded-full border border-[#e5decb] bg-[#faf8f3] p-1"
-        role="group"
-        aria-label={`Reading language: ${englishTitle}`}
-      >
-        {(['en', 'ar'] as const).map((code) => (
-          <button
-            key={code}
-            type="button"
-            aria-pressed={language === code}
-            aria-controls={id}
-            onClick={() => setLanguage(code)}
-            lang={code}
-            className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
-              language === code
-                ? code === 'ar'
-                  ? 'bg-gold-metallic text-charcoal'
-                  : 'bg-charcoal text-white'
-                : 'text-neutral-600 hover:text-charcoal'
-            }`}
-          >
-            {code === 'en' ? 'English' : 'العربية'}
-          </button>
-        ))}
-      </div>
-
       <div
         id={id}
         lang={language}

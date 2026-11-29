@@ -14,23 +14,25 @@ import {
 import { DirectImage } from './lib_proxy';
 import { SpeechBubbleMark } from './BrandMark';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
+import { useLanguage } from '../lib/language';
 
 type DockWindow = 'all' | 'news' | 'articles' | 'books' | 'awards' | 'notes' | 'photos';
 
 const dockApps: {
   id: DockWindow;
   label: string;
+  labelAr: string;
   color: string;
   textColor: string;
   icon: typeof FolderOpen;
 }[] = [
-  { id: 'all', label: 'All Archive', color: '#E8B948', textColor: '#1A1A1A', icon: FolderOpen },
-  { id: 'news', label: 'News', color: '#D49A2A', textColor: '#FFFFFF', icon: Newspaper },
-  { id: 'articles', label: 'Articles', color: '#1A1A1A', textColor: '#E8B948', icon: FileText },
-  { id: 'books', label: 'Books', color: '#9E6B14', textColor: '#FFFFFF', icon: BookOpen },
-  { id: 'awards', label: 'Awards', color: '#27241E', textColor: '#E8B948', icon: AwardIcon },
-  { id: 'notes', label: 'Founder Notes', color: '#F6E6B4', textColor: '#1A1A1A', icon: StickyNote },
-  { id: 'photos', label: 'Photos', color: '#383024', textColor: '#FFFFFF', icon: ImageIcon },
+  { id: 'all', label: 'All Archive', labelAr: 'كل الأرشيف', color: '#E8B948', textColor: '#1A1A1A', icon: FolderOpen },
+  { id: 'news', label: 'News', labelAr: 'الأخبار', color: '#D49A2A', textColor: '#FFFFFF', icon: Newspaper },
+  { id: 'articles', label: 'Articles', labelAr: 'المقالات', color: '#1A1A1A', textColor: '#E8B948', icon: FileText },
+  { id: 'books', label: 'Books', labelAr: 'الكتب', color: '#9E6B14', textColor: '#FFFFFF', icon: BookOpen },
+  { id: 'awards', label: 'Awards', labelAr: 'الجوائز', color: '#27241E', textColor: '#E8B948', icon: AwardIcon },
+  { id: 'notes', label: 'Founder Notes', labelAr: 'ملاحظات المؤسسة', color: '#F6E6B4', textColor: '#1A1A1A', icon: StickyNote },
+  { id: 'photos', label: 'Photos', labelAr: 'الصور', color: '#383024', textColor: '#FFFFFF', icon: ImageIcon },
 ];
 
 export function DockArchive({
@@ -44,6 +46,7 @@ export function DockArchive({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const { isArabic, t } = useLanguage();
 
   const allItems = useMemo(() => {
     return [
@@ -114,15 +117,17 @@ export function DockArchive({
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-[660px]">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-              Interactive DB Workspace · Dock Experience
+              {t('Interactive DB Workspace · Dock Experience', 'مساحة العمل التفاعلية · تجربة الأرشيف')}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
-              Explore the Live Editorial Desktop.
+              {t('Explore the Live Editorial Desktop.', 'استكشف سطح المكتب التحريري المباشر.')}
             </h2>
           </div>
           <p className="max-w-[400px] text-sm leading-relaxed text-neutral-600 sm:text-base">
-            Browse real-time Articles, News, Books, Categories, and Awards synced straight from the
-            Influencers Planet database inside a macOS-inspired Dock workspace.
+            {t(
+              'Browse real-time Articles, News, Books, Categories, and Awards synced straight from the Influencers Planet database inside a macOS-inspired Dock workspace.',
+              'تصفح المقالات والأخبار والكتب والتصنيفات والجوائز المحدثة مباشرة من قاعدة بيانات كوكب المؤثرين.'
+            )}
           </p>
         </div>
 
@@ -250,15 +255,18 @@ export function DockArchive({
                   <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
                   <span className="h-3 w-3 rounded-full bg-[#28c840]" />
                   <span className="ml-2 font-display text-xs font-bold text-charcoal">
-                    {dockApps.find((d) => d.id === activeWin)?.label ?? 'All Archive'}
+                    {(() => {
+                      const found = dockApps.find((d) => d.id === activeWin);
+                      return found ? t(found.label, found.labelAr) : t('All Archive', 'كل الأرشيف');
+                    })()}
                   </span>
                 </div>
                 <span className="text-[11px] font-medium text-neutral-500">
                   {activeWin === 'photos'
-                    ? `${photoItems.length} gallery items`
+                    ? t(`${photoItems.length} gallery items`, `${photoItems.length} صورة`)
                     : activeWin === 'notes'
-                      ? 'Founder Brief'
-                      : `${tableRows.length} records`}
+                      ? t('Founder Brief', 'نبذة المؤسسة')
+                      : t(`${tableRows.length} records`, `${tableRows.length} سجل`)}
                 </span>
               </div>
 
@@ -427,7 +435,9 @@ export function DockArchive({
                             >
                               <span className="col-span-7 flex items-center gap-2 pr-2 font-semibold text-charcoal">
                                 <Sparkles size={12} className="shrink-0 text-gold-dark" />
-                                <span className="truncate">{row.title}</span>
+                                <span className="truncate">
+                                  {isArabic && row.titleAr ? row.titleAr : row.title}
+                                </span>
                               </span>
                               <span className="col-span-3 text-[11px] text-neutral-500">
                                 {dateLabel(row.date) || 'Archive'}
@@ -488,8 +498,8 @@ export function DockArchive({
                   <button
                     key={app.id}
                     type="button"
-                    title={app.label}
-                    aria-label={app.label}
+                    title={t(app.label, app.labelAr)}
+                    aria-label={t(app.label, app.labelAr)}
                     aria-pressed={isSelected}
                     onClick={() => {
                       setActiveWin(app.id);
@@ -498,7 +508,7 @@ export function DockArchive({
                     className="dock-app-btn group relative flex flex-col items-center"
                   >
                     <span className="pointer-events-none -top-8 absolute hidden rounded-lg bg-charcoal px-2 py-0.5 text-[10px] font-semibold text-white shadow group-hover:block whitespace-nowrap">
-                      {app.label}
+                      {t(app.label, app.labelAr)}
                     </span>
                     <span
                       className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-[14px] shadow-md"

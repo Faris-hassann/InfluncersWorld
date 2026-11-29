@@ -1,20 +1,27 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Globe2, Mail, MapPin } from 'lucide-react';
 import { api } from '../lib/api';
+import { useLanguage } from '../lib/language';
 
-const topics = ['Articles and analysis', 'Podcasts and events', 'Books and excerpts'];
+const topics = [
+  { en: 'Articles and analysis', ar: 'المقالات والتحليلات' },
+  { en: 'Podcasts and events', ar: 'البودكاست والفعاليات' },
+  { en: 'Books and excerpts', ar: 'الكتب والمقتطفات' },
+];
+
 const purposes = [
-  'Speaking invitation',
-  'Media inquiry',
-  'Communication consulting',
-  'Workshop or training',
-  'Books and publishing',
-  'Other inquiry',
+  { en: 'Speaking invitation', ar: 'دعوة للتحدث' },
+  { en: 'Media inquiry', ar: 'استفسار إعلامي' },
+  { en: 'Communication consulting', ar: 'استشارات اتصال' },
+  { en: 'Workshop or training', ar: 'ورشة عمل أو تدريب' },
+  { en: 'Books and publishing', ar: 'الكتب والنشر' },
+  { en: 'Other inquiry', ar: 'استفسار آخر' },
 ];
 
 function InquiryForm({ join = false }: { join?: boolean }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
+  const { t } = useLanguage();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,7 +49,10 @@ function InquiryForm({ join = false }: { join?: boolean }) {
       form.reset();
       setState('sent');
     } else {
-      setError(result.message || 'Your request could not be sent. Please try again.');
+      setError(
+        result.message ||
+          t('Your request could not be sent. Please try again.', 'تعذر إرسال طلبك. يرجى المحاولة مرة أخرى.')
+      );
       setState('error');
     }
   };
@@ -54,7 +64,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
   return (
     <form
       onSubmit={handleSubmit}
-      aria-label={join ? 'Join our Planet' : 'Contact Influencers Planet'}
+      aria-label={join ? t('Join our Planet', 'انضم إلى كوكبنا') : t('Contact Influencers Planet', 'تواصل مع كوكب المؤثرين')}
       className={`rounded-3xl p-6 sm:p-8 ${
         join
           ? 'border border-white/15 bg-white/5 text-white backdrop-blur-md'
@@ -63,19 +73,19 @@ function InquiryForm({ join = false }: { join?: boolean }) {
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-bold">
-          First name
+          {t('First name', 'الاسم الأول')}
           <input name="firstName" autoComplete="given-name" required maxLength={100} className={inputClass} />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
-          Last name
+          {t('Last name', 'اسم العائلة')}
           <input name="lastName" autoComplete="family-name" required maxLength={100} className={inputClass} />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
-          Email address
+          {t('Email address', 'البريد الإلكتروني')}
           <input name="email" type="email" autoComplete="email" required maxLength={254} className={inputClass} />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
-          Phone number
+          {t('Phone number', 'رقم الهاتف')}
           <input
             name="phoneNumber"
             type="tel"
@@ -92,16 +102,16 @@ function InquiryForm({ join = false }: { join?: boolean }) {
       {join ? (
         <fieldset className="mt-5">
           <legend className="text-xs font-bold text-gold-light">
-            What would you like to hear about?
+            {t('What would you like to hear about?', 'ما الموضوعات التي تهمك؟')}
           </legend>
           <div className="mt-2.5 flex flex-wrap gap-3">
             {topics.map((topic) => (
               <label
-                key={topic}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-neutral-200 hover:border-gold-light/50"
+                key={topic.en}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-neutral-200 transition-colors duration-300 hover:border-gold-light/50"
               >
-                <input type="checkbox" name="interests" value={topic} className="accent-gold" />
-                {topic}
+                <input type="checkbox" name="interests" value={topic.en} className="accent-gold" />
+                {t(topic.en, topic.ar)}
               </label>
             ))}
           </div>
@@ -109,17 +119,17 @@ function InquiryForm({ join = false }: { join?: boolean }) {
       ) : (
         <div className="mt-4 space-y-4">
           <label className="grid gap-1.5 text-xs font-bold">
-            Purpose of inquiry
+            {t('Purpose of inquiry', 'غرض التواصل')}
             <select name="purpose" className={inputClass}>
               {purposes.map((purpose) => (
-                <option key={purpose} value={purpose}>
-                  {purpose}
+                <option key={purpose.en} value={purpose.en}>
+                  {t(purpose.en, purpose.ar)}
                 </option>
               ))}
             </select>
           </label>
           <label className="grid gap-1.5 text-xs font-bold">
-            Your message
+            {t('Your message', 'رسالتك')}
             <textarea name="message" required rows={4} maxLength={9700} className={inputClass} />
           </label>
         </div>
@@ -129,11 +139,15 @@ function InquiryForm({ join = false }: { join?: boolean }) {
         <button
           type="submit"
           disabled={state === 'sending'}
-          className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold transition-transform hover:-translate-y-0.5 disabled:opacity-60 ${
-            join ? 'bg-gold-metallic text-charcoal shadow-gold-glow' : 'bg-charcoal text-white'
+          className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold disabled:opacity-60 ${
+            join ? 'bg-gold-metallic text-charcoal shadow-gold-glow' : 'bg-charcoal text-white hover:bg-neutral-800'
           }`}
         >
-          {state === 'sending' ? 'Sending…' : join ? 'Join our Planet' : 'Send inquiry'}
+          {state === 'sending'
+            ? t('Sending…', 'جارٍ الإرسال…')
+            : join
+              ? t('Join our Planet', 'انضم إلى كوكبنا')
+              : t('Send inquiry', 'إرسال الاستفسار')}
           <ArrowRight size={14} />
         </button>
 
@@ -153,8 +167,8 @@ function InquiryForm({ join = false }: { join?: boolean }) {
         >
           {state === 'sent'
             ? join
-              ? 'Your request to join Influencers Planet has been received.'
-              : 'Your inquiry has been received. Thank you.'
+              ? t('Your request to join Influencers Planet has been received.', 'تم استلام طلب انضمامك إلى كوكب المؤثرين بنجاح.')
+              : t('Your inquiry has been received. Thank you.', 'تم استلام رسالتك بنجاح. شكراً لتواصلك.')
             : state === 'error'
               ? error
               : ''}
@@ -165,6 +179,8 @@ function InquiryForm({ join = false }: { join?: boolean }) {
 }
 
 export function CommunitySections() {
+  const { t } = useLanguage();
+
   return (
     <>
       {/* JOIN OUR PLANET (Marqo-style Dark Rounded CTA Banner) */}
@@ -180,14 +196,16 @@ export function CommunitySections() {
                 <Globe2 size={24} />
               </span>
               <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold-light">
-                Join our Planet
+                {t('Join our Planet', 'انضم إلى كوكبنا')}
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-                Stay in the Orbit of Influence.
+                {t('Stay in the Orbit of Influence.', 'ابقَ في مدار التأثير.')}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
-                Receive new essays, book releases, podcast episodes, and event invitations directly
-                from Dr. Germien Amer’s editorial desk.
+                {t(
+                  'Receive new essays, book releases, podcast episodes, and event invitations directly from Dr. Germien Amer’s editorial desk.',
+                  'احصل على أحدث المقالات وإصدارات الكتب وحلقات البودكاست ودعوات الفعاليات مباشرة من مكتب د. جرمين عامر التحريري.'
+                )}
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -202,21 +220,25 @@ export function CommunitySections() {
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6 grid gap-10 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-              Contact us
+              {t('Contact us', 'تواصل معنا')}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
-              Let’s Start a Conversation.
+              {t('Let’s Start a Conversation.', 'لنبدأ حواراً مثمراً.')}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-neutral-600 sm:text-base">
-              Get in touch for keynote speaking, media commentary, corporate communication
-              consulting, training workshops, or book inquiries.
+              {t(
+                'Get in touch for keynote speaking, media commentary, corporate communication consulting, training workshops, or book inquiries.',
+                'تواصل معنا لدعوات التحدث الرئيسية، أو التصريحات الإعلامية، أو استشارات الاتصال المؤسسي، أو الورش التدريبية، أو الاستفسار عن الكتب.'
+              )}
             </p>
 
             <dl className="mt-8 space-y-5 border-t border-[#eae4d7] pt-6">
               <div className="flex items-start gap-3.5">
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
-                  <dt className="text-sm font-bold text-charcoal">Media &amp; Speaking</dt>
+                  <dt className="text-sm font-bold text-charcoal">
+                    {t('Media & Speaking', 'الإعلام والندوات')}
+                  </dt>
                   <dd className="text-sm text-neutral-600">
                     <a href="mailto:contact@influencersplanet.com" className="hover:underline">
                       contact@influencersplanet.com
@@ -227,7 +249,9 @@ export function CommunitySections() {
               <div className="flex items-start gap-3.5">
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
-                  <dt className="text-sm font-bold text-charcoal">General &amp; Books</dt>
+                  <dt className="text-sm font-bold text-charcoal">
+                    {t('General & Books', 'الاستفسارات العامة والكتب')}
+                  </dt>
                   <dd className="text-sm text-neutral-600">
                     <a href="mailto:info@influencersplanet.com" className="hover:underline">
                       info@influencersplanet.com
@@ -238,8 +262,12 @@ export function CommunitySections() {
               <div className="flex items-start gap-3.5">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
-                  <dt className="text-sm font-bold text-charcoal">Based in Cairo</dt>
-                  <dd className="text-sm text-neutral-600">Available in Arabic and English</dd>
+                  <dt className="text-sm font-bold text-charcoal">
+                    {t('Based in Cairo', 'المقر في القاهرة')}
+                  </dt>
+                  <dd className="text-sm text-neutral-600">
+                    {t('Available in Arabic and English', 'متاح باللغتين العربية والإنجليزية')}
+                  </dd>
                 </div>
               </div>
             </dl>

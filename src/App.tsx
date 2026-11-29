@@ -10,11 +10,13 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ReadingDialog } from './components/ReadingDialog';
 import { useEditions, type ReadingItem } from './lib/editions';
+import { LanguageProvider, useLanguage } from './lib/language';
 
-export default function App({ pathname = '/' }: { pathname?: string }) {
+function AppShell({ pathname = '/' }: { pathname?: string }) {
   const [currentPath, setCurrentPath] = useState(pathname);
   const editions = useEditions();
   const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     setCurrentPath(window.location.pathname);
@@ -67,7 +69,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
       >
-        Skip to content
+        {t('Skip to content', 'تخطي إلى المحتوى')}
       </a>
 
       <Navbar founder={isFounder} onNavigate={handleNavigate} />
@@ -95,5 +97,13 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
 
       {activeItem && <ReadingDialog item={activeItem} close={() => setActiveItem(null)} />}
     </>
+  );
+}
+
+export default function App({ pathname = '/' }: { pathname?: string }) {
+  return (
+    <LanguageProvider>
+      <AppShell pathname={pathname} />
+    </LanguageProvider>
   );
 }

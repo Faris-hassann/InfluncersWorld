@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Calendar, ExternalLink, Mail, Play, X } from 'lucide-react';
 import { DirectImage } from './lib_proxy';
 import { dateLabel, textParagraphs, videoUrl, type ReadingItem } from '../lib/editions';
+import { useLanguage } from '../lib/language';
 
 export function ReadingDialog({ item, close }: { item: ReadingItem; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
-  const [arabic, setArabic] = useState(false);
+  const { isArabic, t } = useLanguage();
   const [activeImage, setActiveImage] = useState<string | undefined>(item.image);
 
   useEffect(() => {
-    setArabic(false);
     setActiveImage(item.image || item.images?.[0]);
   }, [item]);
 
@@ -34,8 +34,9 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
   };
 
   const hasArabic = Boolean(item.descriptionAr && item.descriptionAr.trim().length > 0);
+  const showArabic = isArabic && hasArabic;
   const paragraphs = textParagraphs(
-    arabic && hasArabic ? item.descriptionAr! : item.description
+    showArabic ? item.descriptionAr! : item.description
   );
   const video = videoUrl(item.video);
   const gallery = item.images?.length ? item.images : item.image ? [item.image] : [];
@@ -62,7 +63,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
         }
       }}
     >
-      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#ece5d7] bg-white/95 px-5 py-3.5 backdrop-blur-md">
+      <div className="shrink-0 z-20 flex items-center justify-between border-b border-[#ece5d7] bg-white/95 px-5 py-3.5 backdrop-blur-md">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-ink">
           <BookOpen size={14} />
           <span>{item.category || item.kind}</span>
@@ -78,56 +79,26 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
         </div>
         <button
           type="button"
-          aria-label="Close details"
+          aria-label={t('Close details', 'إغلاق التفاصيل')}
           onClick={dismiss}
           autoFocus
-          className="grid h-9 w-9 place-items-center rounded-full border border-[#e5decb] bg-[#faf8f3] text-charcoal transition-colors hover:bg-charcoal hover:text-white"
+          className="grid h-9 w-9 place-items-center rounded-full border border-[#e5decb] bg-[#faf8f3] text-charcoal transition-all duration-300 hover:bg-charcoal hover:text-white"
         >
           <X size={18} />
         </button>
       </div>
 
-      <div className="grid md:grid-cols-12">
+      <div className="flex-1 min-h-0 overflow-y-auto modal-scroll overscroll-contain grid md:grid-cols-12 md:overflow-hidden">
         {/* Content Column */}
-        <article className="md:col-span-7 p-6 sm:p-8 lg:p-10">
-          {hasArabic && (
-            <div
-              className="mb-5 inline-flex rounded-full border border-[#e5decb] bg-[#faf8f3] p-1"
-              role="group"
-              aria-label="Reading language"
-            >
-              <button
-                type="button"
-                aria-pressed={!arabic}
-                onClick={() => setArabic(false)}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
-                  !arabic ? 'bg-charcoal text-white' : 'text-neutral-600 hover:text-charcoal'
-                }`}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                lang="ar"
-                aria-pressed={arabic}
-                onClick={() => setArabic(true)}
-                className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
-                  arabic ? 'bg-gold-metallic text-charcoal' : 'text-neutral-600 hover:text-charcoal'
-                }`}
-              >
-                العربية
-              </button>
-            </div>
-          )}
-
-          <div lang={arabic ? 'ar' : 'en'} dir={arabic ? 'rtl' : 'ltr'}>
+        <article className="md:col-span-7 md:h-full md:overflow-y-auto modal-scroll p-6 sm:p-8 lg:p-10">
+          <div lang={showArabic ? 'ar' : 'en'} dir={showArabic ? 'rtl' : 'ltr'}>
             <h2
               id="reader-title"
               className="font-display text-2xl font-bold leading-tight tracking-tight text-charcoal sm:text-3xl"
             >
-              {arabic ? item.titleAr || item.title : item.title}
+              {isArabic ? item.titleAr || item.title : item.title}
             </h2>
-            {!arabic && item.titleAr && (
+            {!isArabic && item.titleAr && (
               <p lang="ar" dir="rtl" className="mt-2 text-base font-semibold text-gold-ink">
                 {item.titleAr}
               </p>
@@ -149,10 +120,10 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
                   'mailto:info@influencersplanet.com?subject=' +
                   encodeURIComponent('Book inquiry: ' + item.title)
                 }
-                className="inline-flex items-center gap-2 rounded-full bg-gold-metallic px-5 py-2.5 text-xs font-bold text-charcoal shadow-sm transition-transform hover:-translate-y-0.5"
+                className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-5 py-2.5 text-xs font-bold text-charcoal shadow-sm"
               >
                 <Mail size={14} />
-                Request a copy
+                {t('Request a copy', 'اطلب نسخة')}
               </a>
             )}
             {video && (
@@ -160,10 +131,12 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
                 href={video}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-neutral-800"
+                className="btn-hover inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
               >
                 <Play size={14} />
-                {item.kind === 'Podcast' ? 'Watch on YouTube' : 'Watch related video'}
+                {item.kind === 'Podcast'
+                  ? t('Watch on YouTube', 'شاهد على يوتيوب')
+                  : t('Watch related video', 'شاهد الفيديو')}
                 <ExternalLink size={12} />
               </a>
             )}
@@ -172,7 +145,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
 
         {/* Image / Cover Column */}
         {gallery.length > 0 && (
-          <div className="md:col-span-5 border-t md:border-t-0 md:border-l border-[#ece5d7] bg-[#faf8f3] p-6 sm:p-8 flex flex-col items-center justify-start gap-4">
+          <div className="md:col-span-5 md:h-full md:overflow-y-auto modal-scroll border-t md:border-t-0 md:border-l border-[#ece5d7] bg-[#faf8f3] p-6 sm:p-8 flex flex-col items-center justify-start gap-4">
             <div className="w-full overflow-hidden rounded-2xl border border-[#e5decb] bg-white p-2 shadow-md">
               <DirectImage
                 src={activeImage || gallery[0]}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { staticBookItems, type ReadingItem } from '../lib/editions';
+import { useLanguage } from '../lib/language';
 
 const spinePalettes = [
   { bg: '#B83B1D', text: '#FFFFFF', accent: '#F5D68A', issue: 'Ed. 08', freq: '2027' },
@@ -14,9 +15,11 @@ const spinePalettes = [
 ];
 
 function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
+  const { isArabic, t } = useLanguage();
   const trackRef = useRef<HTMLDivElement>(null);
   const offsetRef = useRef(0);
   const isHoveredRef = useRef(false);
+  const pointerDownRef = useRef(false);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartOffsetRef = useRef(0);
@@ -49,18 +52,27 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    isDraggingRef.current = true;
-    setDragging(true);
+    pointerDownRef.current = true;
+    isDraggingRef.current = false;
     dragStartXRef.current = e.clientX;
     dragStartOffsetRef.current = offsetRef.current;
     movedDistanceRef.current = 0;
-    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDraggingRef.current || !trackRef.current) return;
+    if (!pointerDownRef.current || !trackRef.current) return;
     const dx = e.clientX - dragStartXRef.current;
     movedDistanceRef.current = Math.max(movedDistanceRef.current, Math.abs(dx));
+    if (!isDraggingRef.current && movedDistanceRef.current > 6) {
+      isDraggingRef.current = true;
+      setDragging(true);
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unavailable
+      }
+    }
+    if (!isDraggingRef.current) return;
     const singleSetWidth = trackRef.current.scrollWidth / 3;
     let next = dragStartOffsetRef.current - dx;
     if (singleSetWidth > 0) {
@@ -72,6 +84,7 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
   };
 
   const handlePointerUp = () => {
+    pointerDownRef.current = false;
     isDraggingRef.current = false;
     setDragging(false);
   };
@@ -80,8 +93,8 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
     <div className="spine-shelf-cabinet mt-16 overflow-hidden rounded-[28px] border border-gold/25 py-8 shadow-2xl">
       {/* Top serif italic prompts matching the user's attached reference */}
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 pb-6 text-xs sm:text-sm font-serif italic text-neutral-300">
-        <span>Pull a book from the shelf</span>
-        <span>Hover to slow it down, drag to browse</span>
+        <span>{t('Pull a book from the shelf', 'اسحب كتاباً من الرف')}</span>
+        <span>{t('Hover to slow it down, drag to browse', 'مرر المؤشر للإبطاء، اسحب للتصفح')}</span>
       </div>
 
       <div
@@ -107,8 +120,9 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
         >
           {duplicatedBooks.map((book, idx) => {
             const palette = spinePalettes[idx % spinePalettes.length];
+            const displayTitle = isArabic && book.titleAr ? book.titleAr : book.title;
             const shortTitle =
-              book.title.length > 32 ? book.title.slice(0, 30) + '…' : book.title;
+              displayTitle.length > 32 ? displayTitle.slice(0, 30) + '…' : displayTitle;
             return (
               <button
                 key={`${book.id ?? idx}-${idx}`}
@@ -116,7 +130,7 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
                 onClick={() => {
                   if (movedDistanceRef.current < 8) onSelect(book);
                 }}
-                aria-label={`Open ${book.title}`}
+                aria-label={t(`Open ${book.title}`, `فتح ${book.titleAr || book.title}`)}
                 className="book-spine-item flex h-[340px] sm:h-[380px] w-[72px] sm:w-[82px] shrink-0 flex-col items-center justify-between px-2 py-5 text-center focus-visible:outline-gold-light"
                 style={{
                   backgroundColor: palette.bg,
@@ -152,6 +166,8 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
 }
 
 export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }) {
+  const { isArabic, t } = useLanguage();
+
   return (
     <section id="books" className="bg-[#141311] py-20 sm:py-28 text-white">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
@@ -160,16 +176,27 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
           <div className="max-w-[660px]">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-light">
               <BookOpen size={13} />
-              Books by Dr. Germien Amer
+              {t('Books by Dr. Germien Amer', 'مؤلفات د. جرمين عامر')}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
-              Eight Books Defining the{' '}
-              <span className="text-gold-metallic">Influence Era.</span>
+              {isArabic ? (
+                <>
+                  ثمانية كتب ترسم ملامح{' '}
+                  <span className="text-gold-metallic">عصر التأثير.</span>
+                </>
+              ) : (
+                <>
+                  Eight Books Defining the{' '}
+                  <span className="text-gold-metallic">Influence Era.</span>
+                </>
+              )}
             </h2>
           </div>
           <p className="max-w-[420px] text-sm leading-relaxed text-neutral-300 sm:text-base">
-            Showcased at the Cairo International Book Fair in Arabic, English, and Braille. Click
-            any book cover or pull a spine from the shelf to read its full overview.
+            {t(
+              'Showcased at the Cairo International Book Fair in Arabic, English, and Braille. Click any book cover or pull a spine from the shelf to read its full overview.',
+              'عُرضت في معرض القاهرة الدولي للكتاب بالعربية والإنجليزية وبطريقة برايل. انقر على أي غلاف أو اسحب كتاباً من الرف لقراءة الملخص الكامل.'
+            )}
           </p>
         </div>
 
@@ -178,18 +205,22 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
           {staticBookItems.map((book, idx) => {
             const year = book.date ? new Date(book.date).getUTCFullYear() : 2026;
             const editionTag =
-              book.id === 7 ? 'English Edition' : book.id === 6 ? 'Arabic Edition' : `Edition · ${year}`;
+              book.id === 7
+                ? t('English Edition', 'الطبعة الإنجليزية')
+                : book.id === 6
+                  ? t('Arabic Edition', 'الطبعة العربية')
+                  : t(`Edition · ${year}`, `إصدار · ${year}`);
             return (
               <button
                 key={book.id ?? idx}
                 type="button"
                 onClick={() => onRead(book)}
-                className="group flex flex-col text-left rounded-3xl border border-white/10 bg-[#1e1c18] p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_20px_45px_rgba(212,154,42,0.16)]"
+                className="group flex flex-col text-start rounded-3xl border border-white/10 bg-[#1e1c18] p-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/50 hover:shadow-[0_20px_45px_rgba(212,154,42,0.16)]"
               >
                 <div className="relative w-full overflow-hidden rounded-2xl bg-[#12110f] aspect-[5/7]">
                   <img
                     src={book.image}
-                    alt={book.title}
+                    alt={isArabic && book.titleAr ? book.titleAr : book.title}
                     loading="lazy"
                     width="450"
                     height="630"
@@ -203,9 +234,9 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
                 <div className="mt-3.5 flex flex-1 flex-col justify-between px-1 pb-1">
                   <div>
                     <h3 className="font-display text-sm sm:text-base font-semibold leading-snug text-white group-hover:text-gold-light transition-colors line-clamp-2">
-                      {book.title}
+                      {isArabic && book.titleAr ? book.titleAr : book.title}
                     </h3>
-                    {book.titleAr && (
+                    {!isArabic && book.titleAr && (
                       <p
                         lang="ar"
                         dir="rtl"
@@ -214,9 +245,18 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
                         {book.titleAr}
                       </p>
                     )}
+                    {isArabic && (
+                      <p
+                        lang="en"
+                        dir="ltr"
+                        className="mt-1 text-xs text-neutral-400 line-clamp-1"
+                      >
+                        {book.title}
+                      </p>
+                    )}
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-gold-light">
-                    Open book content
+                    {t('Open book content', 'اقرأ محتوى الكتاب')}
                     <ArrowUpRight
                       size={13}
                       className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

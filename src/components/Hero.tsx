@@ -1,25 +1,73 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight, Award, BookOpen, Mic2, Newspaper, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Mic2, Newspaper, Sparkles, TrendingUp, Wifi } from 'lucide-react';
 import { SpeechBubbleMark } from './BrandMark';
+import { useLanguage } from '../lib/language';
 
 const featuredAcross = [
-  'Cairo Business Radio',
-  'Cairo International Book Fair',
-  'Al-Ahram',
-  'The United Bank',
-  'Scopus Indexed Research',
-  'Leaders Platform',
+  { en: 'Cairo Business Radio', ar: 'راديو بيزنس القاهرة' },
+  { en: 'Cairo International Book Fair', ar: 'معرض القاهرة الدولي للكتاب' },
+  { en: 'Al-Ahram', ar: 'الأهرام' },
+  { en: 'The United Bank', ar: 'المصرف المتحد' },
+  { en: 'Scopus Indexed Research', ar: 'أبحاث مفهرسة في سكوبس' },
+  { en: 'Leaders Platform', ar: 'منصة القادة' },
 ];
+
+const heroPhones = [
+  {
+    href: '/#news',
+    image: '/assets/germien-amer-book-signing.jpg',
+    altEn: 'Dr. Germien Amer signing her eighth book agreement',
+    altAr: 'د. جرمين عامر توقع عقد كتابها الثامن',
+    badgeEn: 'Eighth Book',
+    badgeAr: 'الكتاب الثامن',
+    titleEn: 'The Architects of Media Influence',
+    titleAr: 'مهندسو التأثير الإعلامي',
+    subtitleEn: 'Published Agreement · Oct 2026',
+    subtitleAr: 'اتفاقية النشر · أكتوبر ٢٠٢٦',
+    icon: Newspaper,
+    center: false,
+  },
+  {
+    href: '/founder/',
+    image: '/assets/germien-amer-portrait.jpg',
+    altEn: 'Dr. Germien Amer at the Cairo International Book Fair',
+    altAr: 'د. جرمين عامر في معرض القاهرة الدولي للكتاب',
+    badgeEn: 'Founder Profile',
+    badgeAr: 'ملف المؤسسة',
+    titleEn: 'Dr. Germien Amer',
+    titleAr: 'د. جرمين عامر',
+    subtitleEn: 'PhD Mass Communication · Author',
+    subtitleAr: 'دكتوراه في الإعلام · كاتبة وباحثة',
+    icon: Sparkles,
+    center: true,
+  },
+  {
+    href: '/#events',
+    image: '/assets/germien-amer-leaders-award.jpg',
+    altEn: 'Dr. Germien Amer receiving Leaders Platform award',
+    altAr: 'د. جرمين عامر تتسلم جائزة منصة القادة',
+    badgeEn: 'Recognition',
+    badgeAr: 'التكريمات',
+    titleEn: 'Inspirers of Change & G100',
+    titleAr: 'ملهمو التغيير و G100',
+    subtitleEn: 'Leaders Platform · Global Honour',
+    subtitleAr: 'منصة القادة · تكريم دولي',
+    icon: Award,
+    center: false,
+  },
+] as const;
 
 export function Hero({
   onNavigate,
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
+  const { isArabic, t } = useLanguage();
+
   return (
     <section id="top" className="relative -mt-20 overflow-hidden bg-white">
       {/* Marqo-inspired Dark-to-White Atmospheric Canvas in Brand Charcoal & Metallic Gold */}
-      <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-16 sm:pb-24">
+      <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
         {/* Subtle planet horizon texture */}
         <div
           aria-hidden="true"
@@ -33,23 +81,29 @@ export function Hero({
           }}
         />
 
-        {/* Floating Tilted Glassmorphic Cards (Marqo signature visual framing) */}
+        {/* Floating Tilted Glassmorphic Cards */}
         <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
           <div className="hidden lg:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>Published Books</span>
+              <span>{t('Published Books', 'الكتب المنشورة')}</span>
               <BookOpen size={14} />
             </div>
-            <p className="mt-2 font-display text-3xl font-bold tracking-tight">8 Titles</p>
-            <p className="mt-1 text-xs text-neutral-300">Arabic, English &amp; Braille editions</p>
+            <p className="mt-2 font-display text-3xl font-bold tracking-tight">
+              {t('8 Titles', '٨ إصدارات')}
+            </p>
+            <p className="mt-1 text-xs text-neutral-300">
+              {t('Arabic, English & Braille editions', 'إصدارات بالعربية والإنجليزية وبرايل')}
+            </p>
           </div>
 
           <div className="hidden lg:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>Thought Leadership</span>
+              <span>{t('Thought Leadership', 'القيادة الفكرية')}</span>
               <TrendingUp size={14} />
             </div>
-            <p className="mt-2 font-display text-3xl font-bold tracking-tight">100+ Articles</p>
+            <p className="mt-2 font-display text-3xl font-bold tracking-tight">
+              {t('100+ Articles', '+١٠٠ مقال')}
+            </p>
             <div className="mt-2 flex items-end gap-1.5 h-7">
               {[42, 68, 54, 86, 72, 95, 88].map((h, i) => (
                 <span
@@ -66,22 +120,29 @@ export function Hero({
               <Mic2 size={14} />
               <span>#Influencers_Planet</span>
             </div>
-            <p className="mt-1.5 text-sm font-semibold">2 Seasons · Cairo Business Radio</p>
-            <p className="mt-0.5 text-xs text-neutral-400">Digital trust &amp; creator economy</p>
+            <p className="mt-1.5 text-sm font-semibold">
+              {t('2 Seasons · Cairo Business Radio', 'موسمان · راديو بيزنس القاهرة')}
+            </p>
+            <p className="mt-0.5 text-xs text-neutral-400">
+              {t('Digital trust & creator economy', 'الثقة الرقمية واقتصاد صناع المحتوى')}
+            </p>
           </div>
 
           <div className="hidden xl:block absolute right-6 top-64 rotate-3 animate-hero-float rounded-2xl border border-white/15 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
             <div className="flex items-center gap-2 text-xs font-semibold text-gold-light">
               <Award size={14} />
-              <span>Global Recognition</span>
+              <span>{t('Global Recognition', 'تقدير دولي')}</span>
             </div>
-            <p className="mt-1.5 text-sm font-semibold">25+ Years in Media</p>
-            <p className="mt-0.5 text-xs text-neutral-400">G100 · Leaders Platform 2024</p>
+            <p className="mt-1.5 text-sm font-semibold">
+              {t('25+ Years in Media', '+٢٥ عاماً في الإعلام')}
+            </p>
+            <p className="mt-0.5 text-xs text-neutral-400">
+              {t('G100 · Leaders Platform 2024', 'G100 · منصة القادة ٢٠٢٤')}
+            </p>
           </div>
 
           {/* Center Hero Copy */}
-          <div className="relative z-10 mx-auto max-w-[820px] text-center">
-            {/* Proof / Action Pill like Marqo */}
+          <div className="pointer-events-auto relative z-10 mx-auto max-w-[820px] text-center">
             <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold-light/30 bg-charcoal/75 px-3 py-1.5 text-xs text-neutral-200 shadow-lg backdrop-blur-md">
               <span className="flex -space-x-2">
                 <img
@@ -94,133 +155,193 @@ export function Hero({
                 </span>
               </span>
               <span className="font-medium">
-                Founded by <strong className="text-white">Dr. Germien Amer</strong> · Bilingual Platform
+                {isArabic ? (
+                  <>
+                    تأسيس <strong className="text-white">د. جرمين عامر</strong>
+                  </>
+                ) : (
+                  <>
+                    Founded by <strong className="text-white">Dr. Germien Amer</strong>
+                  </>
+                )}
               </span>
               <a
                 href="/#join"
                 onClick={(e) => onNavigate('/#join', e)}
-                className="inline-flex items-center gap-1 rounded-full bg-gold-metallic px-3 py-1 font-bold text-charcoal transition-transform hover:scale-[1.03]"
+                className="btn-hover inline-flex items-center gap-1 rounded-full bg-gold-metallic px-3 py-1 font-bold text-charcoal"
               >
-                Join our Planet
+                {t('Join our Planet', 'انضم إلى كوكبنا')}
                 <ArrowRight size={12} />
               </a>
             </div>
 
             <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[68px] lg:leading-[1.05]">
-              Where{' '}
-              <span className="font-script text-[1.22em] font-normal text-gold-metallic px-1">
-                Influencers
-              </span>
-              <br />
-              Shape Real Power.
+              {isArabic ? (
+                <>
+                  حيث يصنع{' '}
+                  <span className="text-gold-metallic px-1">المؤثرون</span>
+                  <br />
+                  قوة التأثير الحقيقية.
+                </>
+              ) : (
+                <>
+                  Where{' '}
+                  <span className="font-script text-[1.22em] font-normal text-gold-metallic px-1">
+                    Influencers
+                  </span>
+                  <br />
+                  Shape Real Power.
+                </>
+              )}
             </h1>
 
             <p className="mx-auto mt-6 max-w-[56ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
-              An editorial, research, and media ecosystem exploring how creators, technology,
-              artificial intelligence, and communication ethics reshape public opinion.
+              {t(
+                'An editorial, research, and media ecosystem exploring how creators, technology, artificial intelligence, and communication ethics reshape public opinion.',
+                'منظومة معرفية وبحثية وإعلامية تستكشف كيف يعيد صناع المحتوى والتكنولوجيا والذكاء الاصطناعي وأخلاقيات الاتصال تشكيل الرأي العام.'
+              )}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="/#books"
                 onClick={(e) => onNavigate('/#books', e)}
-                className="inline-flex items-center gap-2 rounded-full bg-gold-metallic px-7 py-3.5 text-sm font-bold text-charcoal shadow-gold-glow transition-transform hover:-translate-y-0.5"
+                className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light hover:shadow-[0_12px_32px_rgba(232,185,72,0.3)]"
               >
-                Explore the Books
-                <BookOpen size={16} />
+                <span>{t('Explore the Books', 'استكشف الكتب')}</span>
+                <BookOpen size={16} className="transition-transform duration-300 group-hover:scale-110" />
               </a>
               <a
                 href="/founder/"
                 onClick={(e) => onNavigate('/founder/', e)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
               >
-                Meet the Founder
-                <ArrowRight size={16} />
+                <span>{t('Meet the Founder', 'تعرّف على المؤسسة')}</span>
+                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </div>
 
-          {/* Marqo-inspired 3-Panel Showcase Fan transitioning smoothly into White */}
-          <div className="relative z-10 mx-auto mt-14 grid max-w-[1040px] grid-cols-1 gap-4 sm:grid-cols-3 sm:items-end">
-            <a
-              href="/#news"
-              onClick={(e) => onNavigate('/#news', e)}
-              className="group relative overflow-hidden rounded-[26px] border border-white/20 bg-charcoal shadow-2xl sm:translate-y-4 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <img
-                src="/assets/germien-amer-book-signing.jpg"
-                alt="Dr. Germien Amer signing her eighth book agreement"
-                className="aspect-[4/4.3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-left text-white">
-                <span className="inline-flex items-center gap-1 rounded-full bg-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-charcoal">
-                  <Newspaper size={11} /> Eighth Book
-                </span>
-                <p className="mt-2 font-display text-base font-semibold leading-snug">
-                  The Architects of Media Influence
-                </p>
-              </div>
-            </a>
+          {/* Marqo-style 3 Wider 3D iPhone Mockups with Smooth Bottom Fade */}
+          <div
+            className="hero-phone-stage pointer-events-auto relative z-[1] mx-auto mt-14 flex h-[450px] max-w-[1200px] items-start justify-center gap-6 sm:h-[540px] sm:gap-8 md:h-[590px] md:gap-10 overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
+            }}
+          >
+            {heroPhones.map((phone, idx) => {
+              const Icon = phone.icon;
+              const tiltClass =
+                idx === 0
+                  ? 'hero-phone-left'
+                  : idx === 1
+                    ? 'hero-phone-center'
+                    : 'hero-phone-right';
+              return (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  onClick={(e) => onNavigate(phone.href, e)}
+                  className={`group relative shrink-0 ${tiltClass} ${
+                    phone.center
+                      ? 'w-[86vw] max-w-[320px] sm:w-[310px] md:w-[340px] h-[560px] sm:h-[620px] md:h-[650px]'
+                      : 'hidden sm:block w-[245px] md:w-[285px] h-[485px] md:h-[555px] mt-[40px]'
+                  }`}
+                >
+                  {/* Side Hardware Buttons */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[98px] h-7 w-[3px] rounded-l bg-white/25"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[138px] h-11 w-[3px] rounded-l bg-white/25"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[2.5px] top-[190px] h-11 w-[3px] rounded-l bg-white/25"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-[2.5px] top-[148px] h-16 w-[3px] rounded-r bg-white/25"
+                  />
 
-            <a
-              href="/founder/"
-              onClick={(e) => onNavigate('/founder/', e)}
-              className="group relative overflow-hidden rounded-[28px] border-2 border-gold-light/60 bg-charcoal shadow-[0_24px_60px_rgba(26,26,26,0.45)] transition-transform duration-300 hover:-translate-y-1.5"
-            >
-              <img
-                src="/assets/germien-amer-portrait.jpg"
-                alt="Dr. Germien Amer at the Cairo International Book Fair"
-                className="aspect-[4/4.6] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-left text-white">
-                <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-charcoal">
-                  <Sparkles size={11} className="text-gold-dark" /> Founder Profile
-                </span>
-                <p className="mt-2 font-display text-lg font-bold leading-snug">
-                  Dr. Germien Amer
-                </p>
-                <p className="text-xs text-neutral-300">PhD Mass Communication · Author &amp; Strategist</p>
-              </div>
-            </a>
+                  {/* iPhone Outer Titanium Bezel */}
+                  <div className="h-full w-full rounded-[46px] bg-gradient-to-b from-[#2c2b29] via-[#171615] to-[#111110] p-[9px] ring-1 ring-white/20">
+                    {/* Inner Screen */}
+                    <div className="relative h-full w-full overflow-hidden rounded-[38px] bg-charcoal">
+                      <img
+                        src={phone.image}
+                        alt={t(phone.altEn, phone.altAr)}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
 
-            <a
-              href="/#events"
-              onClick={(e) => onNavigate('/#events', e)}
-              className="group relative overflow-hidden rounded-[26px] border border-white/20 bg-charcoal shadow-2xl sm:translate-y-4 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <img
-                src="/assets/germien-amer-leaders-award.jpg"
-                alt="Dr. Germien Amer receiving Leaders Platform award"
-                className="aspect-[4/4.3] w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-left text-white">
-                <span className="inline-flex items-center gap-1 rounded-full bg-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-charcoal">
-                  <Award size={11} /> Recognition
-                </span>
-                <p className="mt-2 font-display text-base font-semibold leading-snug">
-                  Inspirers of Change &amp; G100
-                </p>
-              </div>
-            </a>
+                      {/* Top iOS Status Bar & Dynamic Island */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 pt-3 text-[11px] font-semibold text-white"
+                      >
+                        <span className="drop-shadow">9:41</span>
+                        <span className="h-[22px] w-[76px] rounded-full bg-black ring-1 ring-white/10" />
+                        <span className="flex items-center gap-1 drop-shadow">
+                          <Wifi size={11} />
+                          <span className="inline-block h-2.5 w-4 rounded-[3px] border border-white/80 p-[1px]">
+                            <span className="block h-full w-3/4 rounded-[1px] bg-white" />
+                          </span>
+                        </span>
+                      </div>
+
+                      {/* Screen Gradient & Caption */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-black/30" />
+                      <div className="absolute inset-x-0 bottom-[32%] sm:bottom-[36%] p-4 sm:p-5 text-start text-white">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                            phone.center
+                              ? 'bg-white text-charcoal'
+                              : 'bg-gold-metallic text-charcoal'
+                          }`}
+                        >
+                          <Icon size={10} />
+                          {t(phone.badgeEn, phone.badgeAr)}
+                        </span>
+                        <p className="mt-2 font-display text-sm sm:text-base font-bold leading-snug">
+                          {t(phone.titleEn, phone.titleAr)}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-neutral-200/90">
+                          {t(phone.subtitleEn, phone.subtitleAr)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
+
+        {/* Hero-to-White Fade Overlay (Layer 2 behind masked phones) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[236px]"
+          style={{
+            backgroundImage: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%)',
+          }}
+        />
       </div>
 
       {/* Featured & Recognized Strip on Pure White */}
       <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 border-b border-[#eae4d7]">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          Published, Broadcast &amp; Recognized Across
+          {t('Published, Broadcast & Recognized Across', 'منشور ومُذاع ومُكرّم عبر')}
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           {featuredAcross.map((org) => (
             <span
-              key={org}
+              key={org.en}
               className="font-display text-sm font-semibold tracking-tight text-neutral-700"
             >
-              {org}
+              {t(org.en, org.ar)}
             </span>
           ))}
         </div>
