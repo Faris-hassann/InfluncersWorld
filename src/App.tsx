@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
 import { BooksSection } from './components/BooksSection';
+import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
 import { DockArchive } from './components/DockArchive';
 import { EditorialSections } from './components/EditorialSections';
@@ -11,12 +12,20 @@ import { Navbar } from './components/Navbar';
 import { ReadingDialog } from './components/ReadingDialog';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { LanguageProvider, useLanguage } from './lib/language';
+import { getRouteSeo } from './lib/seo';
+
+const collectionRoutes: Record<string, CollectionKind> = {
+  '/articles': 'articles',
+  '/news': 'news',
+  '/podcasts': 'podcasts',
+  '/events': 'events',
+};
 
 function AppShell({ pathname = '/' }: { pathname?: string }) {
   const [currentPath, setCurrentPath] = useState(pathname);
   const editions = useEditions();
   const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
 
   useEffect(() => {
     setCurrentPath(window.location.pathname);
@@ -25,7 +34,27 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const isFounder = currentPath.replace(/\/$/, '') === '/founder';
+  const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+  const isFounder = normalizedPath === '/founder';
+  const collectionKind = collectionRoutes[normalizedPath];
+
+  // Sync per-route & per-language SEO metadata
+  useEffect(() => {
+    const seo = getRouteSeo(normalizedPath);
+    const title = isArabic ? seo.titleAr : seo.titleEn;
+    const description = isArabic ? seo.descriptionAr : seo.descriptionEn;
+    document.title = title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+  }, [normalizedPath, isArabic]);
 
   const handleNavigate = (href: string, event?: MouseEvent<HTMLAnchorElement>) => {
     if (!href.startsWith('/')) return;
@@ -36,10 +65,9 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
 
     const [pathPart, hashPart] = href.split('#');
     const targetPath = pathPart || '/';
-    const normalizedCurrent = currentPath.replace(/\/$/, '') || '/';
     const normalizedTarget = targetPath.replace(/\/$/, '') || '/';
 
-    if (normalizedCurrent !== normalizedTarget) {
+    if (normalizedPath !== normalizedTarget) {
       window.history.pushState({}, '', href);
       setCurrentPath(targetPath);
       if (hashPart) {
@@ -81,13 +109,24 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
             onRead={setActiveItem}
             onNavigate={handleNavigate}
           />
+        ) : collectionKind ? (
+          <CollectionPage
+            kind={collectionKind}
+            editions={editions}
+            onRead={setActiveItem}
+            onNavigate={handleNavigate}
+          />
         ) : (
           <>
             <Hero onNavigate={handleNavigate} />
             <AboutBento onNavigate={handleNavigate} />
             <BooksSection onRead={setActiveItem} />
             <DockArchive editions={editions} onRead={setActiveItem} />
-            <EditorialSections editions={editions} onRead={setActiveItem} />
+            <EditorialSections
+              editions={editions}
+              onRead={setActiveItem}
+              onNavigate={handleNavigate}
+            />
             <CommunitySections />
           </>
         )}

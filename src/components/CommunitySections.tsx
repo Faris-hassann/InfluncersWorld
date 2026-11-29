@@ -37,13 +37,14 @@ function InquiryForm({ join = false }: { join?: boolean }) {
 
     setState('sending');
     setError('');
-    const result = await api.submitContact({
+    const payload = {
       firstName: read('firstName'),
       lastName: read('lastName'),
       phoneNumber: read('phoneNumber'),
       email: read('email'),
       description,
-    });
+    };
+    const result = join ? await api.submitJoinPlanet(payload) : await api.submitContact(payload);
 
     if (result.ok) {
       form.reset();
@@ -74,15 +75,37 @@ function InquiryForm({ join = false }: { join?: boolean }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-bold">
           {t('First name', 'الاسم الأول')}
-          <input name="firstName" autoComplete="given-name" required maxLength={100} className={inputClass} />
+          <input
+            name="firstName"
+            autoComplete="given-name"
+            placeholder={t('e.g. Sarah', 'مثال: سارة')}
+            required
+            maxLength={100}
+            className={inputClass}
+          />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
           {t('Last name', 'اسم العائلة')}
-          <input name="lastName" autoComplete="family-name" required maxLength={100} className={inputClass} />
+          <input
+            name="lastName"
+            autoComplete="family-name"
+            placeholder={t('e.g. Hassan', 'مثال: حسن')}
+            required
+            maxLength={100}
+            className={inputClass}
+          />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
           {t('Email address', 'البريد الإلكتروني')}
-          <input name="email" type="email" autoComplete="email" required maxLength={254} className={inputClass} />
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder={t('name@example.com', 'name@example.com')}
+            required
+            maxLength={254}
+            className={inputClass}
+          />
         </label>
         <label className="grid gap-1.5 text-xs font-bold">
           {t('Phone number', 'رقم الهاتف')}
@@ -91,7 +114,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
             type="tel"
             autoComplete="tel"
             pattern={String.raw`[+0-9][0-9 .\(\)\-]{4,31}`}
-            placeholder="+20"
+            placeholder="+20 100 000 0000"
             required
             maxLength={32}
             className={inputClass}
@@ -130,7 +153,17 @@ function InquiryForm({ join = false }: { join?: boolean }) {
           </label>
           <label className="grid gap-1.5 text-xs font-bold">
             {t('Your message', 'رسالتك')}
-            <textarea name="message" required rows={4} maxLength={9700} className={inputClass} />
+            <textarea
+              name="message"
+              placeholder={t(
+                'Share your event details, inquiry topic, or how we can collaborate…',
+                'اكتب تفاصيل الفعالية أو موضوع الاستفسار أو كيفية التعاون…'
+              )}
+              required
+              rows={4}
+              maxLength={9700}
+              className={inputClass}
+            />
           </label>
         </div>
       )}

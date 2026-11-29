@@ -3,6 +3,7 @@ import { AudioLines, Award as AwardIcon, BookOpen, CalendarDays, ChevronLeft, Ch
 import { api, htmlToPlainText, type Article, type Award, type News, type Podcast } from '../lib/api';
 import { DirectImage } from '../lib/images';
 import { documents } from '../content/documents';
+import { useLanguage } from '../lib/language';
 import books from '../content/books.json';
 
 export type ReadingItem = {
@@ -231,7 +232,7 @@ function videoUrl(value?: string | null) {
 export function ReadingDialog({ item, close }: { item: ReadingItem; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
-  const [arabic, setArabic] = useState(false);
+  const { isArabic: arabic } = useLanguage();
   useEffect(() => {
     const element = dialog.current;
     if (!trigger.current && document.activeElement instanceof HTMLElement) trigger.current = document.activeElement;
@@ -255,10 +256,6 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
       <div className="reader-grid">
         <article className="reader-copy">
           <p className="section-label">{item.kind}{item.date ? ' · ' + dateLabel(item.date) : ''}</p>
-          {item.descriptionAr && <div className="languages" role="group" aria-label="Reading language">
-            <button type="button" aria-pressed={!arabic} onClick={() => setArabic(false)}>English</button>
-            <button type="button" lang="ar" aria-pressed={arabic} onClick={() => setArabic(true)}>العربية</button>
-          </div>}
           <div lang={arabic ? 'ar' : 'en'} dir={arabic ? 'rtl' : 'ltr'}>
             <h2 id="reader-title">{arabic ? item.titleAr || item.title : item.title}</h2>
             {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
   ArrowRight,
   AudioLines,
@@ -51,13 +51,13 @@ const faqs = [
 export function EditorialSections({
   editions,
   onRead,
+  onNavigate,
 }: {
   editions: Editions;
   onRead: (item: ReadingItem) => void;
+  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [showAllArticles, setShowAllArticles] = useState(false);
-  const [showAllNews, setShowAllNews] = useState(false);
   const { isArabic, t } = useLanguage();
 
   const filteredArticles =
@@ -67,9 +67,9 @@ export function EditorialSections({
           (art) => art.category?.toLowerCase() === selectedCategory.toLowerCase()
         );
 
-  const visibleArticles = showAllArticles ? filteredArticles : filteredArticles.slice(0, 6);
+  const visibleArticles = filteredArticles.slice(0, 6);
   const leadNews = editions.news[0];
-  const moreNews = showAllNews ? editions.news.slice(1) : editions.news.slice(1, 5);
+  const moreNews = editions.news.slice(1, 5);
 
   return (
     <>
@@ -181,19 +181,19 @@ export function EditorialSections({
             </p>
           )}
 
-          {filteredArticles.length > 6 && (
-            <div className="mt-10 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAllArticles((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal transition-all duration-300 hover:bg-charcoal hover:text-white"
-              >
-                {showAllArticles
-                  ? t('Show fewer articles', 'عرض مقالات أقل')
-                  : t(`View all ${filteredArticles.length} articles`, `عرض جميع المقالات (${filteredArticles.length})`)}
-              </button>
-            </div>
-          )}
+          <div className="mt-10 text-center">
+            <a
+              href="/articles/"
+              onClick={(e) => onNavigate('/articles/', e)}
+              className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
+            >
+              {t(
+                `View all articles (${filteredArticles.length})`,
+                `عرض جميع المقالات (${filteredArticles.length})`
+              )}
+              <ArrowRight size={14} />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -210,17 +210,14 @@ export function EditorialSections({
                 {t('Latest Dispatches & Press.', 'أحدث الأخبار والتغطيات الصحفية.')}
               </h2>
             </div>
-            {editions.news.length > 5 && (
-              <button
-                type="button"
-                onClick={() => setShowAllNews((v) => !v)}
-                className="self-start rounded-full border border-[#d7cebb] bg-white px-5 py-2.5 text-xs font-bold text-charcoal transition-all duration-300 hover:bg-[#faf8f3]"
-              >
-                {showAllNews
-                  ? t('Show fewer updates', 'عرض أخبار أقل')
-                  : t(`Show all ${editions.news.length} news`, `عرض كل الأخبار (${editions.news.length})`)}
-              </button>
-            )}
+            <a
+              href="/news/"
+              onClick={(e) => onNavigate('/news/', e)}
+              className="btn-hover self-start inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
+            >
+              {t(`View all news (${editions.news.length})`, `عرض كل الأخبار (${editions.news.length})`)}
+              <ArrowRight size={14} />
+            </a>
           </div>
 
           {/* Featured Lead Story */}
@@ -345,6 +342,14 @@ export function EditorialSections({
                   <Play size={14} />
                   {t('YouTube Channel', 'قناة يوتيوب')}
                 </a>
+                <a
+                  href="/podcasts/"
+                  onClick={(e) => onNavigate('/podcasts/', e)}
+                  className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold/40 bg-transparent px-5 py-3 text-xs font-bold text-gold-light hover:bg-gold-metallic hover:text-charcoal"
+                >
+                  {t('View all episodes', 'عرض جميع الحلقات')}
+                  <ArrowRight size={14} />
+                </a>
               </div>
             </div>
 
@@ -417,13 +422,23 @@ export function EditorialSections({
                   'من معرض القاهرة الدولي للكتاب إلى الندوات الجامعية وقمم الاتصال الدولية باللغتين العربية والإنجليزية.'
                 )}
               </p>
-              <a
-                href="#contact"
-                className="btn-hover mt-6 inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-bold text-white hover:bg-neutral-800"
-              >
-                {t('Invite Dr. Amer to Speak', 'ادعُ د. جرمين للتحدث')}
-                <ArrowRight size={14} />
-              </a>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#contact"
+                  className="btn-hover inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-bold text-white hover:bg-neutral-800"
+                >
+                  {t('Invite Dr. Amer to Speak', 'ادعُ د. جرمين للتحدث')}
+                  <ArrowRight size={14} />
+                </a>
+                <a
+                  href="/events/"
+                  onClick={(e) => onNavigate('/events/', e)}
+                  className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-3 text-xs font-bold text-charcoal hover:bg-[#faf8f3]"
+                >
+                  {t('View all events', 'عرض جميع الفعاليات')}
+                  <ArrowRight size={14} />
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-7 divide-y divide-[#e6dfd0] rounded-3xl border border-[#eae4d7] bg-white px-6 shadow-bento">

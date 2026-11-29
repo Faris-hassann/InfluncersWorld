@@ -155,6 +155,29 @@ export async function fetchCollection<T>(
   }
 }
 
+async function submitInquiry(
+  endpoint: 'contacts' | 'join-planet',
+  payload: ContactPayload
+): Promise<{ ok: boolean; message?: string }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/${endpoint}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok || res.status === 201) {
+      return { ok: true };
+    }
+    const data = await res.json().catch(() => ({}));
+    return { ok: false, message: data.message || 'Submission failed' };
+  } catch (err: any) {
+    return { ok: false, message: err?.message || 'Network error' };
+  }
+}
+
 export const api = {
   getBooks: () => fetchCollection<Book>('books', { sortBy: 'publishedOn', order: 'desc' }),
   getNews: () => fetchCollection<News>('news', { sortBy: 'publishedOn', order: 'desc' }),
@@ -170,24 +193,7 @@ export const api = {
   getTips: () => fetchCollection<Tip>('tips-and-tricks', { sortBy: 'publishedOn', order: 'desc' }),
   getCategories: () => fetchCollection<ArticleCategory>('article-categories', { sortBy: 'createdOn', order: 'asc' }),
 
-  submitContact: async (payload: ContactPayload): Promise<{ ok: boolean; message?: string }> => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/contacts`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok || res.status === 201) {
-        return { ok: true };
-      }
-      const data = await res.json().catch(() => ({}));
-      return { ok: false, message: data.message || 'Submission failed' };
-    } catch (err: any) {
-      return { ok: false, message: err?.message || 'Network error' };
-    }
-  },
+  submitContact: (payload: ContactPayload) => submitInquiry('contacts', payload),
+  submitJoinPlanet: (payload: ContactPayload) => submitInquiry('join-planet', payload),
 };
 
