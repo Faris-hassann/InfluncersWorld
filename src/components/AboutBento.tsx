@@ -1,0 +1,304 @@
+import { useState, type MouseEvent } from 'react';
+import {
+  ArrowRight,
+  BrainCircuit,
+  ChevronDown,
+  Globe2,
+  Languages,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from 'lucide-react';
+import BilingualCopy from './BilingualCopy';
+import { documents } from '../content/documents';
+
+const studioBriefs = [
+  {
+    id: 'credibility',
+    label: 'Credibility & Trust',
+    role: 'Influencers Communications',
+    prompt: 'How do brands and institutions evaluate an influencer beyond follower count?',
+    summary:
+      'Influencers Communications moves from vanity metrics to credibility engineering, audience alignment, and long-term reputation value.',
+    pillars: [
+      'Credibility & Authenticity Index',
+      'Audience Behaviour & Narrative Fit',
+      'Institutional Reputation Safeguards',
+    ],
+  },
+  {
+    id: 'ethics',
+    label: 'Code of Conduct',
+    role: 'Age-Segmented Standards',
+    prompt: 'What protects both audiences and child creators in the creator economy?',
+    summary:
+      'Dr. Germien Amer launched the region’s first age-segmented ethical and professional code of conduct for influencers, backed by a Child Influencer Protection Framework.',
+    pillars: [
+      'Mandatory Paid-Partnership Disclosure',
+      'Child Privacy & Financial Rights',
+      'Anti-Misinformation Accountability',
+    ],
+  },
+  {
+    id: 'cyber',
+    label: 'AI & Cyber Safety',
+    role: 'Digital Resilience',
+    prompt: 'How are AI-generated personas and cyber risks transforming digital influence?',
+    summary:
+      'Explored in Cyber Crime Theatre and Scopus-published research on Generation Alpha, connecting cybersecurity awareness with everyday social media literacy.',
+    pillars: [
+      'Virtual & AI-Generated Influencers',
+      'Generation Alpha Cyber Hygiene',
+      'Digital Identity & Fraud Prevention',
+    ],
+  },
+] as const;
+
+export function AboutBento({
+  onNavigate,
+}: {
+  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const [activeBrief, setActiveBrief] = useState<(typeof studioBriefs)[number]['id']>('credibility');
+  const currentBrief = studioBriefs.find((b) => b.id === activeBrief) ?? studioBriefs[0];
+
+  return (
+    <section id="about" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        {/* Marqo-style Bento Header */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-[660px]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
+              About us · Influencers Planet
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
+              Understanding How Influence Becomes Real-World Power.
+            </h2>
+          </div>
+          <div className="max-w-[400px]">
+            <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+              An independent bilingual knowledge &amp; media platform founded by Dr. Germien Amer,
+              bridging academic research, corporate communication, and digital culture.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href="/founder/"
+                onClick={(e) => onNavigate('/founder/', e)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-neutral-800"
+              >
+                Meet Dr. Germien Amer
+                <ArrowRight size={14} />
+              </a>
+              <a
+                href="/#books"
+                onClick={(e) => onNavigate('/#books', e)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-white px-5 py-2.5 text-xs font-bold text-charcoal transition-colors hover:bg-[#faf8f3]"
+              >
+                Browse 8 Books
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Marqo-style 2-Row Asymmetric Bento Grid on Pure White */}
+        <div className="mt-12 grid gap-5 md:grid-cols-6">
+          {/* Card 1: Influence Ecosystem */}
+          <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal text-gold-light">
+                <Globe2 size={18} />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
+                Beyond Follower Counts
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                Measuring credibility, narrative depth, and audience trust rather than fleeting likes.
+              </p>
+            </div>
+            <div className="mt-6 flex items-end gap-2 rounded-2xl border border-[#eae4d7] bg-white p-4 h-28">
+              {[38, 52, 64, 48, 76, 92, 84, 100].map((v, idx) => (
+                <div key={idx} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <div
+                    className={`w-full rounded-t-md ${
+                      idx >= 5 ? 'bg-gold-metallic' : 'bg-neutral-200'
+                    }`}
+                    style={{ height: `${v}%` }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 2: Multidisciplinary Integration */}
+          <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold-metallic text-charcoal">
+                <Users size={18} />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
+                Connected Disciplines
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                Where PR, strategic communication, psychology, AI, and digital law converge.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {[
+                'Public Relations',
+                'Digital Culture',
+                'AI Literacy',
+                'Media Ethics',
+                'Cybersecurity',
+                'Creator Economy',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-[#e5decb] bg-white px-3 py-1.5 text-xs font-semibold text-charcoal"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Card 3: Bilingual Knowledge Forecast */}
+          <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
+            <div>
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal text-gold-light">
+                <Languages size={18} />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
+                Bilingual Archive (EN / AR)
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
+                Books, articles, Braille editions, and radio broadcasts bridging Arab &amp; global media.
+              </p>
+            </div>
+            <div className="mt-6 grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">Publications</p>
+                <p className="mt-1 font-display text-2xl font-bold text-charcoal">7 + 1</p>
+                <p className="text-[11px] text-neutral-500">8th signed Oct 2026</p>
+              </div>
+              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">Research</p>
+                <p className="mt-1 font-display text-2xl font-bold text-charcoal">100+</p>
+                <p className="text-[11px] text-neutral-500">Articles &amp; 4 papers</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4 (Wide): Lume Stitches–inspired Editorial Studio */}
+          <div className="md:col-span-4 rounded-3xl border border-[#eae4d7] bg-white p-6 sm:p-7 shadow-bento">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efe9dc] pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-charcoal/20" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gold/60" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-gold" />
+                </span>
+                <span className="font-display text-xs font-bold uppercase tracking-wider text-neutral-500">
+                  Influencers Communications Studio
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Communication focus">
+                {studioBriefs.map((brief) => (
+                  <button
+                    key={brief.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeBrief === brief.id}
+                    onClick={() => setActiveBrief(brief.id)}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                      activeBrief === brief.id
+                        ? 'bg-charcoal text-white'
+                        : 'bg-[#f6f3ec] text-neutral-700 hover:bg-[#ede7d9]'
+                    }`}
+                  >
+                    {brief.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-5 grid gap-5 lg:grid-cols-5">
+              <div className="lg:col-span-3 flex flex-col justify-between rounded-2xl bg-[#faf8f3] p-5 border border-[#eee7d8]">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-3 py-1 text-[11px] font-semibold text-gold-light">
+                    <BrainCircuit size={12} /> {currentBrief.role}
+                  </span>
+                  <p className="mt-3 font-display text-base font-semibold text-charcoal">
+                    “{currentBrief.prompt}”
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+                    {currentBrief.summary}
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-2 flex flex-col justify-between rounded-2xl bg-charcoal p-5 text-white">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-gold-light">
+                  Framework Pillars
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {currentBrief.pillars.map((pillar) => (
+                    <li key={pillar} className="flex items-start gap-2 text-xs leading-snug text-neutral-200">
+                      <ShieldCheck size={15} className="shrink-0 text-gold-light mt-0.5" />
+                      <span>{pillar}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Card 5 (Founder Redirect Spotlight) */}
+          <a
+            href="/founder/"
+            onClick={(e) => onNavigate('/founder/', e)}
+            className="group md:col-span-2 relative overflow-hidden rounded-3xl bg-charcoal text-white shadow-bento min-h-[260px] flex items-end"
+          >
+            <img
+              src="/assets/germien-amer-portrait.jpg"
+              alt="Dr. Germien Amer"
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-transparent" />
+            <div className="relative z-10 p-6">
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold-metallic px-2.5 py-0.5 text-[11px] font-bold text-charcoal">
+                <Sparkles size={11} /> Founder Page
+              </span>
+              <h3 className="mt-2 font-display text-xl font-bold">Dr. Germien Amer</h3>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light underline underline-offset-4">
+                Open full biography &amp; credentials
+                <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+              </p>
+            </div>
+          </a>
+        </div>
+
+        {/* Expandable Full Mission & Vision Bilingual Reader */}
+        <details className="mt-8 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-5 sm:p-6 group">
+          <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-base font-semibold text-charcoal">
+            <span>Read our complete Mission &amp; Vision statement (English &amp; العربية)</span>
+            <ChevronDown
+              size={18}
+              className="shrink-0 text-gold-dark transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <div className="mt-6 border-t border-[#e7dfd0] pt-6">
+            <BilingualCopy
+              english={documents.missionEn}
+              arabic={documents.missionAr}
+              englishTitle="Our Mission"
+              arabicTitle="رسالتنا"
+              skipEnglish={1}
+              skipArabic={1}
+            />
+          </div>
+        </details>
+      </div>
+    </section>
+  );
+}

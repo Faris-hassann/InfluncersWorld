@@ -1,3 +1,115 @@
-import { FormEvent,useState } from 'react';
-const columns=[{title:'The Work',links:[['Biography','#founder'],['Books','#products'],['Articles & Columns','#news'],['Podcast & Talks','#lectures'],['Insights','#tips']]},{title:'Follow',links:[['LinkedIn','#contact'],['Instagram','#contact'],['YouTube','#contact'],['#Influencers_Planet Podcast','#lectures'],['X','#contact']]}];
-export default function Footer(){const[joined,setJoined]=useState(false);const submit=(e:FormEvent)=>{e.preventDefault();setJoined(true)};return <footer className="border-t-4 border-amber-500 bg-ink"><div className="container-page py-12"><div className="grid gap-10 border-b border-zinc-800 pb-12 md:grid-cols-2 lg:grid-cols-12"><div className="lg:col-span-4"><a href="#top" className="font-display text-xl font-extrabold text-white">Influencers<span className="text-amber-500">Planet</span> · Dr. Germien Amer</a><p className="mt-3 max-w-sm text-sm leading-[22.75px] text-zinc-400">Influencers Planet is a knowledge platform on influencer media, founded by Dr. Germien Amer, publishing books, research, a podcast and weekly content in Arabic and English.</p><p className="mt-4 eyebrow text-amber-500">Memberships</p><p className="text-sm text-zinc-400">General Union of Egyptian Writers · Arab Media Professionals Union</p></div>{columns.map(c=><nav key={c.title} className="lg:col-span-2" aria-label={c.title}><p className="eyebrow text-amber-500">{c.title}</p><ul className="mt-2 space-y-1">{c.links.map(([l,h])=><li key={l}><a href={h} className="text-sm text-zinc-300 hover:text-amber-500">{l}</a></li>)}</ul></nav>)}<form onSubmit={submit} className="rounded-3xl border-2 border-amber-500/40 bg-zinc-900 p-4 lg:col-span-4"><h3 className="font-display text-xl font-extrabold text-white">The Influencers Planet Dispatch</h3><p className="text-sm text-zinc-300">Weekly analysis on influence, AI and media literacy.</p><div className="mt-3 flex gap-2"><input required type="email" aria-label="Email address" placeholder="Your email address" className="min-w-0 flex-1 rounded-full border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm text-white"/><button className="btn-label rounded-full bg-amber-500 px-5">Subscribe</button></div>{joined&&<p className="mt-2 text-xs text-zinc-300">Thank you for subscribing.</p>}</form></div><div className="flex flex-col justify-between gap-3 pt-4 text-xs font-bold text-zinc-400 lg:flex-row"><p>© 2026 Dr. Germien Amer · Influencers Planet. All rights reserved. · Last updated October 18, 2026.</p><p><a href="#contact">Privacy Policy</a> · <a href="#contact">Press Kit</a> · <a href="#contact">Media Inquiries</a></p></div></div></footer>}
+import type { MouseEvent } from 'react';
+import { Mail, Radio } from 'lucide-react';
+import { BrandLogoBadge } from './BrandMark';
+
+const colExplore = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', href: '/#about' },
+  { label: 'Founder', href: '/founder/' },
+  { label: 'Join our Planet', href: '/#join' },
+  { label: 'Contact us', href: '/#contact' },
+];
+
+const colContent = [
+  { label: 'Books', href: '/#books' },
+  { label: 'Articles', href: '/#articles' },
+  { label: 'News', href: '/#news' },
+  { label: 'Podcast', href: '/#podcast' },
+  { label: 'Events', href: '/#events' },
+];
+
+export function Footer({
+  onNavigate,
+}: {
+  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  return (
+    <footer className="border-t border-[#eae4d7] bg-[#faf9f6] pt-16 pb-8 text-charcoal">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="grid gap-10 pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-4">
+            <a href="/" onClick={(e) => onNavigate('/', e)} className="inline-block">
+              <BrandLogoBadge size="lg" />
+            </a>
+            <p className="max-w-sm text-sm leading-relaxed text-neutral-600">
+              An independent bilingual platform founded by Dr. Germien Amer exploring digital
+              influence, responsible communication, AI literacy, and the creator economy.
+            </p>
+          </div>
+
+          <nav aria-label="Explore" className="lg:col-span-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">Explore</p>
+            <ul className="mt-4 space-y-2.5 text-sm font-medium text-neutral-700">
+              {colExplore.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => onNavigate(item.href, e)}
+                    className="hover:text-gold-dark transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Publications & Media" className="lg:col-span-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
+              Publishing
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm font-medium text-neutral-700">
+              {colContent.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => onNavigate(item.href, e)}
+                    className="hover:text-gold-dark transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">Connect</p>
+            <div className="mt-4 space-y-3 text-sm font-medium text-neutral-700">
+              <a
+                href="mailto:info@influencersplanet.com"
+                className="flex items-center gap-2 hover:text-gold-dark"
+              >
+                <Mail size={15} className="text-gold-dark" />
+                info@influencersplanet.com
+              </a>
+              <a
+                href="mailto:contact@influencersplanet.com"
+                className="flex items-center gap-2 hover:text-gold-dark"
+              >
+                <Mail size={15} className="text-gold-dark" />
+                contact@influencersplanet.com
+              </a>
+              <a
+                href="https://www.youtube.com/@GermienAmer"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 hover:text-gold-dark"
+              >
+                <Radio size={15} className="text-gold-dark" />
+                YouTube · @GermienAmer
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-3 border-t border-[#e5decb] pt-6 text-xs text-neutral-500 sm:flex-row">
+          <span>© 2026 Influencers Planet · Dr. Germien Amer. All rights reserved.</span>
+          <span lang="ar" dir="rtl" className="font-semibold text-gold-ink">
+            كوكب المؤثرين
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}
