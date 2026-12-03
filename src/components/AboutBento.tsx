@@ -113,11 +113,11 @@ export function AboutBento({
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
-                href="/founder/"
-                onClick={(e) => onNavigate('/founder/', e)}
+                href="/about/"
+                onClick={(e) => onNavigate('/about/', e)}
                 className="btn-hover inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
               >
-                {t('Meet Dr. Germien Amer', 'تعرّف على د. جرمين عامر')}
+                {t('View more', 'عرض المزيد')}
                 <ArrowRight size={14} />
               </a>
               <a
@@ -208,25 +208,25 @@ export function AboutBento({
               </p>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">
+              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gold-ink">
                   {t('Founded', 'التأسيس')}
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-charcoal">
+                <p className="mt-1 font-display text-base sm:text-lg font-bold leading-tight text-charcoal">
                   {t('Jan 2023', 'يناير ٢٠٢٣')}
                 </p>
-                <p className="text-[11px] text-neutral-500">
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">
                   {t('Influencer Media', 'إعلام المؤثرين')}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">
+              <div className="rounded-2xl border border-[#eae4d7] bg-white p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gold-ink">
                   {t('Aspiration', 'الهدف')}
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-charcoal">
+                <p className="mt-1 font-display text-base sm:text-lg font-bold leading-tight text-charcoal">
                   {t('Sustainable', 'مستدامة')}
                 </p>
-                <p className="text-[11px] text-neutral-500">
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">
                   {t('Credible & responsible', 'أكثر وعياً ومصداقية')}
                 </p>
               </div>

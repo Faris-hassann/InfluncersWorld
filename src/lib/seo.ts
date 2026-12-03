@@ -16,6 +16,15 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     descriptionAr:
       'كوكب المؤثرين منصة معرفية وإعلامية أسستها د. جرمين عامر لاستكشاف صناعة التأثير الرقمي واقتصاد صناع المحتوى والاتصال المسؤول.',
   },
+  '/about': {
+    path: '/about/',
+    titleEn: 'About Us | Influencer Planet — Overview, Objectives, Vision & Mission',
+    titleAr: 'من نحن | كوكب المؤثرين — الرؤية والرسالة والأهداف',
+    descriptionEn:
+      'Discover Influencer Planet: a specialized media communication and knowledge platform for the digital influence industry, its strategic objectives, vision, and mission.',
+    descriptionAr:
+      'تعرّف على منصة كوكب المؤثرين: أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي، وأهدافها الاستراتيجية ورؤيتها ورسالتها.',
+  },
   '/founder': {
     path: '/founder/',
     titleEn: 'Dr. Germien Amer | Founder of Influencers Planet',

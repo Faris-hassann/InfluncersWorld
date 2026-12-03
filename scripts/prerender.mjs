@@ -22,6 +22,13 @@ await writeFile(templatePath, renderPage(template, '/'), 'utf8');
 
 const subRoutes = [
   {
+    dir: 'about',
+    pathname: '/about/',
+    title: 'About Us | Influencer Planet — Overview, Objectives, Vision & Mission',
+    description:
+      'Discover Influencer Planet: a specialized media communication and knowledge platform for the digital influence industry, its strategic objectives, vision, and mission.',
+  },
+  {
     dir: 'founder',
     pathname: '/founder/',
     title: 'Dr. Germien Amer | Founder of Influencers Planet',

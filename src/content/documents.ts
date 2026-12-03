@@ -117,5 +117,41 @@ export const documents = {
     "وتوضح چرمين عامر أن \"كوكب المؤثرين\" لم يعد مجرد عالم إفتراضي، وإنما أصبح منظومة متكاملة ذات أبعاد إقتصادية وإجتماعية وأخلاقية، تتقاطع إستراتيجيا مع التشريعات والممارسات المهنية والتكنولوجية.",
     "فصناعة النفوذ لم تعد مسؤولية المؤثر وحده أو العلامة التجارية، وإنما يقف وراءه منظومة متكاملة من المهن والخبرات والأدوات التي تشارك في بناء الصورة، وإدارة السمعة، وتكوين الثقة، وتحويل التأثير إلى قيمة إقتصادية وإتصالية.",
     "وأوضحت أن الكتاب الجديد يمثل تطور إستراتيجي لمشروع \"كوكب المؤثرين\"، الذي إمتد ليشمل حتي الأن 7 كتب، وأكثر من 100 مقال، و4 أبحاث متخصصة منشورة في إصدارات علمية دولية، وأكثر من 120 تدوينة توعوية علي منصات التواصل الاجتماعي، إلى جانب 5 مبادرات تتضمن المحتوى الهادف، وميثاق شرف مهني وأخلاقي ومجتمعي للمؤثرين."
+  ],
+  "visionEn": [
+    "Our Vision",
+    "To become a leading knowledge and thought-leadership platform for Influencers Communications, shaping more conscious, credible, ethical, and innovative influencers ecosystem.",
+    "Influencer Planet aims to understand and document the evolving world of digital influence, where creators, audiences, brands, institutions, and technology meet, for future responsible contribution in the digital era."
+  ],
+  "visionAr": [
+    "رؤيتنا",
+    "أن نصبح المنصة الرائدة للمعرفة والريادة الفكرية في مجال إعلام المؤثرين والإتصال الجماهيري، بما يساهم في تشكيل منظومة أكثر وعي ومصداقية وأخلاقية وإبتكارية للمؤثرين.",
+    "وذلك من خلال فهم وتوثيق معايير للتأثير الرقمي، عند إلتقاء صُنّاع المحتوى والجمهور والعلامات التجارية والمؤسسات والتكنولوجيا، بما يدعم الإسهامات الرقمية المستقبلية المسئولة."
+  ],
+  "objectivesEn": [
+    "Objectives",
+    "Influencer Planet – Understanding Influence. Empowering Creators. Shaping the Future of Digital Media.",
+    "The Influencer Planet Platform was established to contribute to the development and advancement of Influencer Media as an emerging field that is reshaping the media industry, mass communication, and the digital economy.",
+    "The platform seeks to achieve a set of strategic objectives:",
+    "1. Establishing a Specialized Platform: To monitor, analyze, and document the phenomenon of influencers and the digital influence industry, while providing knowledge-based and research-oriented content that keeps pace with developments in this evolving field.",
+    "2. Advancing Professionalism and Industry Standards: To contribute to enhancing the capabilities of influencers and content creators by developing their media, communication, and technological skills, while promoting professional and ethical responsibility to build a more accountable digital environment.",
+    "3. Promoting Trust and Credibility: To foster a culture of transparency and credibility in digital content, while raising awareness of the risks associated with misinformation, paid advertising, and irresponsible digital practices.",
+    "4. Building Bridges for Communication and Collaboration: To provide a collaborative space connecting influencers with media organizations, businesses, and academic institutions, while creating opportunities for partnerships and joint initiatives.",
+    "5. Supporting the Content Creation Economy: To highlight investment and business opportunities within the influencer economy and strengthen collaboration between content creators and brands.",
+    "6. Anticipating the Future of Digital Media: To monitor and explore the impact of artificial intelligence, virtual influencers, and emerging technologies on the future of media and communication.",
+    "7. Enhancing Digital and Social Awareness: To support meaningful and purposeful content, promote critical thinking and digital media literacy, and empower audiences to engage with digital content and influencers in an informed and responsible manner."
+  ],
+  "objectivesAr": [
+    "أهداف",
+    "منصة كوكب المؤثرين .. نفهم التأثير، ونُمكّن صُنّاع المحتوى، ونُشكّل مستقبل الإعلام الرقمي.",
+    "تأسست منصة كوكب المؤثرين بهدف المساهمة في تأسيس وتطوير مجال إعلام المؤثرين (Influencer Media)، باعتباره أحد المجالات الحديثة التي تعيد تشكيل صناعة الإعلام والاتصال الجماهيري والاقتصاد الرقمي.",
+    "وتسعى المنصة إلى تحقيق مجموعة من الأهداف الاستراتيجية :",
+    "1. تأسيس منصة : متخصصة في رصد وتحليل وتوثيق ظاهرة المؤثرين وصناعة التأثير الرقمي، وتوفير محتوى معرفي، وبحثي يواكب تطورات هذا المجال.",
+    "2. تطوير المهنة والاحترافية: وذلك من خلال المساهمة في رفع كفاءة المؤثرين وصناع المحتوى، وتعزيز مهاراتهم الإعلامية، والاتصالية، والتكنولوجية، وترسيخ مفاهيم المسؤولية المهنية والأخلاقية لبناء بيئة رقمية مسئولة.",
+    "3. تعزيز الثقة والمصداقية: نشر ثقافة الشفافية، والمصداقية في المحتوى الرقمي، والتوعية بمخاطر نشر المعلومات المضللة والإعلانات المدفوعة، والممارسات الرقمية غير المسؤولة.",
+    "4. بناء جسور التواصل والتعاون: توفير مساحة للتواصل بين المؤثرين والمؤسسات الإعلامية والتجارية والأكاديمية، وفتح آفاق للشراكات والمبادرات المشتركة.",
+    "5. دعم اقتصاد صناعة المحتوى: تسليط الضوء على الفرص الاستثمارية والتجارية في مجال اقتصاد المؤثرين، وتعزيز التعاون بين صناع المحتوى والعلامات التجارية.",
+    "6. استشراف مستقبل الإعلام الرقمي: متابعة تأثير الذكاء الاصطناعي والمؤثرين الافتراضيين والتقنيات الناشئة على مستقبل الإعلام والاتصال.",
+    "7. تعزيز الوعي المجتمعي الرقمي: دعم المحتوى الهادف، وتنمية مهارات التفكير النقدي والتربية الإعلامية الرقمية، وتمكين الجمهور من التعامل الواعي مع المحتوى والمؤثرين."
   ]
 } as const;

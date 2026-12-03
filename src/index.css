@@ -144,6 +144,19 @@ button:not(:disabled):active,
   animation: hero-float 7s ease-in-out 1.5s infinite;
 }
 
+/* Subtle editorial patterns for About & Founder pages */
+.editorial-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(212, 154, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 154, 42, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.editorial-dot-pattern {
+  background-image: radial-gradient(rgba(212, 154, 42, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 /* Lume Stitches / Magazine Spine Shelf (Matches attached reference screenshot) */
 .spine-shelf-cabinet {
   background: radial-gradient(ellipse at 50% 0%, #24211b 0%, #12110e 72%, #0c0b09 100%);

@@ -4,29 +4,11 @@ import { SpeechBubbleMark } from './BrandMark';
 import { useLanguage } from '../lib/language';
 
 const featuredAcross = [
-  { en: 'Cairo Business Radio', ar: 'راديو بيزنس القاهرة' },
   { en: 'Cairo International Book Fair', ar: 'معرض القاهرة الدولي للكتاب' },
-  { en: 'Al-Ahram', ar: 'الأهرام' },
-  { en: 'The United Bank', ar: 'المصرف المتحد' },
   { en: 'Scopus Indexed Research', ar: 'أبحاث مفهرسة في سكوبس' },
-  { en: 'Leaders Platform', ar: 'منصة القادة' },
 ];
 
 const heroPhones = [
-  {
-    href: '/#news',
-    image: '/assets/mobile1.jpeg',
-    altEn: 'Influencer Planet global media and digital influence ecosystem',
-    altAr: 'كوكب المؤثرين — منظومة الإعلام الرقمي وصناعة التأثير',
-    badgeEn: 'Eighth Book',
-    badgeAr: 'الكتاب الثامن',
-    titleEn: 'The Architects of Media Influence',
-    titleAr: 'مهندسو التأثير الإعلامي',
-    subtitleEn: 'Published Agreement · Oct 2026',
-    subtitleAr: 'اتفاقية النشر · أكتوبر ٢٠٢٦',
-    icon: Newspaper,
-    center: false,
-  },
   {
     href: '/founder/',
     image: '/assets/germien-amer-portrait.jpg',
@@ -39,6 +21,20 @@ const heroPhones = [
     subtitleEn: 'PhD Mass Communication · Author',
     subtitleAr: 'دكتوراه في الإعلام · كاتبة وباحثة',
     icon: Sparkles,
+    center: false,
+  },
+  {
+    href: '/#news',
+    image: '/assets/mobile1.jpeg',
+    altEn: 'Influencer Planet global media and digital influence ecosystem',
+    altAr: 'كوكب المؤثرين — منظومة الإعلام الرقمي وصناعة التأثير',
+    badgeEn: 'Eighth Book',
+    badgeAr: 'الكتاب الثامن',
+    titleEn: 'The Architects of Media Influence',
+    titleAr: 'مهندسو التأثير الإعلامي',
+    subtitleEn: 'Published Agreement · Oct 2026',
+    subtitleAr: 'اتفاقية النشر · أكتوبر ٢٠٢٦',
+    icon: Newspaper,
     center: true,
   },
   {
@@ -275,7 +271,7 @@ export function Hero({
                         src={phone.image}
                         alt={t(phone.altEn, phone.altAr)}
                         className={`h-full w-full object-cover ${
-                          phone.center ? 'object-top' : 'object-center'
+                          phone.image.includes('portrait') ? 'object-top' : 'object-center'
                         } transition-transform duration-500 group-hover:scale-105`}
                       />
 

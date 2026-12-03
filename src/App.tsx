@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
+import { AboutPage } from './components/AboutPage';
 import { BooksSection } from './components/BooksSection';
 import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
@@ -36,6 +37,7 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
 
   const normalizedPath = currentPath.replace(/\/$/, '') || '/';
   const isFounder = normalizedPath === '/founder';
+  const isAbout = normalizedPath === '/about';
   const collectionKind = collectionRoutes[normalizedPath];
 
   // Sync per-route & per-language SEO metadata
@@ -100,10 +102,12 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
         {t('Skip to content', 'تخطي إلى المحتوى')}
       </a>
 
-      <Navbar founder={isFounder} onNavigate={handleNavigate} />
+      <Navbar founder={false} onNavigate={handleNavigate} />
 
       <main id="main" tabIndex={-1}>
-        {isFounder ? (
+        {isAbout ? (
+          <AboutPage onNavigate={handleNavigate} />
+        ) : isFounder ? (
           <FounderPage
             editions={editions}
             onRead={setActiveItem}
