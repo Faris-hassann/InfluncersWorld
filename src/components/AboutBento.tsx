@@ -15,68 +15,68 @@ import { useLanguage } from '../lib/language';
 
 const studioBriefs = [
   {
-    id: 'credibility',
-    label: { en: 'Credibility & Trust', ar: 'المصداقية والثقة' },
-    role: { en: 'Influencers Communications', ar: 'اتصالات المؤثرين' },
+    id: 'space',
+    label: { en: 'Knowledge & Media', ar: 'المعرفة والإعلام' },
+    role: { en: 'Knowledge-Driven Space', ar: 'مساحة معرفية ومهنية' },
     prompt: {
-      en: 'How do brands and institutions evaluate an influencer beyond follower count?',
-      ar: 'كيف تقيّم المؤسسات والعلامات التجارية المؤثر بعيداً عن عدد المتابعين؟',
+      en: 'How does Influencer Planet advance the digital influence industry?',
+      ar: 'كيف تسعى المنصة لتطوير صناعة التأثير الرقمي؟',
     },
     summary: {
-      en: 'Influencers Communications moves from vanity metrics to credibility engineering, audience alignment, and long-term reputation value.',
-      ar: 'ينتقل مفهوم اتصالات المؤثرين من الأرقام الشكلية إلى هندسة المصداقية، وتوافق الجمهور، وبناء قيمة السمعة على المدى الطويل.',
+      en: 'Influencer Planet aims to build a professional and knowledge-driven space for understanding, analyzing, and advancing the digital influence industry through insightful media content, research, analysis, and innovative perspectives.',
+      ar: 'تسعى المنصة إلى تأسيس مساحة معرفية، ومهنية متخصصة لفهم صناعة التأثير الرقمي، ورصد تطوراتها، وتحليل ابعادها الإعلامية، والاجتماعية، والاقتصادية، والتكنولوجية، من خلال تقديم محتوى إعلامي، وتحليلي، وبحثي يجمع بين المعرفة والابتكار والمسؤولية المهنية.',
     },
     pillars: [
-      { en: 'Credibility & Authenticity Index', ar: 'مؤشر المصداقية والأصالة' },
-      { en: 'Audience Behaviour & Narrative Fit', ar: 'سلوك الجمهور وتوافق السرد' },
-      { en: 'Institutional Reputation Safeguards', ar: 'حماية السمعة المؤسسية' },
+      { en: 'Insightful Media Content', ar: 'محتوى إعلامي وتحليلي متعمق' },
+      { en: 'Research & Analysis', ar: 'رصد وبحث الأبعاد المتعددة' },
+      { en: 'Innovative Perspectives', ar: 'رؤى تجمع المعرفة والابتكار' },
     ],
   },
   {
-    id: 'ethics',
-    label: { en: 'Code of Conduct', ar: 'ميثاق الشرف' },
-    role: { en: 'Age-Segmented Standards', ar: 'معايير مصنفة عمرياً' },
+    id: 'topics',
+    label: { en: 'Topics & Ethics', ar: 'القضايا والأخلاقيات' },
+    role: { en: 'Industry Coverage', ar: 'قضايا صناعة التأثير' },
     prompt: {
-      en: 'What protects both audiences and child creators in the creator economy?',
-      ar: 'ما الذي يحمي الجمهور والأطفال صناع المحتوى في اقتصاد المؤثرين؟',
+      en: 'What topics and challenges does the platform cover?',
+      ar: 'ما القضايا التي تتناولها منصة كوكب المؤثرين؟',
     },
     summary: {
-      en: 'Dr. Germien Amer launched the region’s first age-segmented ethical and professional code of conduct for influencers, backed by a Child Influencer Protection Framework.',
-      ar: 'أطلقت د. جرمين عامر أول ميثاق شرف مهني وأخلاقي للمؤثرين مصنفاً حسب الفئات العمرية، مدعوماً بإطار لحماية الطفل المؤثر.',
+      en: 'The platform covers a wide range of topics related to influencers and content creators, including influence strategies, the creator economy, professional ethics, artificial intelligence and virtual influencers, cybersecurity, digital media literacy, and the growing impact of social media platforms on society and public opinion.',
+      ar: 'وتتناول المنصة مختلف قضايا عالم المؤثرين وصناع المحتوى، بما يشمل استراتيجيات التأثير، واقتصاد صناعة المحتوى، وأخلاقيات المهنة، والذكاء الاصطناعي والمؤثرين الافتراضيين، والأمن السيبراني، والتربية الإعلامية الرقمية، وتأثير المنصات الاجتماعية في تشكيل الوعي والرأي العام.',
     },
     pillars: [
-      { en: 'Mandatory Paid-Partnership Disclosure', ar: 'الإفصاح الإلزامي عن المحتوى المدفوع' },
-      { en: 'Child Privacy & Financial Rights', ar: 'خصوصية الطفل وحقوقه المالية' },
-      { en: 'Anti-Misinformation Accountability', ar: 'المساءلة ضد التضليل الإعلامي' },
+      { en: 'Influence Strategies & Creator Economy', ar: 'استراتيجيات التأثير واقتصاد المحتوى' },
+      { en: 'AI, Virtual Influencers & Cybersecurity', ar: 'الذكاء الاصطناعي والأمن السيبراني' },
+      { en: 'Professional Ethics & Media Literacy', ar: 'أخلاقيات المهنة والتربية الإعلامية' },
     ],
   },
   {
-    id: 'cyber',
-    label: { en: 'AI & Cyber Safety', ar: 'الذكاء الاصطناعي والأمن السيبراني' },
-    role: { en: 'Digital Resilience', ar: 'المرونة الرقمية' },
+    id: 'dialogue',
+    label: { en: 'Dialogue & Impact', ar: 'الحوار والاستدامة' },
+    role: { en: 'Sustainable Influence', ar: 'تأثير مسؤول ومستدام' },
     prompt: {
-      en: 'How are AI-generated personas and cyber risks transforming digital influence?',
-      ar: 'كيف تغير الشخصيات الافتراضية بالذكاء الاصطناعي والمخاطر السيبرانية صناعة التأثير؟',
+      en: 'How does Influencer Planet foster a more credible and sustainable industry?',
+      ar: 'كيف تسهم المنصة في تطوير صناعة تأثير أكثر وعياً واستدامة؟',
     },
     summary: {
-      en: 'Explored in Cyber Crime Theatre and Scopus-published research on Generation Alpha, connecting cybersecurity awareness with everyday social media literacy.',
-      ar: 'يتناولها كتاب مسرح الجريمة السيبرانية والأبحاث المنشورة في سكوبس حول جيل ألفا، لربط الوعي السيبراني بالثقافة الرقمية اليومية.',
+      en: 'Beyond content publishing, Influencer Planet seeks to promote meaningful content, encourage responsible and ethical digital practices, and foster dialogue and collaboration among influencers, media professionals, academic institutions, and businesses.',
+      ar: 'كما تعمل منصة كوكب المؤثرين على تعزيز ثقافة المحتوى الهادف، وترسيخ الممارسات المهنية والأخلاقية، وفتح آفاق للحوار والتعاون بين المؤثرين والمؤسسات الإعلامية والأكاديمية والاقتصادية، بما يسهم في تطوير صناعة تأثير أكثر وعيا ومصداقية واستدامة.',
     },
     pillars: [
-      { en: 'Virtual & AI-Generated Influencers', ar: 'المؤثرون الافتراضيون والذكاء الاصطناعي' },
-      { en: 'Generation Alpha Cyber Hygiene', ar: 'الوعي السيبراني لجيل ألفا' },
-      { en: 'Digital Identity & Fraud Prevention', ar: 'الهوية الرقمية والوقاية من الاحتيال' },
+      { en: 'Meaningful & Ethical Digital Practices', ar: 'تعزيز ثقافة المحتوى الهادف والأخلاقي' },
+      { en: 'Cross-Sector Dialogue & Collaboration', ar: 'الحوار بين المؤثرين والمؤسسات' },
+      { en: 'Credible, Innovative & Sustainable Industry', ar: 'صناعة تأثير أكثر مصداقية واستدامة' },
     ],
   },
 ] as const;
 
 const disciplineTags = [
-  { en: 'Public Relations', ar: 'العلاقات العامة' },
-  { en: 'Digital Culture', ar: 'الثقافة الرقمية' },
-  { en: 'AI Literacy', ar: 'الذكاء الاصطناعي' },
-  { en: 'Media Ethics', ar: 'أخلاقيات الإعلام' },
+  { en: 'Influence Strategies', ar: 'استراتيجيات التأثير' },
+  { en: 'Creator Economy', ar: 'اقتصاد صناعة المحتوى' },
+  { en: 'Professional Ethics', ar: 'أخلاقيات المهنة' },
+  { en: 'AI & Virtual Influencers', ar: 'الذكاء الاصطناعي والمؤثرون الافتراضيون' },
   { en: 'Cybersecurity', ar: 'الأمن السيبراني' },
-  { en: 'Creator Economy', ar: 'اقتصاد صناع المحتوى' },
+  { en: 'Digital Media Literacy', ar: 'التربية الإعلامية الرقمية' },
 ];
 
 export function AboutBento({
@@ -84,7 +84,7 @@ export function AboutBento({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const [activeBrief, setActiveBrief] = useState<(typeof studioBriefs)[number]['id']>('credibility');
+  const [activeBrief, setActiveBrief] = useState<(typeof studioBriefs)[number]['id']>('space');
   const currentBrief = studioBriefs.find((b) => b.id === activeBrief) ?? studioBriefs[0];
   const { t } = useLanguage();
 
@@ -95,20 +95,20 @@ export function AboutBento({
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-[660px]">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-              {t('About us · Influencers Planet', 'من نحن · كوكب المؤثرين')}
+              {t('About us · Influencer Planet', 'من نحن · كوكب المؤثرين')}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
               {t(
-                'Understanding How Influence Becomes Real-World Power.',
-                'فهم كيف يتحول التأثير الرقمي إلى قوة حقيقية.'
+                'A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry.',
+                'اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.'
               )}
             </h2>
           </div>
-          <div className="max-w-[400px]">
+          <div className="max-w-[420px]">
             <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
               {t(
-                'An independent bilingual knowledge & media platform founded by Dr. Germien Amer, bridging academic research, corporate communication, and digital culture.',
-                'منصة معرفية وإعلامية مستقلة ثنائية اللغة أسستها د. جرمين عامر، تجمع بين البحث الأكاديمي والاتصال المؤسسي والثقافة الرقمية.'
+                'Influencer Planet was founded in January 2023, aiming to explore one of the most significant transformations in modern media and mass communication: the rise of digital influencers as powerful players in shaping awareness, opinions, and public discourse.',
+                'انطلقت فكرتها في يناير 2023، بهدف تسليط الضوء على ظاهرة اعلام المؤثرين باعتبارها احد ابرز التحولات في منظومة الإعلام والاتصال الجماهيري في العصر الرقمي.'
               )}
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
@@ -133,19 +133,19 @@ export function AboutBento({
 
         {/* Marqo-style 2-Row Asymmetric Bento Grid on Pure White */}
         <div className="mt-12 grid gap-5 md:grid-cols-6">
-          {/* Card 1: Influence Ecosystem */}
+          {/* Card 1: Shaping Public Discourse */}
           <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
             <div>
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal text-gold-light">
                 <Globe2 size={18} />
               </span>
               <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
-                {t('Beyond Follower Counts', 'ما وراء أعداد المتابعين')}
+                {t('Shaping Awareness & Discourse', 'تشكيل الوعي والرأي العام')}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
                 {t(
-                  'Measuring credibility, narrative depth, and audience trust rather than fleeting likes.',
-                  'قياس المصداقية وعمق السرد وثقة الجمهور بدلاً من الإعجابات العابرة.'
+                  'Exploring the rise of digital influencers as powerful players in shaping awareness, opinions, and public discourse.',
+                  'تسليط الضوء على ظاهرة إعلام المؤثرين وتأثير المنصات الاجتماعية في تشكيل الوعي والرأي العام.'
                 )}
               </p>
             </div>
@@ -163,19 +163,19 @@ export function AboutBento({
             </div>
           </div>
 
-          {/* Card 2: Multidisciplinary Integration */}
+          {/* Card 2: Topics & Disciplines */}
           <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
             <div>
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold-metallic text-charcoal">
                 <Users size={18} />
               </span>
               <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
-                {t('Connected Disciplines', 'تخصصات متكاملة')}
+                {t('Topics Covered', 'قضايا عالم المؤثرين')}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
                 {t(
-                  'Where PR, strategic communication, psychology, AI, and digital law converge.',
-                  'حيث تلتقي العلاقات العامة والاتصال الاستراتيجي وعلم النفس والذكاء الاصطناعي والقانون الرقمي.'
+                  'Addressing influence strategies, the creator economy, ethics, AI, cybersecurity, and digital media literacy.',
+                  'تتناول المنصة مختلف قضايا عالم المؤثرين وصناع المحتوى بأبعادها الإعلامية والاجتماعية والاقتصادية والتكنولوجية.'
                 )}
               </p>
             </div>
@@ -191,39 +191,43 @@ export function AboutBento({
             </div>
           </div>
 
-          {/* Card 3: Bilingual Knowledge Forecast */}
+          {/* Card 3: Knowledge-Driven Approach */}
           <div className="md:col-span-2 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 shadow-bento flex flex-col justify-between">
             <div>
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal text-gold-light">
                 <Languages size={18} />
               </span>
               <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">
-                {t('Bilingual Archive (EN / AR)', 'أرشيف ثنائي اللغة (AR / EN)')}
+                {t('Knowledge-Driven Space', 'مساحة معرفية ومهنية')}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">
                 {t(
-                  'Books, articles, Braille editions, and radio broadcasts bridging Arab & global media.',
-                  'كتب ومقالات وطبعات بطريقة برايل وبرامج إذاعية تربط الإعلام العربي بالعالمي.'
+                  'Understanding, analyzing, and advancing the digital influence industry through media content, research, and innovative perspectives.',
+                  'تقديم محتوى إعلامي وتحليلي وبحثي يجمع بين المعرفة والابتكار والمسؤولية المهنية.'
                 )}
               </p>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-2.5">
               <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">
-                  {t('Publications', 'الإصدارات')}
+                  {t('Founded', 'التأسيس')}
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-charcoal">7 + 1</p>
+                <p className="mt-1 font-display text-2xl font-bold text-charcoal">
+                  {t('Jan 2023', 'يناير ٢٠٢٣')}
+                </p>
                 <p className="text-[11px] text-neutral-500">
-                  {t('8th signed Oct 2026', 'الثامن وُقّع أكتوبر ٢٠٢٦')}
+                  {t('Influencer Media', 'إعلام المؤثرين')}
                 </p>
               </div>
               <div className="rounded-2xl border border-[#eae4d7] bg-white p-3.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-gold-ink">
-                  {t('Research', 'الأبحاث')}
+                  {t('Aspiration', 'الهدف')}
                 </p>
-                <p className="mt-1 font-display text-2xl font-bold text-charcoal">100+</p>
+                <p className="mt-1 font-display text-2xl font-bold text-charcoal">
+                  {t('Sustainable', 'مستدامة')}
+                </p>
                 <p className="text-[11px] text-neutral-500">
-                  {t('Articles & 4 papers', 'مقال و٤ أبحاث علمية')}
+                  {t('Credible & responsible', 'أكثر وعياً ومصداقية')}
                 </p>
               </div>
             </div>
@@ -239,7 +243,7 @@ export function AboutBento({
                   <span className="h-2.5 w-2.5 rounded-full bg-gold" />
                 </span>
                 <span className="font-display text-xs font-bold uppercase tracking-wider text-neutral-500">
-                  {t('Influencers Communications Studio', 'استوديو اتصالات المؤثرين')}
+                  {t('Influencer Planet Overview', 'نظرة عامة · كوكب المؤثرين')}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('Communication focus', 'محاور الاتصال')}>
@@ -321,13 +325,13 @@ export function AboutBento({
           </a>
         </div>
 
-        {/* Expandable Full Mission & Vision Bilingual Reader */}
+        {/* Expandable Full Overview Bilingual Reader */}
         <details className="mt-8 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-5 sm:p-6 group">
           <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-base font-semibold text-charcoal">
             <span>
               {t(
-                'Read our complete Mission & Vision statement',
-                'اقرأ بيان الرسالة والرؤية الكامل'
+                'Read the complete Influencer Planet Overview',
+                'اقرأ النص الكامل للتعريف بمنصة كوكب المؤثرين'
               )}
             </span>
             <ChevronDown
@@ -337,10 +341,10 @@ export function AboutBento({
           </summary>
           <div className="mt-6 border-t border-[#e7dfd0] pt-6">
             <BilingualCopy
-              english={documents.missionEn}
-              arabic={documents.missionAr}
-              englishTitle="Our Mission"
-              arabicTitle="رسالتنا"
+              english={documents.overviewEn}
+              arabic={documents.overviewAr}
+              englishTitle="Influencer Planet"
+              arabicTitle="كوكب المؤثرين"
               skipEnglish={1}
               skipArabic={1}
             />

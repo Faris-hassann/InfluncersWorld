@@ -15,9 +15,9 @@ const featuredAcross = [
 const heroPhones = [
   {
     href: '/#news',
-    image: '/assets/germien-amer-book-signing.jpg',
-    altEn: 'Dr. Germien Amer signing her eighth book agreement',
-    altAr: 'د. جرمين عامر توقع عقد كتابها الثامن',
+    image: '/assets/mobile1.jpeg',
+    altEn: 'Influencer Planet global media and digital influence ecosystem',
+    altAr: 'كوكب المؤثرين — منظومة الإعلام الرقمي وصناعة التأثير',
     badgeEn: 'Eighth Book',
     badgeAr: 'الكتاب الثامن',
     titleEn: 'The Architects of Media Influence',
@@ -43,9 +43,9 @@ const heroPhones = [
   },
   {
     href: '/#events',
-    image: '/assets/germien-amer-leaders-award.jpg',
-    altEn: 'Dr. Germien Amer receiving Leaders Platform award',
-    altAr: 'د. جرمين عامر تتسلم جائزة منصة القادة',
+    image: '/assets/mobile2.jpeg',
+    altEn: 'Digital creator studio and influencer media production',
+    altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
     badgeEn: 'Recognition',
     badgeAr: 'التكريمات',
     titleEn: 'Inspirers of Change & G100',
@@ -197,8 +197,8 @@ export function Hero({
 
             <p className="mx-auto mt-6 max-w-[56ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
               {t(
-                'An editorial, research, and media ecosystem exploring how creators, technology, artificial intelligence, and communication ethics reshape public opinion.',
-                'منظومة معرفية وبحثية وإعلامية تستكشف كيف يعيد صناع المحتوى والتكنولوجيا والذكاء الاصطناعي وأخلاقيات الاتصال تشكيل الرأي العام.'
+                'A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry',
+                'اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.'
               )}
             </p>
 
@@ -274,7 +274,9 @@ export function Hero({
                       <img
                         src={phone.image}
                         alt={t(phone.altEn, phone.altAr)}
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className={`h-full w-full object-cover ${
+                          phone.center ? 'object-top' : 'object-center'
+                        } transition-transform duration-500 group-hover:scale-105`}
                       />
 
                       {/* Top iOS Status Bar & Dynamic Island */}

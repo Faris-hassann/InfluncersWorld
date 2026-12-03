@@ -68,33 +68,21 @@ export const documents = {
     "By connecting research with professional practice, media, technology, and real-world experiences, Influencer Planet aims to build a deeper understanding of the influencer ecosystem and contribute to a more responsible and meaningful digital environment."
   ],
   "overviewAr": [
-    "نبذة",
-    "في عصرنا الرقمي، لم يعد المؤثرين مجرد ظاهرة أو وجوه مشهورة، تصادفنا ونحن نغوص داخل منصات التواصل الإجتماعي.  إنما تخطي تأثيرهم الحدود الكونية للإنترنت، لينفذوا بقواهم الناعمة وتأثيرهم الساحر إلي عقول وقلوب ملايين البشر.  فيعيدوا صياغة الذوق العام، ويشكلون أنماط السلوك الديجيتال والأفكار والإتجاهات والإختيارات اليومية لدي جمهور المتابعين في الواقع الإجتماعي والإقتصادي والثقافي والسياسي.",
-    "منصة \"كوكب المؤثرين\" هي مساحة معرفية وإعلامية متخصصة في إستكشاف هذا العالم الجديد، وفهم كيفية صناعة النفوذ وإدارته وقياسه، وكيف تحولت منصات التواصل الاجتماعي إلى ساحات جديدة للتأثير الجماهيري والثقافي والإقتصادي والإجتماعي.",
-    "نرصد المؤثرين ليس فقط من خلال عدد متابعيهم أو حجم إنتشارهم، وإنما من خلال مصداقيتهم، وأصالتهم، وقدرتهم على بناء الثقة، وفهم جمهورهم، وسرد القصص، وتوظيف الخوارزميات وتحويل الحضور الرقمي إلى تأثير حقيقي.",
-    "وتتسع رؤيتنا علي كوكب المؤثرين لتشمل مختلف أبعاد صناعة التأثير: من الإعلام والإتصال الجماهيري والعلاقات العامة والتسويق والإتصال الاستراتيجي، إلى الثقافة الرقمية وعلم النفس والتكنولوجيا والسلوك الإجتماعي.",
-    "كما نفتح النقاش حول القضايا التي تصاحب صعود إقتصاد صُنّاع المحتوى، وفي مقدمتها أخلاقيات المؤثرين، والشفافية والإفصاح، والمعلومات المضللة، والسلامة الرقمية، ومؤثرو الأطفال، والمؤثرون المدعومون بالذكاء الاصطناعي، والأمن السيبراني، ومسؤولية صُنّاع المحتوى تجاه جماهيرهم.",
-    "مرحبًا بك في كوكب المؤثرين ..",
-    "حيث نكتشف معا كيف يُصنع التأثير؟ وكيف يتحول النفوذ إلي قوة؟ وكيف يمكن توظيف هذه القوة بمسئولية."
+    "كوكب المؤثرين ..",
+    "اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.",
+    "انطلقت فكرتها في يناير 2023، بهدف تسليط الضوء على ظاهرة اعلام المؤثرين باعتبارها احد ابرز التحولات في منظومة الإعلام والاتصال الجماهيري في العصر الرقمي.",
+    "تسعى المنصة إلى تأسيس مساحة معرفية، ومهنية متخصصة لفهم صناعة التأثير الرقمي، ورصد تطوراتها، وتحليل ابعادها الإعلامية، والاجتماعية، والاقتصادية، والتكنولوجية، من خلال تقديم محتوى إعلامي، وتحليلي، وبحثي يجمع بين المعرفة والابتكار والمسؤولية المهنية.",
+    "وتتناول المنصة مختلف قضايا عالم المؤثرين وصناع المحتوى، بما يشمل استراتيجيات التأثير، واقتصاد صناعة المحتوى، وأخلاقيات المهنة، والذكاء الاصطناعي والمؤثرين الافتراضيين، والأمن السيبراني، والتربية الإعلامية الرقمية، وتأثير المنصات الاجتماعية في تشكيل الوعي والرأي العام.",
+    "كما تعمل منصة كوكب المؤثرين على تعزيز ثقافة المحتوى الهادف، وترسيخ الممارسات المهنية والأخلاقية، وفتح آفاق للحوار والتعاون بين المؤثرين والمؤسسات الإعلامية والأكاديمية والاقتصادية، بما يسهم في تطوير صناعة تأثير أكثر وعيا ومصداقية واستدامة."
   ],
   "overviewEn": [
-    "INFLUENCER PLANET",
-    "Where Influence Becomes Power",
-    "In today’s digital world, influencers are no longer simply familiar faces appearing across social media platforms. Their influence has moved far beyond the boundaries of the internet, reaching into the minds and hearts of millions through the power of soft influence and digital storytelling.",
-    "They shape public opinion, influence their digital behaviors, inspire their ideas and trends, and increasingly affect the everyday choices across social, economic, cultural, and even political life.",
-    "Influencers Planet is a specialized knowledge and media platform dedicated to exploring this new world of influence,  trying to understand how influence is created, managed, measured, and transformed into real impact.",
-    "We look beyond followers, likes, and viral content.",
-    "We explore what truly makes influence powerful: credibility, authenticity, trust, audience understanding, storytelling, digital behavior, and the ability to turn digital presence into meaningful real-world influence.",
-    "At Influencers Planet, we also open the conversation around the emerging challenges of the creator economy and the responsibilities that come with influence.",
-    "We explore issues such as influencers ethics, transparency and disclosure, misinformation, digital safety, child influencers, AI-generated influencers, cybersecurity, and the responsibility of content creators toward their audiences.",
-    "Influencers Communications",
-    "At the heart of Influencer Planet is Influencers Communications — a strategic discipline focused on understanding, managing, and shaping public opinion through digital influencers and content creators.",
-    "Influencers have evolved into important communication intermediaries, connecting brands, organizations, institutions, and communities with highly engaged audiences.",
-    "Influencers Communications goes beyond follower counts and viral content to examine the deeper relationship between influence, credibility, authenticity, audience behavior, storytelling, algorithms, and digital trust.",
-    "It brings together strategic communications, public relations, marketing, media studies, digital culture, psychology, technology, and social behavior to understand the rapidly changing dynamics of influence.",
-    "Welcome to Influencer Planet",
-    "A world where influence is no longer just a digital presence, it is a directing and shaping force.",
-    "Here, we discover how influence is created, how it becomes power, and how that power can be understood, measured, and used responsibly to create meaningful communication and lasting impact."
+    "Influencer Planet",
+    "A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry",
+    "Influencer Planet was Founded in January 2023, aiming to explore one of the most significant transformations in modern media and mass communication: the rise of digital influencers as powerful players in shaping awareness, opinions, and public discourse.",
+    "Influencer Planet aims to build a professional and knowledge-driven space for understanding, analyzing, and advancing the digital influence industry through insightful media content, research, analysis, and innovative perspectives.",
+    "The platform covers a wide range of topics related to influencers and content creators, including influence strategies, the creator economy, professional ethics, artificial intelligence and virtual influencers, cybersecurity, digital media literacy, and the growing impact of social media platforms on society and public opinion.",
+    "Beyond content publishing, Influencer Planet seeks to promote meaningful content, encourage responsible and ethical digital practices, and foster dialogue and collaboration among influencers, media professionals, academic institutions, and businesses.",
+    "Through its knowledge-driven approach, the platform aspires to contribute to the development of a more credible, responsible, innovative, and sustainable digital influence industry."
   ],
   "newsEn": [
     "Germien Amer is to signs her Eighth Book, “Influential Power Creator on Influencer Planet”",
