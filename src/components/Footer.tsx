@@ -7,7 +7,7 @@ const colExplore = [
   { en: 'Home', ar: 'الرئيسية', href: '/' },
   { en: 'About us', ar: 'من نحن', href: '/#about' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
-  { en: 'Join our Planet', ar: 'انضم إلى كوكبنا', href: '/#join' },
+  { en: 'Join Influencer Hub', ar: 'انضم إلى Influencer Hub', href: '/#join' },
   { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' },
 ];
 
@@ -115,12 +115,12 @@ export function Footer({
         <div className="flex flex-col justify-between gap-3 border-t border-[#e5decb] pt-6 text-xs text-neutral-500 sm:flex-row">
           <span>
             {t(
-              '© 2026 Influencers Planet · Dr. Germien Amer. All rights reserved.',
+              '© 2026 Influencer Planet · Dr. Germien Amer. All rights reserved.',
               '© ٢٠٢٦ كوكب المؤثرين · د. جرمين عامر. جميع الحقوق محفوظة.'
             )}
           </span>
           <span className="font-semibold text-gold-ink">
-            {t('كوكب المؤثرين', 'Influencers Planet')}
+            {t('كوكب المؤثرين', 'Influencer Planet')}
           </span>
         </div>
       </div>

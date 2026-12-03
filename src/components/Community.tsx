@@ -17,7 +17,7 @@ function CommunityForm({ join = false }: { join?: boolean }) {
     const read = (name: string) => String(data.get(name) ?? '').trim();
     const interests = data.getAll('interests').join(', ');
     const description = join
-      ? 'Join Our Planet request' + (interests ? '\nInterests: ' + interests : '')
+      ? 'Join Influencer Hub request' + (interests ? '\nInterests: ' + interests : '')
       : '[Purpose: ' + read('purpose') + ']\n' + read('message');
     setState('sending');
     setError('');
@@ -38,7 +38,7 @@ function CommunityForm({ join = false }: { join?: boolean }) {
   };
 
   return (
-    <form className="community-form" onSubmit={submit} aria-label={join ? 'Join our Planet' : 'Contact Influencers Planet'}>
+    <form className="community-form" onSubmit={submit} aria-label={join ? 'Join Influencer Hub' : 'Contact Influencer Planet'}>
       <div className="form-fields">
         <label>First name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label>
         <label>Last name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label>
@@ -68,7 +68,7 @@ export function Community() {
         <div className="join-panel">
           <div className="join-copy">
             <Globe2 size={34} strokeWidth={1.4} aria-hidden="true" />
-            <p className="section-label">Join our Planet</p>
+            <p className="section-label">Join Influencer Hub</p>
             <h2>Stay in the conversation.</h2>
             <p>Tell us what you’d like to hear about, from new articles and podcast conversations to events and books.</p>
           </div>

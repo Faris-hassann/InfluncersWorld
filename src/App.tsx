@@ -1,7 +1,8 @@
-import { useEffect, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
 import { AboutPage } from './components/AboutPage';
 import { BooksSection } from './components/BooksSection';
+import { CodeOfConductSection } from './components/CodeOfConductSection';
 import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
 import { DockArchive } from './components/DockArchive';
@@ -23,22 +24,35 @@ const collectionRoutes: Record<string, CollectionKind> = {
 };
 
 function AppShell({ pathname = '/' }: { pathname?: string }) {
-  const [currentPath, setCurrentPath] = useState(pathname);
+  const [currentHref, setCurrentHref] = useState(pathname);
+  const previousHref = useRef(pathname);
+  const [currentPath, fragment = ''] = currentHref.split('#');
+  const hash = fragment ? `#${fragment}` : '';
   const editions = useEditions();
   const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
   const { isArabic, t } = useLanguage();
 
   useEffect(() => {
-    setCurrentPath(window.location.pathname);
-    const onPop = () => setCurrentPath(window.location.pathname);
-    window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    const syncLocation = () => setCurrentHref(window.location.pathname + window.location.hash);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', syncLocation);
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('hashchange', syncLocation);
+    };
   }, []);
 
   const normalizedPath = currentPath.replace(/\/$/, '') || '/';
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
   const collectionKind = collectionRoutes[normalizedPath];
+
+  useEffect(() => {
+    if (currentHref === previousHref.current) return;
+    previousHref.current = currentHref;
+    scrollToDestination(hash);
+  }, [currentHref, hash]);
 
   // Sync per-route & per-language SEO metadata
   useEffect(() => {
@@ -61,36 +75,17 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
   const handleNavigate = (href: string, event?: MouseEvent<HTMLAnchorElement>) => {
     if (!href.startsWith('/')) return;
     if (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
     }
 
-    const [pathPart, hashPart] = href.split('#');
-    const targetPath = pathPart || '/';
-    const normalizedTarget = targetPath.replace(/\/$/, '') || '/';
-
-    if (normalizedPath !== normalizedTarget) {
-      window.history.pushState({}, '', href);
-      setCurrentPath(targetPath);
-      if (hashPart) {
-        requestAnimationFrame(() => {
-          setTimeout(() => {
-            document.getElementById(hashPart)?.scrollIntoView({ behavior: 'smooth' });
-          }, 50);
-        });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    if (href === window.location.pathname + window.location.hash) {
+      scrollToDestination(hash);
       return;
     }
 
-    if (hashPart) {
-      window.history.replaceState({}, '', href);
-      document.getElementById(hashPart)?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.history.replaceState({}, '', targetPath);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    window.history.pushState({}, '', href);
+    setCurrentHref(href);
   };
 
   return (
@@ -102,7 +97,7 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
         {t('Skip to content', 'تخطي إلى المحتوى')}
       </a>
 
-      <Navbar founder={false} onNavigate={handleNavigate} />
+      <Navbar pathname={normalizedPath} hash={hash} onNavigate={handleNavigate} />
 
       <main id="main" tabIndex={-1}>
         {isAbout ? (
@@ -124,6 +119,7 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
           <>
             <Hero onNavigate={handleNavigate} />
             <AboutBento onNavigate={handleNavigate} />
+            <CodeOfConductSection />
             <BooksSection onRead={setActiveItem} />
             <DockArchive editions={editions} onRead={setActiveItem} />
             <EditorialSections
@@ -141,6 +137,14 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
       {activeItem && <ReadingDialog item={activeItem} close={() => setActiveItem(null)} />}
     </>
   );
+}
+
+function scrollToDestination(hash: string) {
+  if (hash) {
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 export default function App({ pathname = '/' }: { pathname?: string }) {

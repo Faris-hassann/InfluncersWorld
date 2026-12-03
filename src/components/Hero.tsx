@@ -114,7 +114,7 @@ export function Hero({
           <div className="hidden xl:block absolute left-6 top-64 -rotate-3 animate-hero-float-delayed rounded-2xl border border-white/15 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
             <div className="flex items-center gap-2 text-xs font-semibold text-gold-light">
               <Mic2 size={14} />
-              <span>#Influencers_Planet</span>
+              <span>#Influencer_Planet</span>
             </div>
             <p className="mt-1.5 text-sm font-semibold">
               {t('2 Seasons · Cairo Business Radio', 'موسمان · راديو بيزنس القاهرة')}
@@ -166,7 +166,7 @@ export function Hero({
                 onClick={(e) => onNavigate('/#join', e)}
                 className="btn-hover inline-flex items-center gap-1 rounded-full bg-gold-metallic px-3 py-1 font-bold text-charcoal"
               >
-                {t('Join our Planet', 'انضم إلى كوكبنا')}
+                {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
                 <ArrowRight size={12} />
               </a>
             </div>
@@ -183,10 +183,10 @@ export function Hero({
                 <>
                   Where{' '}
                   <span className="font-script text-[1.22em] font-normal text-gold-metallic px-1">
-                    Influencers
+                    Influencer
                   </span>
                   <br />
-                  Shape Real Power.
+                  Shapes Real Power.
                 </>
               )}
             </h1>

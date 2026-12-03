@@ -62,7 +62,7 @@ export function BrandLogoBadge({
     >
       <img
         src="/assets/crest.jpg"
-        alt="Influencers Planet"
+        alt="Influencer Planet"
         width="48"
         height="48"
         className={`${imgDims} shrink-0 object-contain`}
@@ -70,7 +70,7 @@ export function BrandLogoBadge({
       {!logoOnly && (
         <span className="hidden pr-1 sm:flex flex-col leading-none text-left">
           <span className="text-[13px] font-bold tracking-tight text-charcoal font-display">
-            Influencers <span className="text-gold-dark">Planet</span>
+            Influencer <span className="text-gold-dark">Planet</span>
           </span>
           <span className="text-[10px] font-semibold tracking-wider text-neutral-500 uppercase mt-0.5">
             #••• Dr. Germien Amer

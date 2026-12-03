@@ -32,7 +32,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
     const read = (name: string) => String(data.get(name) ?? '').trim();
     const interests = data.getAll('interests').join(', ');
     const description = join
-      ? 'Join Our Planet request' + (interests ? '\nInterests: ' + interests : '')
+      ? 'Join Influencer Hub request' + (interests ? '\nInterests: ' + interests : '')
       : `[Purpose: ${read('purpose')}]\n${read('message')}`;
 
     setState('sending');
@@ -65,7 +65,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
   return (
     <form
       onSubmit={handleSubmit}
-      aria-label={join ? t('Join our Planet', 'انضم إلى كوكبنا') : t('Contact Influencers Planet', 'تواصل مع كوكب المؤثرين')}
+      aria-label={join ? t('Join Influencer Hub', 'انضم إلى Influencer Hub') : t('Contact Influencer Planet', 'تواصل مع كوكب المؤثرين')}
       className={`rounded-3xl p-6 sm:p-8 ${
         join
           ? 'border border-white/15 bg-white/5 text-white backdrop-blur-md'
@@ -179,7 +179,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
           {state === 'sending'
             ? t('Sending…', 'جارٍ الإرسال…')
             : join
-              ? t('Join our Planet', 'انضم إلى كوكبنا')
+              ? t('Join Influencer Hub', 'انضم إلى Influencer Hub')
               : t('Send inquiry', 'إرسال الاستفسار')}
           <ArrowRight size={14} />
         </button>
@@ -200,7 +200,7 @@ function InquiryForm({ join = false }: { join?: boolean }) {
         >
           {state === 'sent'
             ? join
-              ? t('Your request to join Influencers Planet has been received.', 'تم استلام طلب انضمامك إلى كوكب المؤثرين بنجاح.')
+              ? t('Your request to join Influencer Hub has been received.', 'تم استلام طلب انضمامك إلى Influencer Hub بنجاح.')
               : t('Your inquiry has been received. Thank you.', 'تم استلام رسالتك بنجاح. شكراً لتواصلك.')
             : state === 'error'
               ? error
@@ -229,7 +229,7 @@ export function CommunitySections() {
                 <Globe2 size={24} />
               </span>
               <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold-light">
-                {t('Join our Planet', 'انضم إلى كوكبنا')}
+                {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
                 {t('Stay in the Orbit of Influence.', 'ابقَ في مدار التأثير.')}

@@ -50,7 +50,7 @@ export const fallbackNewsAnnouncement: ReadingItem = {
 
 export const fallbackPodcasts: ReadingItem[] = [
   {
-    title: 'The #Influencers_Planet Podcast — Seasons 1 & 2',
+    title: 'The #Influencer_Planet Podcast — Seasons 1 & 2',
     titleAr: 'بودكاست كوكب المؤثرين — الموسمان الأول والثاني',
     description:
       'Hosted by Dr. Germien Amer across two seasons on Cairo Business Radio (CBR), examining how influence is built and monetised, digital credibility, creator ethics, and the future of the creator economy.',
@@ -77,7 +77,7 @@ export const fallbackPodcasts: ReadingItem[] = [
 
 export const fallbackEvents: ReadingItem[] = [
   {
-    title: 'Influencers Planet at the Cairo International Book Fair',
+    title: 'Influencer Planet at the Cairo International Book Fair',
     titleAr: 'كوكب المؤثرين في معرض القاهرة الدولي للكتاب',
     image: '/assets/germien-amer-book-signing.jpg',
     date: '2026-01-25',

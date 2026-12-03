@@ -39,14 +39,14 @@ const announcement: ReadingItem = {
 };
 
 const podcastIntro: ReadingItem = {
-  title: 'The Influencers Planet Podcast',
+  title: 'The Influencer Planet Podcast',
   description: 'Dr. Germien Amer hosted two seasons on Cairo Business Radio, examining influencer culture, digital credibility and the creator economy.',
   kind: 'Podcast',
   video: 'https://www.youtube.com/@GermienAmer',
 };
 
 const eventArchive: ReadingItem = {
-  title: 'Influencers Planet at the Cairo International Book Fair',
+  title: 'Influencer Planet at the Cairo International Book Fair',
   image: '/assets/germien-amer-book-signing.jpg',
   description: 'Dr. Germien Amer’s books on influence, responsibility and digital culture have been showcased at the Cairo International Book Fair in Arabic and English.',
   kind: 'Event',
@@ -344,7 +344,7 @@ export function Collections({ editions, onRead, renderAbout }: { editions: Editi
         <section id="podcast" className="podcast-box">
           <div className="podcast-art" aria-hidden="true"><AudioLines size={96} strokeWidth={1.25} /></div>
           <div className="podcast-copy">
-            <p className="section-label">Podcast</p><h2>Influencers Planet on air.</h2>
+            <p className="section-label">Podcast</p><h2>Influencer Planet on air.</h2>
             <p>{featuredPodcast === podcastIntro ? podcastIntro.description : 'Conversations about influencer culture, digital credibility and the creator economy.'}</p>
             <div className="podcast-actions"><a href="https://www.cairobusinessradio.com/" target="_blank" rel="noreferrer" className="action action-gold"><Play size={15} /> Cairo Business Radio</a><a href="https://www.youtube.com/@GermienAmer" target="_blank" rel="noreferrer" className="action action-glass">YouTube</a></div>
             {featuredPodcast !== podcastIntro && <ul className="episode-list">{editions.podcast.map((item, index) => <li key={index}><button type="button" onClick={() => onRead(item)}>{item.title}</button></li>)}</ul>}

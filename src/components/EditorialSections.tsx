@@ -19,19 +19,19 @@ const faqs = [
   {
     qEn: 'Who is Dr. Germien Amer?',
     qAr: 'من هي د. جرمين عامر؟',
-    aEn: 'Dr. Germien Amer is an Egyptian media and corporate communication leader, author and researcher in influencer media. She has led corporate and internal communication at The United Bank since 2007, holds a PhD in Mass Communication, and founded Influencers Planet.',
+    aEn: 'Dr. Germien Amer is an Egyptian media and corporate communication leader, author and researcher in influencer media. She has led corporate and internal communication at The United Bank since 2007, holds a PhD in Mass Communication, and founded Influencer Planet.',
     aAr: 'د. جرمين عامر إعلامية مصرية وقائدة في مجال الاتصال المؤسسي، وكاتبة وباحثة في إعلام المؤثرين. تقود الاتصال المؤسسي والداخلي في المصرف المتحد منذ عام ٢٠٠٧، وتحمل دكتوراه في الإعلام، وأسست منصة كوكب المؤثرين.',
   },
   {
-    qEn: 'What is Influencers Planet (كوكب المؤثرين)?',
-    qAr: 'ما هو كوكب المؤثرين (Influencers Planet)؟',
-    aEn: 'Influencers Planet is a bilingual knowledge and media platform founded by Dr. Germien Amer and dedicated to the influence industry. It spans eight books, over 100 articles, academic research, and the #Influencers_Planet podcast on Cairo Business Radio.',
+    qEn: 'What is Influencer Planet (كوكب المؤثرين)?',
+    qAr: 'ما هو كوكب المؤثرين (Influencer Planet)؟',
+    aEn: 'Influencer Planet is a bilingual knowledge and media platform founded by Dr. Germien Amer and dedicated to the influence industry. It spans eight books, over 100 articles, academic research, and the #Influencer_Planet podcast on Cairo Business Radio.',
     aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم ثمانية كتب وأكثر من ١٠٠ مقال وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
   },
   {
     qEn: 'What books has Dr. Germien Amer written?',
     qAr: 'ما هي الكتب التي ألّفتها د. جرمين عامر؟',
-    aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Power of Influencers on Social Media (2023), 50 Metaversal Shots (2024, also in Braille), Influencers Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',
+    aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Power of Influencer on Social Media (2023), 50 Metaversal Shots (2024, also in Braille), Influencer Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',
     aAr: 'أصدرت سبعة كتب ووقّعت عقد كتابها الثامن «مهندسو التأثير الإعلامي على كوكب المؤثرين». ومن أبرز عناوينها: قوة المؤثرين عبر وسائل التواصل الاجتماعي (٢٠٢٣)، و٥٠ لقطة ميتافيرسية (٢٠٢٤ - متاح أيضاً بطريقة برايل)، وكوكب المؤثرين (٢٠٢٥)، وحكايات كوكب المؤثرين (٢٠٢٦)، ومسرح الجريمة السيبرانية (٢٠٢٦).',
   },
   {
@@ -176,7 +176,7 @@ export function EditorialSections({
           ) : (
             <p className="mt-10 rounded-3xl border border-[#eae4d7] bg-white p-8 text-center text-sm text-neutral-500">
               {editions.loading
-                ? t('Loading articles from Influencers Planet…', 'جارٍ تحميل المقالات من كوكب المؤثرين…')
+                ? t('Loading articles from Influencer Planet…', 'جارٍ تحميل المقالات من كوكب المؤثرين…')
                 : t('No articles match this category right now.', 'لا توجد مقالات مطابقة لهذا التصنيف حالياً.')}
             </p>
           )}
@@ -315,7 +315,7 @@ export function EditorialSections({
                 {t('Podcast · Cairo Business Radio', 'البودكاست · راديو بيزنس القاهرة')}
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-                {t('#Influencers_Planet On Air.', 'بودكاست #كوكب_المؤثرين على الهواء.')}
+                {t('#Influencer_Planet On Air.', 'بودكاست #كوكب_المؤثرين على الهواء.')}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
                 {t(
@@ -476,7 +476,7 @@ export function EditorialSections({
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
               {t(
-                'Answers about Influencers Planet, Dr. Germien Amer’s books, speaking engagements, and the ethical code of conduct.',
+                'Answers about Influencer Planet, Dr. Germien Amer’s books, speaking engagements, and the ethical code of conduct.',
                 'إجابات حول منصة كوكب المؤثرين، ومؤلفات د. جرمين عامر، والندوات، وميثاق الشرف المهني.'
               )}
             </p>

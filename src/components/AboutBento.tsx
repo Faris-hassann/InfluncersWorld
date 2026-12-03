@@ -46,7 +46,7 @@ const studioBriefs = [
     },
     pillars: [
       { en: 'Influence Strategies & Creator Economy', ar: 'استراتيجيات التأثير واقتصاد المحتوى' },
-      { en: 'AI, Virtual Influencers & Cybersecurity', ar: 'الذكاء الاصطناعي والأمن السيبراني' },
+      { en: 'AI, Virtual Influencer & Cybersecurity', ar: 'الذكاء الاصطناعي والأمن السيبراني' },
       { en: 'Professional Ethics & Media Literacy', ar: 'أخلاقيات المهنة والتربية الإعلامية' },
     ],
   },
@@ -74,7 +74,7 @@ const disciplineTags = [
   { en: 'Influence Strategies', ar: 'استراتيجيات التأثير' },
   { en: 'Creator Economy', ar: 'اقتصاد صناعة المحتوى' },
   { en: 'Professional Ethics', ar: 'أخلاقيات المهنة' },
-  { en: 'AI & Virtual Influencers', ar: 'الذكاء الاصطناعي والمؤثرون الافتراضيون' },
+  { en: 'AI & Virtual Influencer', ar: 'الذكاء الاصطناعي والمؤثرون الافتراضيون' },
   { en: 'Cybersecurity', ar: 'الأمن السيبراني' },
   { en: 'Digital Media Literacy', ar: 'التربية الإعلامية الرقمية' },
 ];

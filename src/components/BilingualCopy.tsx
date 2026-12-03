@@ -11,7 +11,7 @@ type Props = {
 };
 
 const subheadings = new Set([
-  'Influencers Communications',
+  'Influencer Communications',
   'Welcome to Influencer Planet',
   'Academic and Educational Background',
   'Professional Memberships',

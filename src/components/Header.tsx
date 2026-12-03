@@ -53,12 +53,12 @@ export default function Header() {
       <div className="mx-auto flex h-20 w-full max-w-[1720px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
         <a href="#top" className="flex shrink-0 items-center gap-3">
           <span className="flex size-12 items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-500 bg-white p-1 shadow-sm">
-            <img src="/assets/logo.jpg" alt="Influencers Planet" className="size-full object-cover" />
+            <img src="/assets/logo.jpg" alt="Influencer Planet" className="size-full object-cover" />
           </span>
           <span className="flex flex-col">
             <span className="flex items-center gap-1.5">
               <span className="font-display text-xl font-extrabold leading-[25px] tracking-[-0.5px] text-ink">
-                Influencers<span className="text-amber-500">Planet</span>
+                Influencer<span className="text-amber-500">Planet</span>
               </span>
               <span className="hidden rounded-lg bg-amber-500/20 px-1.5 text-[10px] font-extrabold uppercase leading-[26.4px] tracking-[0.5px] text-ink sm:block xl:hidden 2xl:block">
                 Hub

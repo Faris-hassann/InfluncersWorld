@@ -46,7 +46,7 @@ const collectionMeta: Record<
     titleEn: 'All Dispatches & Press Coverage.',
     titleAr: 'جميع الأخبار والتغطيات الصحفية.',
     subtitleEn:
-      'Latest book agreements, Cairo International Book Fair highlights, awards, and institutional announcements from Influencers Planet.',
+      'Latest book agreements, Cairo International Book Fair highlights, awards, and institutional announcements from Influencer Planet.',
     subtitleAr:
       'أحدث اتفاقيات النشر وتغطيات معرض القاهرة الدولي للكتاب والجوائز والبيانات الرسمية لمنصة كوكب المؤثرين.',
     icon: Newspaper,
@@ -54,7 +54,7 @@ const collectionMeta: Record<
   podcasts: {
     badgeEn: 'Podcast · Cairo Business Radio',
     badgeAr: 'البودكاست · راديو بيزنس القاهرة',
-    titleEn: '#Influencers_Planet Podcast Episodes.',
+    titleEn: '#Influencer_Planet Podcast Episodes.',
     titleAr: 'حلقات بودكاست #كوكب_المؤثرين.',
     subtitleEn:
       'Two seasons hosted by Dr. Germien Amer on Cairo Business Radio unpacking digital credibility, creator ethics, and the creator economy.',
@@ -304,7 +304,7 @@ export function CollectionPage({
         ) : (
           <p className="mt-10 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-10 text-center text-sm text-neutral-500">
             {editions.loading
-              ? t('Loading from Influencers Planet…', 'جارٍ التحميل من كوكب المؤثرين…')
+              ? t('Loading from Influencer Planet…', 'جارٍ التحميل من كوكب المؤثرين…')
               : t('No matching records found.', 'لا توجد نتائج مطابقة.')}
           </p>
         )}

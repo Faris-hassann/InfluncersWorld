@@ -75,14 +75,14 @@ const founderGallery = [
     image: '/assets/books/book-4.jpg',
     tagEn: '2025 Edition',
     tagAr: 'إصدار ٢٠٢٥',
-    titleEn: 'Influencers Planet (EN)',
+    titleEn: 'Influencer Planet (EN)',
     titleAr: 'كوكب المؤثرين (إنجليزي)',
   },
   {
     image: '/assets/books/book-6.jpg',
     tagEn: '2026 Edition',
     tagAr: 'إصدار ٢٠٢٦',
-    titleEn: 'Tale of Influencers Planets',
+    titleEn: 'Tale of Influencer Planets',
     titleAr: 'حكاية كواكب المؤثرين',
   },
   {

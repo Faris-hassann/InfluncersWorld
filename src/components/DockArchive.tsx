@@ -125,7 +125,7 @@ export function DockArchive({
           </div>
           <p className="max-w-[400px] text-sm leading-relaxed text-neutral-600 sm:text-base">
             {t(
-              'Browse real-time Articles, News, Books, Categories, and Awards synced straight from the Influencers Planet database inside a macOS-inspired Dock workspace.',
+              'Browse real-time Articles, News, Books, Categories, and Awards synced straight from the Influencer Planet database inside a macOS-inspired Dock workspace.',
               'تصفح المقالات والأخبار والكتب والتصنيفات والجوائز المحدثة مباشرة من قاعدة بيانات كوكب المؤثرين.'
             )}
           </p>
@@ -149,7 +149,7 @@ export function DockArchive({
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5 font-bold">
                 <SpeechBubbleMark className="h-4 w-4 text-gold-dark" />
-                <span>Influencers OS</span>
+                <span>Influencer OS</span>
               </span>
               <div className="hidden sm:flex items-center gap-3 text-neutral-700">
                 <button
@@ -287,7 +287,7 @@ export function DockArchive({
                       </p>
                     </div>
                     <div className="rounded-xl p-3">
-                      <p className="text-xs font-bold text-charcoal">Influencers Code</p>
+                      <p className="text-xs font-bold text-charcoal">Influencer Code</p>
                       <p className="text-[11px] text-neutral-500 mt-0.5">
                         First age-segmented ethical code in the region.
                       </p>
@@ -304,7 +304,7 @@ export function DockArchive({
                         </h3>
                         <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                           Dr. Germien Amer leads Corporate &amp; Internal Communication at The United
-                          Bank (Egypt) and founded Influencers Planet as a specialized knowledge
+                          Bank (Egypt) and founded Influencer Planet as a specialized knowledge
                           platform examining digital credibility, AI-driven communication, and
                           responsible content creation.
                         </p>

@@ -31,35 +31,35 @@ const subRoutes = [
   {
     dir: 'founder',
     pathname: '/founder/',
-    title: 'Dr. Germien Amer | Founder of Influencers Planet',
+    title: 'Dr. Germien Amer | Founder of Influencer Planet',
     description:
-      'Meet Dr. Germien Amer, founder of Influencers Planet, Head of Corporate & Internal Communications at The United Bank, author of 8 books, and researcher in digital media.',
+      'Meet Dr. Germien Amer, founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, author of 8 books, and researcher in digital media.',
   },
   {
     dir: 'articles',
     pathname: '/articles/',
-    title: 'Articles & Insights | Influencers Planet — Dr. Germien Amer',
+    title: 'Articles & Insights | Influencer Planet — Dr. Germien Amer',
     description:
       'Read Dr. Germien Amer’s specialized columns and articles on digital influence, AI literacy, corporate communication, and media ethics.',
   },
   {
     dir: 'news',
     pathname: '/news/',
-    title: 'News & Dispatches | Influencers Planet — Dr. Germien Amer',
+    title: 'News & Dispatches | Influencer Planet — Dr. Germien Amer',
     description:
-      'Latest press releases, book announcements, Cairo International Book Fair updates, and media dispatches from Influencers Planet.',
+      'Latest press releases, book announcements, Cairo International Book Fair updates, and media dispatches from Influencer Planet.',
   },
   {
     dir: 'podcasts',
     pathname: '/podcasts/',
-    title: '#Influencers_Planet Podcast | Cairo Business Radio — Dr. Germien Amer',
+    title: '#Influencer_Planet Podcast | Cairo Business Radio — Dr. Germien Amer',
     description:
-      'Explore all episodes of the #Influencers_Planet podcast hosted by Dr. Germien Amer on Cairo Business Radio covering digital trust and the creator economy.',
+      'Explore all episodes of the #Influencer_Planet podcast hosted by Dr. Germien Amer on Cairo Business Radio covering digital trust and the creator economy.',
   },
   {
     dir: 'events',
     pathname: '/events/',
-    title: 'Events, Book Fairs & Speaking | Influencers Planet — Dr. Germien Amer',
+    title: 'Events, Book Fairs & Speaking | Influencer Planet — Dr. Germien Amer',
     description:
       'Keynote appearances, Cairo International Book Fair signings, media ethics forums, and leadership panels featuring Dr. Germien Amer.',
   },
