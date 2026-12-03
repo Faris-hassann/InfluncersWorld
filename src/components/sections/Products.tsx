@@ -117,7 +117,7 @@ export default function Products() {
                           <DirectImage
                             src={book.imageUrl}
                             alt={book.title}
-                            fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                            fallbackSrc="/assets/germien-amer-book-signing.webp"
                             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />

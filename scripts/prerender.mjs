@@ -1,94 +1,97 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+// Prerenders every route — including one page per article and news item — in
+// English and Arabic to static HTML with route-specific <head> tags, then writes
+// 404.html, sitemap.xml and robots.txt.
+// All SEO data comes from src/lib/seo.ts (exposed through the SSR bundle).
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const outputDirectory = resolve('dist');
 const templatePath = resolve(outputDirectory, 'index.html');
-const serverEntry = resolve(outputDirectory, 'server', 'entry-server.js');
+const serverDirectory = resolve(outputDirectory, 'server');
 const template = await readFile(templatePath, 'utf8');
-const { render } = await import(pathToFileURL(serverEntry).href);
+const ssr = await import(pathToFileURL(resolve(serverDirectory, 'entry-server.js')).href);
+const {
+  LANGS,
+  SITE_URL,
+  PAGE_DATA_ELEMENT_ID,
+  api,
+  articleToDetail,
+  buildHead,
+  buildRobots,
+  buildSitemap,
+  editionsScript,
+  headToHtml,
+  indexablePaths,
+  jsonScript,
+  localizeHref,
+  newsToDetail,
+  render,
+  routeSeoMap,
+  setEditionsSnapshot,
+  trimSnapshot,
+} = ssr;
 
-const renderPage = (source, pathname) =>
-  source.replace('<div id="root"></div>', () => '<div id="root">' + render(pathname) + '</div>');
-
-const applySeo = (source, title, description) =>
-  source
-    .replace(/<title>[^<]*<\/title>/, '<title>' + title + '</title>')
-    .replace(/(property="og:title" content=")[^"]*/, '$1' + title)
-    .replace(/(name="twitter:title" content=")[^"]*/, '$1' + title)
-    .replace(/((?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, '$1' + description);
-
-await writeFile(templatePath, renderPage(template, '/'), 'utf8');
-
-const subRoutes = [
-  {
-    dir: 'about',
-    pathname: '/about/',
-    title: 'About Us | Influencer Planet — Overview, Objectives, Vision & Mission',
-    description:
-      'Discover Influencer Planet: a specialized media communication and knowledge platform for the digital influence industry, its strategic objectives, vision, and mission.',
-  },
-  {
-    dir: 'code-of-conduct',
-    pathname: '/code-of-conduct/',
-    title: 'Code of Conduct | Influencer Planet — Ethical & Professional Charter',
-    description:
-      'Explore Influencer Planet’s Professional and Ethical Code of Conduct for influencer and content creators.',
-  },
-  {
-    dir: 'terms',
-    pathname: '/terms/',
-    title: 'Terms & Conditions of Membership and Use | Influencer Planet',
-    description:
-      'Read the Terms & Conditions of Membership and Use for Influencer Planet.',
-  },
-  {
-    dir: 'collaboration-agreement',
-    pathname: '/collaboration-agreement/',
-    title: 'Collaboration Agreement | Influencer Planet — Proposed Agency Contract',
-    description:
-      'Review the Proposed Influencer–Advertising Agency Collaboration Agreement from Influencer Planet.',
-  },
-  {
-    dir: 'founder',
-    pathname: '/founder/',
-    title: 'Dr. Germien Amer | Founder of Influencer Planet',
-    description:
-      'Meet Dr. Germien Amer, founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, author of 8 books, and researcher in digital media.',
-  },
-  {
-    dir: 'articles',
-    pathname: '/articles/',
-    title: 'Articles & Insights | Influencer Planet — Dr. Germien Amer',
-    description:
-      'Read Dr. Germien Amer’s specialized columns and articles on digital influence, AI literacy, corporate communication, and media ethics.',
-  },
-  {
-    dir: 'news',
-    pathname: '/news/',
-    title: 'News & Dispatches | Influencer Planet — Dr. Germien Amer',
-    description:
-      'Latest press releases, book announcements, Cairo International Book Fair updates, and media dispatches from Influencer Planet.',
-  },
-  {
-    dir: 'podcasts',
-    pathname: '/podcasts/',
-    title: '#Influencer_Planet Podcast | Cairo Business Radio — Dr. Germien Amer',
-    description:
-      'Explore all episodes of the #Influencer_Planet podcast hosted by Dr. Germien Amer on Cairo Business Radio covering digital trust and the creator economy.',
-  },
-  {
-    dir: 'events',
-    pathname: '/events/',
-    title: 'Events, Book Fairs & Speaking | Influencer Planet — Dr. Germien Amer',
-    description:
-      'Keynote appearances, Cairo International Book Fair signings, media ethics forums, and leadership panels featuring Dr. Germien Amer.',
-  },
-];
-
-for (const route of subRoutes) {
-  const dirPath = resolve(outputDirectory, route.dir);
-  const html = applySeo(template, route.title, route.description);
-  await mkdir(dirPath, { recursive: true });
-  await writeFile(resolve(dirPath, 'index.html'), renderPage(html, route.pathname), 'utf8');
+// ---------------------------------------------------------------------------
+// Content from the API (articles, news, categories)
+// ---------------------------------------------------------------------------
+const [articles, news, categories] = await Promise.all([api.getArticles(), api.getNews(), api.getCategories()]);
+if (!articles.length && !news.length) {
+  console.warn('[prerender] The API returned no articles or news — article pages and list snapshots are skipped.');
 }
+const snapshot = trimSnapshot({ articles, news, categories });
+setEditionsSnapshot(snapshot);
+const snapshotTag = editionsScript(snapshot);
+const details = [...articles.map(articleToDetail), ...news.map(newsToDetail)];
+
+// Drop verification tags whose env variable was not provided.
+const baseTemplate = template.replace(/\s*<meta name="[^"]+" content="(%VITE_[A-Z0-9_]+%)?" \/>/g, '');
+
+function page(pathname, normalizedPath, lang, detail = null) {
+  const head = headToHtml(buildHead(normalizedPath, lang, detail));
+  const data = snapshotTag + (detail ? jsonScript(PAGE_DATA_ELEMENT_ID, detail) : '');
+  return baseTemplate
+    .replace(/<html lang="en" dir="ltr">/, lang === 'ar' ? '<html lang="ar" dir="rtl">' : '<html lang="en" dir="ltr">')
+    .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
+    .replace(
+      '<div id="root"></div>',
+      () => `<div id="root" data-path="${pathname}">${render(pathname, detail)}</div>\n    ${data}`,
+    );
+}
+
+async function write(relativePath, contents) {
+  const target = resolve(outputDirectory, relativePath);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, contents, 'utf8');
+}
+
+let count = 0;
+for (const normalizedPath of indexablePaths) {
+  for (const lang of LANGS) {
+    const pathname = localizeHref(routeSeoMap[normalizedPath].path, lang); // e.g. /ar/about/
+    await write(pathname.slice(1) + 'index.html', page(pathname, normalizedPath, lang));
+    count += 1;
+  }
+}
+
+for (const detail of details) {
+  for (const lang of LANGS) {
+    const pathname = localizeHref(detail.path, lang); // e.g. /ar/articles/digital-twin-5/
+    await write(pathname.slice(1) + 'index.html', page(pathname, detail.path.replace(/\/$/, ''), lang, detail));
+    count += 1;
+  }
+}
+
+// Served by the host with a real 404 status for unknown URLs (noindex).
+await write('404.html', page('/404/', '/404', 'en'));
+
+const today = new Date().toISOString().slice(0, 10);
+await write('sitemap.xml', buildSitemap(today, details));
+await write('robots.txt', buildRobots());
+
+// The SSR bundle is only needed at build time; never deploy it.
+await rm(serverDirectory, { recursive: true, force: true });
+
+console.log(
+  `Prerendered ${count} pages (${articles.length} articles, ${news.length} news, both languages) + 404 for ${SITE_URL}; wrote sitemap.xml and robots.txt`,
+);

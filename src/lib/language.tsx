@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
+import { localizeHref } from './seo';
 
 export type Language = 'en' | 'ar';
 
@@ -8,6 +9,8 @@ type LanguageContextValue = {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: (en: string, ar: string) => string;
+  /** Localizes an internal href for the active language ('/about/' -> '/ar/about/'). */
+  lh: (href: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -16,36 +19,38 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLanguage: () => {},
   toggleLanguage: () => {},
   t: (en) => en,
+  lh: (href) => href,
 });
 
-const STORAGE_KEY = 'influencers-planet-lang';
+export const LANGUAGE_STORAGE_KEY = 'influencers-planet-lang';
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'ar' || saved === 'en') {
-        setLanguageState(saved);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-  }, []);
-
+/**
+ * The language is derived from the URL (/ar/... = Arabic) by App, so every
+ * language version has its own crawlable, prerendered URL. Changing language
+ * navigates to the matching URL via `onChange`.
+ */
+export function LanguageProvider({
+  language,
+  onChange,
+  children,
+}: {
+  language: Language;
+  onChange: (lang: Language) => void;
+  children: ReactNode;
+}) {
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  }, [language]);
+
+  const setLanguage = (lang: Language) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, language);
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
     } catch {
       // Ignore storage access errors
     }
-  }, [language]);
-
-  const setLanguage = (lang: Language) => setLanguageState(lang);
-  const toggleLanguage = () => setLanguageState((prev) => (prev === 'en' ? 'ar' : 'en'));
+    if (lang !== language) onChange(lang);
+  };
   const t = (en: string, ar: string) => (language === 'ar' ? ar : en);
 
   return (
@@ -54,8 +59,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         language,
         isArabic: language === 'ar',
         setLanguage,
-        toggleLanguage,
+        toggleLanguage: () => setLanguage(language === 'en' ? 'ar' : 'en'),
         t,
+        lh: (href: string) => localizeHref(href, language),
       }}
     >
       {children}

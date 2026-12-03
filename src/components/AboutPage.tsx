@@ -18,7 +18,7 @@ import { useLanguage } from '../lib/language';
 const aboutPhones = [
   {
     href: '/#books',
-    image: '/assets/aboutusMobile1.jpeg',
+    image: '/assets/aboutusMobile1.webp',
     altEn: 'Influencer Planet publication and research overview',
     altAr: 'كوكب المؤثرين — نظرة عامة على البحث والإصدارات',
     badgeEn: 'Publication',
@@ -32,7 +32,7 @@ const aboutPhones = [
   },
   {
     href: '/#about-overview',
-    image: '/assets/aboutusMobile2.jpeg',
+    image: '/assets/aboutusMobile2.webp',
     altEn: 'Digital creator studio and influencer media ecosystem',
     altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
     badgeEn: 'Since Jan 2023',
@@ -46,7 +46,7 @@ const aboutPhones = [
   },
   {
     href: '/#books',
-    image: '/assets/aboutusMobile3.jpeg',
+    image: '/assets/aboutusMobile3.webp',
     altEn: 'Digital safety and cybersecurity awareness',
     altAr: 'الوعي السيبراني والأمان الرقمي',
     badgeEn: 'Digital Safety',
@@ -62,7 +62,7 @@ const aboutPhones = [
 
 const aboutGallery = [
   {
-    image: '/assets/mobile1.jpeg',
+    image: '/assets/mobile1.webp',
     labelEn: 'Global Influence',
     labelAr: 'التأثير العالمي',
     titleEn: 'Media & Mass Communication',
@@ -70,7 +70,7 @@ const aboutGallery = [
     objectPosition: 'object-center',
   },
   {
-    image: '/assets/germien-amer-book-signing.jpg',
+    image: '/assets/germien-amer-book-signing.webp',
     labelEn: 'Research & Authorship',
     labelAr: 'البحث والتأليف',
     titleEn: '8 Specialized Books',
@@ -78,7 +78,7 @@ const aboutGallery = [
     objectPosition: 'object-top',
   },
   {
-    image: '/assets/books/book-1.jpg',
+    image: '/assets/books/book-1.webp',
     labelEn: 'Foundational Work',
     labelAr: 'الإصدار التأسيسي',
     titleEn: 'Power of Influencer',
@@ -86,7 +86,7 @@ const aboutGallery = [
     objectPosition: 'object-center',
   },
   {
-    image: '/assets/books/book-3.jpg',
+    image: '/assets/books/book-3.webp',
     labelEn: 'Inclusive Access',
     labelAr: 'الوصول الشامل',
     titleEn: '50 Metaversal Shots',
@@ -100,7 +100,7 @@ export function AboutPage({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   const overviewParagraphs = isArabic
     ? documents.overviewAr.slice(1)
@@ -165,7 +165,7 @@ export function AboutPage({
             {/* Center Hero Copy */}
             <div className="pointer-events-auto relative z-10 mx-auto max-w-[820px] text-center">
               <a
-                href="/"
+                href={lh('/')}
                 onClick={(e) => onNavigate('/', e)}
                 className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
               >
@@ -189,7 +189,7 @@ export function AboutPage({
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="/founder/"
+                  href={lh('/founder/')}
                   onClick={(e) => onNavigate('/founder/', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
@@ -197,7 +197,7 @@ export function AboutPage({
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
-                  href="/#books"
+                  href={lh('/#books')}
                   onClick={(e) => onNavigate('/#books', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
                 >
@@ -226,7 +226,7 @@ export function AboutPage({
                 return (
                   <a
                     key={phone.titleEn}
-                    href={phone.href}
+                    href={lh(phone.href)}
                     onClick={(e) => onNavigate(phone.href, e)}
                     className={`group relative shrink-0 ${tiltClass} ${
                       phone.center
@@ -239,6 +239,8 @@ export function AboutPage({
                         <img
                           src={phone.image}
                           alt={t(phone.altEn, phone.altAr)}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                         />
                         <div

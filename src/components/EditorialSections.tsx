@@ -14,39 +14,8 @@ import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { DirectImage } from './lib_proxy';
-
-const faqs = [
-  {
-    qEn: 'Who is Dr. Germien Amer?',
-    qAr: 'من هي د. جرمين عامر؟',
-    aEn: 'Dr. Germien Amer is an Egyptian media and corporate communication leader, author and researcher in influencer media. She has led corporate and internal communication at The United Bank since 2007, holds a PhD in Mass Communication, and founded Influencer Planet.',
-    aAr: 'د. جرمين عامر إعلامية مصرية وقائدة في مجال الاتصال المؤسسي، وكاتبة وباحثة في إعلام المؤثرين. تقود الاتصال المؤسسي والداخلي في المصرف المتحد منذ عام ٢٠٠٧، وتحمل دكتوراه في الإعلام، وأسست منصة كوكب المؤثرين.',
-  },
-  {
-    qEn: 'What is Influencer Planet (كوكب المؤثرين)?',
-    qAr: 'ما هو كوكب المؤثرين (Influencer Planet)؟',
-    aEn: 'Influencer Planet is a bilingual knowledge and media platform founded by Dr. Germien Amer and dedicated to the influence industry. It spans eight books, over 100 articles, academic research, and the #Influencer_Planet podcast on Cairo Business Radio.',
-    aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم ثمانية كتب وأكثر من ١٠٠ مقال وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
-  },
-  {
-    qEn: 'What books has Dr. Germien Amer written?',
-    qAr: 'ما هي الكتب التي ألّفتها د. جرمين عامر؟',
-    aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Power of Influencer on Social Media (2023), 50 Metaversal Shots (2024, also in Braille), Influencer Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',
-    aAr: 'أصدرت سبعة كتب ووقّعت عقد كتابها الثامن «مهندسو التأثير الإعلامي على كوكب المؤثرين». ومن أبرز عناوينها: قوة المؤثرين عبر وسائل التواصل الاجتماعي (٢٠٢٣)، و٥٠ لقطة ميتافيرسية (٢٠٢٤ - متاح أيضاً بطريقة برايل)، وكوكب المؤثرين (٢٠٢٥)، وحكايات كوكب المؤثرين (٢٠٢٦)، ومسرح الجريمة السيبرانية (٢٠٢٦).',
-  },
-  {
-    qEn: 'What is the code of conduct for influencers?',
-    qAr: 'ما هو ميثاق الشرف المهني للمؤثرين؟',
-    aEn: 'Dr. Amer launched the region’s first ethical and professional code of conduct for influencers segmented by age, establishing clear standards for transparency, paid-content disclosure, and child influencer protection.',
-    aAr: 'أطلقت د. عامر أول ميثاق شرف مهني وأخلاقي للمؤثرين في المنطقة مصنفاً حسب الفئات العمرية، ليضع معايير واضحة للشفافية والإفصاح عن المحتوى المدفوع وحماية الأطفال المؤثرين.',
-  },
-  {
-    qEn: 'How can I invite Dr. Germien Amer to speak?',
-    qAr: 'كيف يمكنني دعوة د. جرمين عامر للتحدث؟',
-    aEn: 'Use the Contact us form below and select Speaking invitation or Media inquiry. Include the event date, format, audience, and language (Arabic or English).',
-    aAr: 'استخدم نموذج «تواصل معنا» أدناه واختر «دعوة للتحدث» أو «استفسار إعلامي»، مع توضيح تاريخ الفعالية وطبيعتها والجمهور واللغة (العربية أو الإنجليزية).',
-  },
-] as const;
+import { ReadCard } from './ReadCard';
+import { faqs } from '../content/faqs';
 
 export function EditorialSections({
   editions,
@@ -58,7 +27,7 @@ export function EditorialSections({
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   const filteredArticles =
     selectedCategory === 'all'
@@ -127,17 +96,17 @@ export function EditorialSections({
           {visibleArticles.length > 0 ? (
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {visibleArticles.map((art, idx) => (
-                <button
+                <ReadCard
                   key={art.id ?? idx}
-                  type="button"
-                  onClick={() => onRead(art)}
+                  item={art}
+                  onRead={onRead}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
                 >
                   <div className="relative h-52 w-full overflow-hidden bg-charcoal">
                     <DirectImage
                       src={art.image}
                       alt={isArabic && art.titleAr ? art.titleAr : art.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                      fallbackSrc="/assets/germien-amer-book-signing.webp"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {art.category && (
@@ -170,7 +139,7 @@ export function EditorialSections({
                       <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
-                </button>
+                </ReadCard>
               ))}
             </div>
           ) : (
@@ -183,7 +152,7 @@ export function EditorialSections({
 
           <div className="mt-10 text-center">
             <a
-              href="/articles/"
+              href={lh('/articles/')}
               onClick={(e) => onNavigate('/articles/', e)}
               className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
             >
@@ -211,7 +180,7 @@ export function EditorialSections({
               </h2>
             </div>
             <a
-              href="/news/"
+              href={lh('/news/')}
               onClick={(e) => onNavigate('/news/', e)}
               className="btn-hover self-start inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
             >
@@ -222,16 +191,16 @@ export function EditorialSections({
 
           {/* Featured Lead Story */}
           {leadNews && (
-            <button
-              type="button"
-              onClick={() => onRead(leadNews)}
+            <ReadCard
+              item={leadNews}
+              onRead={onRead}
               className="group mt-10 grid w-full overflow-hidden rounded-[28px] border border-[#e5decb] bg-[#faf9f6] text-start shadow-bento transition-all duration-300 hover:border-gold/50 lg:grid-cols-12"
             >
               <div className="relative min-h-[260px] lg:col-span-6 overflow-hidden bg-charcoal">
                 <DirectImage
                   src={leadNews.image}
                   alt={isArabic && leadNews.titleAr ? leadNews.titleAr : leadNews.title}
-                  fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                  fallbackSrc="/assets/germien-amer-book-signing.webp"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold text-charcoal shadow">
@@ -260,24 +229,24 @@ export function EditorialSections({
                   <ArrowRight size={14} className="text-gold-dark transition-transform group-hover:translate-x-1" />
                 </span>
               </div>
-            </button>
+            </ReadCard>
           )}
 
           {/* Additional News Cards */}
           {moreNews.length > 0 && (
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {moreNews.map((item, idx) => (
-                <button
+                <ReadCard
                   key={item.id ?? idx}
-                  type="button"
-                  onClick={() => onRead(item)}
+                  item={item}
+                  onRead={onRead}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-bento"
                 >
                   <div className="h-40 w-full overflow-hidden bg-charcoal">
                     <DirectImage
                       src={item.image}
                       alt={isArabic && item.titleAr ? item.titleAr : item.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                      fallbackSrc="/assets/germien-amer-book-signing.webp"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
@@ -294,7 +263,7 @@ export function EditorialSections({
                       {t('Open story', 'اقرأ التفاصيل')} <ArrowRight size={12} />
                     </span>
                   </div>
-                </button>
+                </ReadCard>
               ))}
             </div>
           )}
@@ -343,7 +312,7 @@ export function EditorialSections({
                   {t('YouTube Channel', 'قناة يوتيوب')}
                 </a>
                 <a
-                  href="/podcasts/"
+                  href={lh('/podcasts/')}
                   onClick={(e) => onNavigate('/podcasts/', e)}
                   className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold/40 bg-transparent px-5 py-3 text-xs font-bold text-gold-light hover:bg-gold-metallic hover:text-charcoal"
                 >
@@ -431,7 +400,7 @@ export function EditorialSections({
                   <ArrowRight size={14} />
                 </a>
                 <a
-                  href="/events/"
+                  href={lh('/events/')}
                   onClick={(e) => onNavigate('/events/', e)}
                   className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-3 text-xs font-bold text-charcoal hover:bg-[#faf8f3]"
                 >
@@ -443,10 +412,10 @@ export function EditorialSections({
 
             <div className="lg:col-span-7 divide-y divide-[#e6dfd0] rounded-3xl border border-[#eae4d7] bg-white px-6 shadow-bento">
               {editions.events.slice(0, 6).map((ev, idx) => (
-                <button
+                <ReadCard
                   key={ev.id ?? idx}
-                  type="button"
-                  onClick={() => onRead(ev)}
+                  item={ev}
+                  onRead={onRead}
                   className="group flex w-full items-center justify-between gap-4 py-5 text-start"
                 >
                   <div>
@@ -460,7 +429,7 @@ export function EditorialSections({
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e5decb] text-charcoal transition-colors duration-300 group-hover:border-gold group-hover:bg-gold-metallic">
                     <ChevronRight size={16} />
                   </span>
-                </button>
+                </ReadCard>
               ))}
             </div>
           </div>

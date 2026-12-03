@@ -19,7 +19,7 @@ import { DirectImage } from './lib_proxy';
 const founderPhones = [
   {
     href: '/#books',
-    image: '/assets/germien-amer-book-signing.jpg',
+    image: '/assets/germien-amer-book-signing.webp',
     altEn: 'Dr. Germien Amer signing her eighth book agreement',
     altAr: 'د. جرمين عامر توقع عقد كتابها الثامن',
     badgeEn: 'Authorship',
@@ -34,7 +34,7 @@ const founderPhones = [
   },
   {
     href: '#founder-bio',
-    image: '/assets/germien-amer-portrait.jpg',
+    image: '/assets/germien-amer-portrait.webp',
     altEn: 'Dr. Germien Amer portrait at Cairo International Book Fair',
     altAr: 'د. جرمين عامر في معرض القاهرة الدولي للكتاب',
     badgeEn: 'Founder',
@@ -49,7 +49,7 @@ const founderPhones = [
   },
   {
     href: '#founder-awards',
-    image: '/assets/germien-amer-leaders-award.jpg',
+    image: '/assets/germien-amer-leaders-award.webp',
     altEn: 'Dr. Germien Amer receiving Leaders Platform award',
     altAr: 'د. جرمين عامر تتسلم جائزة منصة القادة',
     badgeEn: 'Recognition',
@@ -66,28 +66,28 @@ const founderPhones = [
 
 const founderGallery = [
   {
-    image: '/assets/books/book-2.jpg',
+    image: '/assets/books/book-2.webp',
     tagEn: '2024 Edition',
     tagAr: 'إصدار ٢٠٢٤',
     titleEn: '50 Metaversal Shots',
     titleAr: '٥٠ لقطة ميتافيرسية',
   },
   {
-    image: '/assets/books/book-4.jpg',
+    image: '/assets/books/book-4.webp',
     tagEn: '2025 Edition',
     tagAr: 'إصدار ٢٠٢٥',
     titleEn: 'Influencer Planet (EN)',
     titleAr: 'كوكب المؤثرين (إنجليزي)',
   },
   {
-    image: '/assets/books/book-6.jpg',
+    image: '/assets/books/book-6.webp',
     tagEn: '2026 Edition',
     tagAr: 'إصدار ٢٠٢٦',
     titleEn: 'Tale of Influencer Planets',
     titleAr: 'حكاية كواكب المؤثرين',
   },
   {
-    image: '/assets/books/book-8.jpg',
+    image: '/assets/books/book-8.webp',
     tagEn: 'Latest Release',
     tagAr: 'أحدث إصدار',
     titleEn: 'Influential Power Creator',
@@ -134,7 +134,7 @@ export function FounderPage({
   onRead: (item: ReadingItem) => void;
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   return (
     <div className="bg-white">
@@ -189,7 +189,7 @@ export function FounderPage({
             {/* Center Hero Copy */}
             <div className="pointer-events-auto relative z-10 mx-auto max-w-[820px] text-center">
               <a
-                href="/"
+                href={lh('/')}
                 onClick={(e) => onNavigate('/', e)}
                 className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
               >
@@ -221,7 +221,7 @@ export function FounderPage({
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="/#contact"
+                  href={lh('/#contact')}
                   onClick={(e) => onNavigate('/#contact', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
@@ -229,7 +229,7 @@ export function FounderPage({
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
-                  href="/#books"
+                  href={lh('/#books')}
                   onClick={(e) => onNavigate('/#books', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
                 >
@@ -278,7 +278,7 @@ export function FounderPage({
                 return (
                   <a
                     key={phone.titleEn}
-                    href={phone.href}
+                    href={lh(phone.href)}
                     onClick={(e) => onNavigate(phone.href, e)}
                     className={`group relative shrink-0 ${tiltClass} ${
                       phone.center
@@ -291,6 +291,8 @@ export function FounderPage({
                         <img
                           src={phone.image}
                           alt={t(phone.altEn, phone.altAr)}
+                          loading="lazy"
+                          decoding="async"
                           className={`h-full w-full object-cover ${phone.objectPosition} transition-transform duration-500 group-hover:scale-105`}
                         />
                         <div
@@ -379,9 +381,12 @@ export function FounderPage({
         <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
         <figure className="relative lg:col-span-5 lg:sticky lg:top-28 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
           <img
-            src="/assets/germien-amer-leaders-award.jpg"
+            src="/assets/germien-amer-leaders-award.webp"
             alt={t('Dr. Germien Amer accepting an award on stage', 'د. جرمين عامر تتسلم جائزة على المنصة')}
             loading="lazy"
+            decoding="async"
+            width="1280"
+            height="700"
             className="w-full rounded-2xl object-cover"
           />
           <figcaption className="p-3 text-xs font-medium text-neutral-600">
@@ -418,7 +423,7 @@ export function FounderPage({
               </h2>
             </div>
             <a
-              href="/#books"
+              href={lh('/#books')}
               onClick={(e) => onNavigate('/#books', e)}
               className="btn-hover inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-[#faf8f3] px-4 py-2 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
             >
@@ -430,7 +435,7 @@ export function FounderPage({
             {founderGallery.map((book) => (
               <a
                 key={book.titleEn}
-                href="/#books"
+                href={lh('/#books')}
                 onClick={(e) => onNavigate('/#books', e)}
                 className="group relative overflow-hidden rounded-3xl border border-[#eae4d7] bg-charcoal shadow-bento aspect-[4/3]"
               >
@@ -481,7 +486,7 @@ export function FounderPage({
                   <DirectImage
                     src={award.image}
                     alt={isArabic && award.titleAr ? award.titleAr : award.title}
-                    fallbackSrc="/assets/germien-amer-leaders-award.jpg"
+                    fallbackSrc="/assets/germien-amer-leaders-award.webp"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

@@ -33,7 +33,7 @@ const announcement: ReadingItem = {
   titleAr: documents.newsAr[0],
   description: documents.newsEn.slice(6).join('\n\n'),
   descriptionAr: documents.newsAr.slice(6).join('\n\n'),
-  image: '/assets/germien-amer-book-signing.jpg',
+  image: '/assets/germien-amer-book-signing.webp',
   date: '2026-10-06',
   kind: 'News',
 };
@@ -47,7 +47,7 @@ const podcastIntro: ReadingItem = {
 
 const eventArchive: ReadingItem = {
   title: 'Influencer Planet at the Cairo International Book Fair',
-  image: '/assets/germien-amer-book-signing.jpg',
+  image: '/assets/germien-amer-book-signing.webp',
   description: 'Dr. Germien Amer’s books on influence, responsibility and digital culture have been showcased at the Cairo International Book Fair in Arabic and English.',
   kind: 'Event',
 };
@@ -55,7 +55,7 @@ const eventArchive: ReadingItem = {
 const recognition: ReadingItem = {
   title: 'Dr. Germien Amer receives the Inspirers of Change award',
   description: 'The Leaders Platform recognized Dr. Germien Amer for her work in media and communication.',
-  image: '/assets/germien-amer-leaders-award.jpg',
+  image: '/assets/germien-amer-leaders-award.webp',
   kind: 'Recognition',
 };
 
@@ -286,7 +286,7 @@ function RecognitionDock({ items, onRead }: { items: ReadingItem[]; onRead: Read
         </div>
         <div className="recognition-desktop">
           <div className="recognition-window" id="recognition-preview" aria-live="polite">
-            <DirectImage src={item.image} fallbackSrc="/assets/germien-amer-leaders-award.jpg" alt="" />
+            <DirectImage src={item.image} fallbackSrc="/assets/germien-amer-leaders-award.webp" alt="" />
             <div>
               {item.date && <span className="item-date">{dateLabel(item.date)}</span>}
               <h3>{item.title}</h3>

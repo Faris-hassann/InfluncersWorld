@@ -62,7 +62,7 @@ export interface DirectImageProps extends ImgHTMLAttributes<HTMLImageElement> {
  */
 export function DirectImage({
   src,
-  fallbackSrc = '/assets/germien-amer-book-signing.jpg',
+  fallbackSrc = '/assets/germien-amer-book-signing.webp',
   driveSize = 1200,
   alt = '',
   className,
@@ -103,6 +103,7 @@ export function DirectImage({
       className={className}
       onError={handleError}
       loading="lazy"
+      decoding="async"
       {...rest}
     />
   );

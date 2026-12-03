@@ -103,7 +103,7 @@ export default function Header() {
           </a>
           <span className="hidden border-l-2 border-zinc-200 pl-1.5 sm:flex">
             <img
-              src="/assets/germien-amer-portrait.jpg"
+              src="/assets/germien-amer-portrait.webp"
               alt="Dr. Germien Amer"
               className="size-9 rounded-full object-cover shadow-[0_0_0_2px_#f59e0b,0_1px_2px_0_rgba(0,0,0,0.05)]"
             />

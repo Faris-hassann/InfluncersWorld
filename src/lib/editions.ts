@@ -10,6 +10,7 @@ import {
   type Podcast,
 } from './api';
 import { documents } from '../content/documents';
+import { detailPath, readEditionsSnapshot } from './content';
 import staticBooks from '../content/books.json';
 
 export type ReadingItem = {
@@ -24,6 +25,8 @@ export type ReadingItem = {
   video?: string | null;
   category?: string | null;
   kind: string;
+  /** Set for articles and news: their own page (opens instead of the reading dialog). */
+  href?: string;
 };
 
 export const staticBookItems: ReadingItem[] = staticBooks.map((book) => ({
@@ -43,7 +46,7 @@ export const fallbackNewsAnnouncement: ReadingItem = {
   titleAr: documents.newsAr[0],
   description: documents.newsEn.slice(6).join('\n\n'),
   descriptionAr: documents.newsAr.slice(6).join('\n\n'),
-  image: '/assets/germien-amer-book-signing.jpg',
+  image: '/assets/germien-amer-book-signing.webp',
   date: '2026-10-06',
   kind: 'News',
 };
@@ -56,7 +59,7 @@ export const fallbackPodcasts: ReadingItem[] = [
       'Hosted by Dr. Germien Amer across two seasons on Cairo Business Radio (CBR), examining how influence is built and monetised, digital credibility, creator ethics, and the future of the creator economy.',
     descriptionAr:
       'قدمت د. جرمين عامر موسمين متتاليين على راديو بيزنس القاهرة (CBR)، تناول فيهما صناعة التأثير واقتصاد صناع المحتوى والمصداقية الرقمية وأخلاقيات المؤثرين.',
-    image: '/assets/germien-amer-book-signing.jpg',
+    image: '/assets/germien-amer-book-signing.webp',
     date: '2025-11-01',
     kind: 'Podcast',
     video: 'https://www.youtube.com/@GermienAmer',
@@ -68,7 +71,7 @@ export const fallbackPodcasts: ReadingItem[] = [
       'A signature conversation exploring privacy, informed consent, financial rights, and digital working conditions for children whose lives become public content.',
     descriptionAr:
       'حلقة خاصة تتناول الخصوصية والموافقة المستنيرة والحقوق المالية وحماية الأطفال المؤثرين في الفضاء الرقمي.',
-    image: '/assets/germien-amer-portrait.jpg',
+    image: '/assets/germien-amer-portrait.webp',
     date: '2025-09-15',
     kind: 'Podcast',
     video: 'https://www.cairobusinessradio.com/',
@@ -79,7 +82,7 @@ export const fallbackEvents: ReadingItem[] = [
   {
     title: 'Influencer Planet at the Cairo International Book Fair',
     titleAr: 'كوكب المؤثرين في معرض القاهرة الدولي للكتاب',
-    image: '/assets/germien-amer-book-signing.jpg',
+    image: '/assets/germien-amer-book-signing.webp',
     date: '2026-01-25',
     description:
       'Dr. Germien Amer’s books on influence, responsibility and digital culture have been showcased across four consecutive editions of the Cairo International Book Fair in Arabic and English, including book signings and reader dialogues.',
@@ -90,7 +93,7 @@ export const fallbackEvents: ReadingItem[] = [
   {
     title: 'Leaders Platform Awards & Media Ethics Panels',
     titleAr: 'منصة القادة وندوات أخلاقيات الإعلام الرقمي',
-    image: '/assets/germien-amer-leaders-award.jpg',
+    image: '/assets/germien-amer-leaders-award.webp',
     date: '2025-02-11',
     description:
       'Keynote appearances and panels addressing corporate communication transformation, green media, AI literacy, and Egypt’s first age-segmented code of conduct for influencers.',
@@ -107,7 +110,7 @@ export const fallbackRecognition: ReadingItem = {
     'The Leaders Platform recognized Dr. Germien Amer for her pioneering contributions to media, corporate communication, and digital influence research.',
   descriptionAr:
     'كرّمت منصة القادة د. جرمين عامر تقديراً لإسهاماتها الرائدة في الإعلام والاتصال المؤسسي وأبحاث صناعة التأثير.',
-  image: '/assets/germien-amer-leaders-award.jpg',
+  image: '/assets/germien-amer-leaders-award.webp',
   date: '2025-02-11',
   kind: 'Recognition',
 };
@@ -149,6 +152,7 @@ function toItem(record: News | Podcast | Book, kind: string): ReadingItem {
     date: publishedOn,
     video: youtubeUrl,
     kind,
+    href: kind === 'News' || kind === 'Event' ? detailPath('news', id, title) : undefined,
   };
 }
 
@@ -164,6 +168,7 @@ function toArticle(record: Article): ReadingItem {
     date: record.publishedOn,
     category: record.articleCategory?.nameEn ?? null,
     kind: 'Article',
+    href: detailPath('articles', record.id, record.titleEn),
   };
 }
 
@@ -182,14 +187,19 @@ function toAward(record: Award): ReadingItem {
 }
 
 export function useEditions() {
-  const [state, setState] = useState({
-    news: [] as News[],
-    articles: [] as Article[],
-    categories: [] as ArticleCategory[],
-    podcasts: [] as Podcast[],
-    awards: [] as Award[],
-    books: [] as Book[],
-    loading: true,
+  // Prerendered pages embed a snapshot of the article/news lists so they are
+  // part of the static HTML; the effect below then refreshes everything.
+  const [state, setState] = useState(() => {
+    const snapshot = readEditionsSnapshot();
+    return {
+      news: snapshot?.news ?? ([] as News[]),
+      articles: snapshot?.articles ?? ([] as Article[]),
+      categories: snapshot?.categories ?? ([] as ArticleCategory[]),
+      podcasts: [] as Podcast[],
+      awards: [] as Award[],
+      books: [] as Book[],
+      loading: !snapshot,
+    };
   });
 
   useEffect(() => {
@@ -204,7 +214,16 @@ export function useEditions() {
         api.getBooks(),
       ]);
       if (active) {
-        setState({ news, articles, categories, podcasts, awards, books, loading: false });
+        // Keep the prerendered snapshot if the live request fails (fetchCollection returns []).
+        setState((prev) => ({
+          news: news.length ? news : prev.news,
+          articles: articles.length ? articles : prev.articles,
+          categories: categories.length ? categories : prev.categories,
+          podcasts,
+          awards,
+          books,
+          loading: false,
+        }));
       }
     };
     void load();

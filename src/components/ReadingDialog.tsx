@@ -150,7 +150,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
               <DirectImage
                 src={activeImage || gallery[0]}
                 alt={item.kind === 'Book' ? `Cover of ${item.title}` : item.title}
-                fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                fallbackSrc="/assets/germien-amer-book-signing.webp"
                 className={`w-full rounded-xl ${
                   item.kind === 'Book' ? 'aspect-[5/7] object-contain bg-[#1a1a1a]' : 'max-h-[380px] object-cover'
                 }`}

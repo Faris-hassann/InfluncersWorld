@@ -14,6 +14,7 @@ import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { DirectImage } from './lib_proxy';
+import { ReadCard } from './ReadCard';
 
 export type CollectionKind = 'articles' | 'news' | 'podcasts' | 'events';
 
@@ -86,7 +87,7 @@ export function CollectionPage({
   onRead: (item: ReadingItem) => void;
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
 
@@ -139,7 +140,7 @@ export function CollectionPage({
           <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6 text-center">
             <div className="flex justify-center">
               <a
-                href="/"
+                href={lh('/')}
                 onClick={(e) => onNavigate('/', e)}
                 className="btn-hover inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold text-white backdrop-blur-md hover:bg-white hover:text-charcoal"
               >
@@ -255,17 +256,17 @@ export function CollectionPage({
         {filteredItems.length > 0 ? (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item, idx) => (
-              <button
+              <ReadCard
                 key={item.id ?? idx}
-                type="button"
-                onClick={() => onRead(item)}
+                item={item}
+                onRead={onRead}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
               >
                 <div className="relative h-52 w-full overflow-hidden bg-charcoal">
                   <DirectImage
                     src={item.image}
                     alt={isArabic && item.titleAr ? item.titleAr : item.title}
-                    fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                    fallbackSrc="/assets/germien-amer-book-signing.webp"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   {item.category && (
@@ -298,7 +299,7 @@ export function CollectionPage({
                     <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
-              </button>
+              </ReadCard>
             ))}
           </div>
         ) : (

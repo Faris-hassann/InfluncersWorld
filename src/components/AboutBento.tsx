@@ -83,7 +83,7 @@ export function AboutBento({
 }) {
   const [activeBrief, setActiveBrief] = useState<(typeof studioBriefs)[number]['id']>('space');
   const currentBrief = studioBriefs.find((b) => b.id === activeBrief) ?? studioBriefs[0];
-  const { t } = useLanguage();
+  const { t, lh } = useLanguage();
 
   return (
     <section id="about" className="bg-white py-20 sm:py-28">
@@ -110,7 +110,7 @@ export function AboutBento({
             </p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
-                href="/about/"
+                href={lh('/about/')}
                 onClick={(e) => onNavigate('/about/', e)}
                 className="btn-hover inline-flex items-center gap-1.5 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
               >
@@ -118,7 +118,7 @@ export function AboutBento({
                 <ArrowRight size={14} />
               </a>
               <a
-                href="/#books"
+                href={lh('/#books')}
                 onClick={(e) => onNavigate('/#books', e)}
                 className="btn-hover inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-[#faf8f3]"
               >
@@ -296,12 +296,12 @@ export function AboutBento({
 
           {/* Card 5 (Founder Redirect Spotlight) */}
           <a
-            href="/founder/"
+            href={lh('/founder/')}
             onClick={(e) => onNavigate('/founder/', e)}
             className="group md:col-span-2 relative overflow-hidden rounded-3xl bg-charcoal text-white shadow-bento min-h-[260px] flex items-end"
           >
             <img
-              src="/assets/germien-amer-portrait.jpg"
+              src="/assets/germien-amer-portrait.webp"
               alt={t('Dr. Germien Amer', 'د. جرمين عامر')}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

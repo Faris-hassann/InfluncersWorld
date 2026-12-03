@@ -717,7 +717,7 @@ export function TermsPage({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   return (
     <div className="bg-white">
@@ -769,7 +769,7 @@ export function TermsPage({
 
             <div className="pointer-events-auto relative z-10 mx-auto max-w-[860px] text-center">
               <a
-                href="/"
+                href={lh('/')}
                 onClick={(e) => onNavigate('/', e)}
                 className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
               >
@@ -790,7 +790,7 @@ export function TermsPage({
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="/#join"
+                  href={lh('/#join')}
                   onClick={(e) => onNavigate('/#join', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
@@ -798,7 +798,7 @@ export function TermsPage({
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
-                  href="/code-of-conduct/"
+                  href={lh('/code-of-conduct/')}
                   onClick={(e) => onNavigate('/code-of-conduct/', e)}
                   className="btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
                 >

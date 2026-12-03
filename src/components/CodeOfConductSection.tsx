@@ -172,7 +172,7 @@ export function CodeOfConductSection({
   onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [activeTab, setActiveTab] = useState<(typeof charterTabs)[number]['id']>('principles');
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
   const current = charterTabs.find((tab) => tab.id === activeTab) ?? charterTabs[0];
   const Icon = current.icon;
 
@@ -305,7 +305,7 @@ export function CodeOfConductSection({
             )}
           </p>
           <a
-            href="/code-of-conduct/"
+            href={lh('/code-of-conduct/')}
             onClick={(e) => onNavigate?.('/code-of-conduct/', e)}
             className="btn-hover inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
           >

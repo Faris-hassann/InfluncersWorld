@@ -37,7 +37,7 @@ export function Navbar({
   const header = useRef<HTMLElement>(null);
   const exploreToggle = useRef<HTMLButtonElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t, lh } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setIsLightHeader(window.scrollY > 24);
@@ -89,7 +89,7 @@ export function Navbar({
     return (
       <a
         key={link.href}
-        href={link.href}
+        href={lh(link.href)}
         onClick={(event) => handleClick(link.href, event)}
         aria-current={current}
         className={`${className} transition-colors duration-300`}
@@ -121,7 +121,7 @@ export function Navbar({
         }`}
       >
         <a
-          href="/"
+          href={lh('/')}
           aria-label={t('Influencer Planet home', 'الصفحة الرئيسية لكوكب المؤثرين')}
           onClick={(e) => handleClick('/', e)}
           className="shrink-0 focus-visible:rounded-full transition-transform duration-300 hover:scale-105"
@@ -203,7 +203,7 @@ export function Navbar({
           </div>
 
           <a
-            href={joinHref}
+            href={lh(joinHref)}
             onClick={(e) => handleClick(joinHref, e)}
             aria-current={currentFor(joinHref)}
             className="btn-hover hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gold-metallic px-4 py-2.5 text-[13px] font-bold text-charcoal shadow-gold-glow whitespace-nowrap"
@@ -240,7 +240,7 @@ export function Navbar({
           {mobileLinks.map((link) => renderLink(link, true))}
         </div>
         <a
-          href={joinHref}
+          href={lh(joinHref)}
           onClick={(e) => handleClick(joinHref, e)}
           aria-current={currentFor(joinHref)}
           className="btn-hover mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-gold-metallic px-5 py-3 text-sm font-bold text-charcoal shadow-gold-glow sm:hidden"

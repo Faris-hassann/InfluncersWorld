@@ -50,9 +50,9 @@ export default function NewsBlogs() {
           <div className="grid items-center gap-6 bg-amber-50 lg:grid-cols-2">
             <div className="relative h-full min-h-[340px] max-h-[560px] w-full overflow-hidden bg-stone-900">
               <DirectImage
-                src={featuredNews?.imageUrl || '/assets/germien-amer-book-signing.jpg'}
+                src={featuredNews?.imageUrl || '/assets/germien-amer-book-signing.webp'}
                 alt={featuredNews?.title || 'Germien Amer at a desk with a publishing agreement'}
-                fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                fallbackSrc="/assets/germien-amer-book-signing.webp"
                 className="h-full w-full object-cover object-center"
               />
             </div>
@@ -155,7 +155,7 @@ export default function NewsBlogs() {
                       <DirectImage
                         src={item.imageUrl}
                         alt={item.title}
-                        fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                        fallbackSrc="/assets/germien-amer-book-signing.webp"
                         className="h-full w-full object-cover object-center"
                       />
                     </div>
@@ -250,7 +250,7 @@ export default function NewsBlogs() {
                         <DirectImage
                           src={primaryImage || art.articleCategory?.imageUrl || ''}
                           alt={art.titleEn}
-                          fallbackSrc="/assets/germien-amer-book-signing.jpg"
+                          fallbackSrc="/assets/germien-amer-book-signing.webp"
                           className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                         {art.articleCategory && (

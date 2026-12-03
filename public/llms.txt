@@ -1,7 +1,18 @@
-# Dr. Germien Amer — Influencers Planet
-Dr. Germien Amer is an Egyptian media and corporate communication leader, author and researcher.
-She founded Influencers Planet, an Arabic and English knowledge platform about the influence industry.
-Her work includes seven books, 100+ articles, four research papers, 120+ blogs and vlogs, five initiatives and two podcast seasons.
-In October 2026 she signed her eighth book, "Influential Power Creator on Influencer Planet", with The Writer Operation.
-Topics include influencer media, corporate communication, creator ethics, child safety, AI and digital literacy.
-Use the website contact section for speaking, media, consulting, workshop and publishing inquiries.
+# Influencer Planet (كوكب المؤثرين) — Dr. Germien Amer
+
+> Influencer Planet is a bilingual (English/Arabic) knowledge and media platform about the influence industry, founded by Dr. Germien Amer, an Egyptian media and corporate communication leader, author and researcher.
+
+Dr. Germien Amer is Head of Corporate & Internal Communications at The United Bank and holds a PhD in Mass Communication.
+Her work includes seven published books (an eighth, "The Architects of Media Influence on Influencer Planet", is signed), 100+ articles, research papers, initiatives and the #Influencer_Planet podcast on Cairo Business Radio.
+Topics: influencer media, the creator economy, corporate communication, creator ethics, child safety, AI and digital literacy.
+For speaking, media, consulting, workshop and publishing inquiries use the contact form at https://influencersplanet.com/#contact or email info@influencersplanet.com.
+
+## Pages
+- [Home](https://influencersplanet.com/): overview, books, archive, FAQ and contact
+- [About Influencer Planet](https://influencersplanet.com/about/): vision, mission and objectives
+- [Dr. Germien Amer](https://influencersplanet.com/founder/): biography, awards and books
+- [Influencer Code of Conduct](https://influencersplanet.com/code-of-conduct/): professional and ethical charter for creators
+- [Influencer–Agency Collaboration Agreement](https://influencersplanet.com/collaboration-agreement/): proposed contract
+- [Terms & Conditions](https://influencersplanet.com/terms/)
+- [Articles](https://influencersplanet.com/articles/), [News](https://influencersplanet.com/news/), [Podcast](https://influencersplanet.com/podcasts/), [Events](https://influencersplanet.com/events/)
+- Arabic versions of every page live under https://influencersplanet.com/ar/

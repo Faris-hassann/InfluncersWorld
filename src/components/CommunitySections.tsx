@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { ArrowRight, Globe2, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { api } from '../lib/api';
+import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../lib/language';
 
 const topics = [
@@ -27,7 +28,7 @@ function InquiryForm({
 }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -63,6 +64,7 @@ function InquiryForm({
     const result = join ? await api.submitJoinPlanet(payload) : await api.submitContact(payload);
 
     if (result.ok) {
+      trackEvent('generate_lead', { form: join ? 'join_influencer_hub' : 'contact', purpose: join ? 'join' : read('purpose') });
       form.reset();
       setState('sent');
     } else {
@@ -197,7 +199,7 @@ function InquiryForm({
               <>
                 أقر بالاطلاع والموافقة على{' '}
                 <a
-                  href="/terms/"
+                  href={lh('/terms/')}
                   onClick={(e) => {
                     e.stopPropagation();
                     onNavigate?.('/terms/', e);
@@ -208,7 +210,7 @@ function InquiryForm({
                 </a>{' '}
                 و{' '}
                 <a
-                  href="/collaboration-agreement/"
+                  href={lh('/collaboration-agreement/')}
                   onClick={(e) => {
                     e.stopPropagation();
                     onNavigate?.('/collaboration-agreement/', e);
@@ -223,7 +225,7 @@ function InquiryForm({
               <>
                 I agree to the{' '}
                 <a
-                  href="/terms/"
+                  href={lh('/terms/')}
                   onClick={(e) => {
                     e.stopPropagation();
                     onNavigate?.('/terms/', e);
@@ -234,7 +236,7 @@ function InquiryForm({
                 </a>{' '}
                 and the{' '}
                 <a
-                  href="/collaboration-agreement/"
+                  href={lh('/collaboration-agreement/')}
                   onClick={(e) => {
                     e.stopPropagation();
                     onNavigate?.('/collaboration-agreement/', e);

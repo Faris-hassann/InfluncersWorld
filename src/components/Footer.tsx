@@ -6,7 +6,7 @@ import { useLanguage } from '../lib/language';
 
 const colExplore = [
   { en: 'Home', ar: 'الرئيسية', href: '/' },
-  { en: 'About us', ar: 'من نحن', href: '/#about' },
+  { en: 'About us', ar: 'من نحن', href: '/about/' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
   { en: 'Join Influencer Hub', ar: 'انضم إلى Influencer Hub', href: '/#join' },
   { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' },
@@ -17,10 +17,10 @@ const colExplore = [
 
 const colContent = [
   { en: 'Books', ar: 'الكتب', href: '/#books' },
-  { en: 'Articles', ar: 'المقالات', href: '/#articles' },
-  { en: 'News', ar: 'الأخبار', href: '/#news' },
-  { en: 'Podcast', ar: 'البودكاست', href: '/#podcast' },
-  { en: 'Events', ar: 'الفعاليات', href: '/#events' },
+  { en: 'Articles', ar: 'المقالات', href: '/articles/' },
+  { en: 'News', ar: 'الأخبار', href: '/news/' },
+  { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },
+  { en: 'Events', ar: 'الفعاليات', href: '/events/' },
 ];
 
 export function Footer({
@@ -28,14 +28,14 @@ export function Footer({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { t } = useLanguage();
+  const { t, lh } = useLanguage();
 
   return (
     <footer className="border-t border-[#eae4d7] bg-[#faf9f6] pt-16 pb-8 text-charcoal">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
         <div className="grid gap-10 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
-            <a href="/" onClick={(e) => onNavigate('/', e)} className="inline-block">
+            <a href={lh('/')} onClick={(e) => onNavigate('/', e)} className="inline-block">
               <BrandLogoBadge size="lg" />
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-neutral-600">
@@ -54,7 +54,7 @@ export function Footer({
               {colExplore.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={lh(item.href)}
                     onClick={(e) => onNavigate(item.href, e)}
                     className="hover:text-gold-dark transition-colors duration-300"
                   >
@@ -73,7 +73,7 @@ export function Footer({
               {colContent.map((item) => (
                 <li key={item.href}>
                   <a
-                    href={item.href}
+                    href={lh(item.href)}
                     onClick={(e) => onNavigate(item.href, e)}
                     className="hover:text-gold-dark transition-colors duration-300"
                   >

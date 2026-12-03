@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
 import { AboutPage } from './components/AboutPage';
 import { BooksSection } from './components/BooksSection';
@@ -7,17 +7,21 @@ import { CodeOfConductSection } from './components/CodeOfConductSection';
 import { CollaborationAgreementPage } from './components/CollaborationAgreementPage';
 import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
+import { ContentDetailPage } from './components/ContentDetailPage';
 import { DockArchive } from './components/DockArchive';
 import { EditorialSections } from './components/EditorialSections';
 import { Footer } from './components/Footer';
 import { FounderPage } from './components/FounderPage';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ReadingDialog } from './components/ReadingDialog';
 import { TermsPage } from './components/TermsPage';
 import { useEditions, type ReadingItem } from './lib/editions';
-import { LanguageProvider, useLanguage } from './lib/language';
-import { getRouteSeo } from './lib/seo';
+import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
+import { trackPageView } from './lib/analytics';
+import { LANGUAGE_STORAGE_KEY, LanguageProvider, useLanguage } from './lib/language';
+import { applyHead, buildHead, isKnownPath, localizeHref, splitLangPath, type Lang } from './lib/seo';
 
 const collectionRoutes: Record<string, CollectionKind> = {
   '/articles': 'articles',
@@ -26,27 +30,54 @@ const collectionRoutes: Record<string, CollectionKind> = {
   '/events': 'events',
 };
 
-function AppShell({ pathname = '/' }: { pathname?: string }) {
-  const [currentHref, setCurrentHref] = useState(pathname);
-  const previousHref = useRef(pathname);
+function AppShell({
+  currentHref,
+  navigate,
+  pageData,
+}: {
+  currentHref: string;
+  navigate: (href: string, replace?: boolean) => void;
+  pageData?: ContentDetail | null;
+}) {
   const [currentPath, fragment = ''] = currentHref.split('#');
   const hash = fragment ? `#${fragment}` : '';
   const editions = useEditions();
   const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
-  const { isArabic, t } = useLanguage();
+  const { language, t } = useLanguage();
 
+  const normalizedPath = splitLangPath(currentPath.split('?')[0]).path;
+  const detailRoute = parseDetailPath(normalizedPath);
+  const detailKey = detailRoute ? `${detailRoute.kind}:${detailRoute.id}` : '';
+  const matchesRoute = (data?: ContentDetail | null) =>
+    Boolean(data && detailRoute && data.kind === detailRoute.kind && data.id === detailRoute.id);
+
+  // Article/news record: prerendered data first, otherwise fetched by id.
+  // undefined = loading, null = does not exist.
+  const [detail, setDetail] = useState<ContentDetail | null | undefined>(() =>
+    matchesRoute(pageData) ? pageData : undefined
+  );
   useEffect(() => {
-    const syncLocation = () => setCurrentHref(window.location.pathname + window.location.hash);
-    syncLocation();
-    window.addEventListener('popstate', syncLocation);
-    window.addEventListener('hashchange', syncLocation);
+    if (!detailRoute || matchesRoute(detail)) return;
+    let active = true;
+    setDetail(undefined);
+    fetchDetail(detailRoute.kind, detailRoute.id).then((record) => {
+      if (active) setDetail(record ?? null);
+    });
     return () => {
-      window.removeEventListener('popstate', syncLocation);
-      window.removeEventListener('hashchange', syncLocation);
+      active = false;
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detailKey]);
+  const currentDetail = matchesRoute(detail) ? detail! : detailRoute && detail === null ? null : undefined;
 
-  const normalizedPath = currentPath.replace(/\/$/, '') || '/';
+  // Old or mistyped slug for an existing id -> replace with the canonical URL.
+  useEffect(() => {
+    if (!currentDetail) return;
+    const unprefixed = splitLangPath(window.location.pathname).path + '/';
+    if (unprefixed !== currentDetail.path) navigate(localizeHref(currentDetail.path, language) + window.location.hash, true);
+  }, [currentDetail, language, navigate]);
+
+  const isKnown = detailRoute ? currentDetail !== null : isKnownPath(normalizedPath);
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
   const isCodeOfConduct = normalizedPath === '/code-of-conduct';
@@ -54,29 +85,25 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
   const isCollaboration = normalizedPath === '/collaboration-agreement';
   const collectionKind = collectionRoutes[normalizedPath];
 
+  // Scroll on page/anchor changes, but not when only the language prefix changes.
+  const locationKey = normalizedPath + hash;
+  const previousLocationKey = useRef(locationKey);
+
   useEffect(() => {
-    if (currentHref === previousHref.current) return;
-    previousHref.current = currentHref;
+    if (locationKey === previousLocationKey.current) return;
+    previousLocationKey.current = locationKey;
     scrollToDestination(hash);
-  }, [currentHref, hash]);
+  }, [locationKey, hash]);
 
-  // Sync per-route & per-language SEO metadata
+  // Keep <head> (title, description, canonical, hreflang, Open Graph, JSON-LD) in sync
+  // with the route and language, then record the page view.
   useEffect(() => {
-    const seo = getRouteSeo(normalizedPath);
-    const title = isArabic ? seo.titleAr : seo.titleEn;
-    const description = isArabic ? seo.descriptionAr : seo.descriptionEn;
-    document.title = title;
+    applyHead(buildHead(normalizedPath, language, currentDetail));
+  }, [normalizedPath, language, currentDetail]);
 
-    const setMeta = (selector: string, content: string) => {
-      const el = document.querySelector(selector);
-      if (el) el.setAttribute('content', content);
-    };
-    setMeta('meta[name="description"]', description);
-    setMeta('meta[property="og:title"]', title);
-    setMeta('meta[property="og:description"]', description);
-    setMeta('meta[name="twitter:title"]', title);
-    setMeta('meta[name="twitter:description"]', description);
-  }, [normalizedPath, isArabic]);
+  useEffect(() => {
+    trackPageView(currentPath, language);
+  }, [currentPath, language]);
 
   const handleNavigate = (href: string, event?: MouseEvent<HTMLAnchorElement>) => {
     if (!href.startsWith('/')) return;
@@ -85,14 +112,16 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
       event.preventDefault();
     }
 
-    if (href === window.location.pathname + window.location.hash) {
-      scrollToDestination(hash);
+    const target = localizeHref(href, language);
+    if (target === window.location.pathname + window.location.hash) {
+      scrollToDestination(target.includes('#') ? '#' + target.split('#')[1] : '');
       return;
     }
-
-    window.history.pushState({}, '', href);
-    setCurrentHref(href);
+    navigate(target);
   };
+
+  // Articles and news open their own page; other items open the reading dialog.
+  const openItem = (item: ReadingItem) => (item.href ? handleNavigate(item.href) : setActiveItem(item));
 
   return (
     <>
@@ -106,7 +135,16 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
       <Navbar pathname={normalizedPath} hash={hash} onNavigate={handleNavigate} />
 
       <main id="main" tabIndex={-1}>
-        {isAbout ? (
+        {!isKnown ? (
+          <NotFoundPage onNavigate={handleNavigate} />
+        ) : detailRoute ? (
+          <ContentDetailPage
+            detail={currentDetail ?? undefined}
+            editions={editions}
+            onRead={openItem}
+            onNavigate={handleNavigate}
+          />
+        ) : isAbout ? (
           <AboutPage onNavigate={handleNavigate} />
         ) : isCodeOfConduct ? (
           <CodeOfConductPage onNavigate={handleNavigate} />
@@ -117,14 +155,14 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
         ) : isFounder ? (
           <FounderPage
             editions={editions}
-            onRead={setActiveItem}
+            onRead={openItem}
             onNavigate={handleNavigate}
           />
         ) : collectionKind ? (
           <CollectionPage
             kind={collectionKind}
             editions={editions}
-            onRead={setActiveItem}
+            onRead={openItem}
             onNavigate={handleNavigate}
           />
         ) : (
@@ -132,11 +170,11 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
             <Hero onNavigate={handleNavigate} />
             <AboutBento onNavigate={handleNavigate} />
             <CodeOfConductSection onNavigate={handleNavigate} />
-            <BooksSection onRead={setActiveItem} />
-            <DockArchive editions={editions} onRead={setActiveItem} />
+            <BooksSection onRead={openItem} />
+            <DockArchive editions={editions} onRead={openItem} />
             <EditorialSections
               editions={editions}
-              onRead={setActiveItem}
+              onRead={openItem}
               onNavigate={handleNavigate}
             />
             <CommunitySections onNavigate={handleNavigate} />
@@ -159,10 +197,43 @@ function scrollToDestination(hash: string) {
   }
 }
 
-export default function App({ pathname = '/' }: { pathname?: string }) {
+export default function App({ pathname = '/', pageData }: { pathname?: string; pageData?: ContentDetail | null }) {
+  const [currentHref, setCurrentHref] = useState(pathname);
+  const language: Lang = splitLangPath(currentHref.split(/[?#]/)[0]).lang;
+
+  const navigate = useCallback((href: string, replace = false) => {
+    window.history[replace ? 'replaceState' : 'pushState']({}, '', href);
+    setCurrentHref(href);
+  }, []);
+
+  useEffect(() => {
+    const syncLocation = () => setCurrentHref(window.location.pathname + window.location.hash);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', syncLocation);
+
+    // Returning visitors who chose Arabic land on the Arabic URL.
+    try {
+      const { lang } = splitLangPath(window.location.pathname);
+      if (lang === 'en' && window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'ar') {
+        navigate(localizeHref(window.location.pathname + window.location.hash, 'ar'), true);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('hashchange', syncLocation);
+    };
+  }, [navigate]);
+
+  const changeLanguage = (lang: Lang) =>
+    navigate(localizeHref(window.location.pathname + window.location.hash, lang), true);
+
   return (
-    <LanguageProvider>
-      <AppShell pathname={pathname} />
+    <LanguageProvider language={language} onChange={changeLanguage}>
+      <AppShell currentHref={currentHref} navigate={navigate} pageData={pageData} />
     </LanguageProvider>
   );
 }

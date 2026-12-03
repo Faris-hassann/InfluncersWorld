@@ -11,7 +11,7 @@ const featuredAcross = [
 const heroPhones = [
   {
     href: '/founder/',
-    image: '/assets/germien-amer-portrait.jpg',
+    image: '/assets/germien-amer-portrait.webp',
     altEn: 'Dr. Germien Amer at the Cairo International Book Fair',
     altAr: 'د. جرمين عامر في معرض القاهرة الدولي للكتاب',
     badgeEn: 'Founder Profile',
@@ -25,7 +25,7 @@ const heroPhones = [
   },
   {
     href: '/#news',
-    image: '/assets/mobile1.jpeg',
+    image: '/assets/mobile1.webp',
     altEn: 'Influencer Planet global media and digital influence ecosystem',
     altAr: 'كوكب المؤثرين — منظومة الإعلام الرقمي وصناعة التأثير',
     badgeEn: 'Eighth Book',
@@ -39,7 +39,7 @@ const heroPhones = [
   },
   {
     href: '/#events',
-    image: '/assets/mobile2.jpeg',
+    image: '/assets/mobile2.webp',
     altEn: 'Digital creator studio and influencer media production',
     altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
     badgeEn: 'Recognition',
@@ -58,7 +58,7 @@ export function Hero({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   return (
     <section id="top" className="relative -mt-20 overflow-hidden bg-white">
@@ -142,8 +142,10 @@ export function Hero({
             <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold-light/30 bg-charcoal/75 px-3 py-1.5 text-xs text-neutral-200 shadow-lg backdrop-blur-md">
               <span className="flex -space-x-2">
                 <img
-                  src="/assets/germien-amer-portrait.jpg"
+                  src="/assets/germien-amer-portrait.webp"
                   alt=""
+                  width="24"
+                  height="24"
                   className="h-6 w-6 rounded-full object-cover ring-2 ring-charcoal"
                 />
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-gold-metallic text-charcoal ring-2 ring-charcoal">
@@ -162,7 +164,7 @@ export function Hero({
                 )}
               </span>
               <a
-                href="/#join"
+                href={lh('/#join')}
                 onClick={(e) => onNavigate('/#join', e)}
                 className="btn-hover inline-flex items-center gap-1 rounded-full bg-gold-metallic px-3 py-1 font-bold text-charcoal"
               >
@@ -200,7 +202,7 @@ export function Hero({
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
-                href="/#books"
+                href={lh('/#books')}
                 onClick={(e) => onNavigate('/#books', e)}
                 className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light hover:shadow-[0_12px_32px_rgba(232,185,72,0.3)]"
               >
@@ -208,7 +210,7 @@ export function Hero({
                 <BookOpen size={16} className="transition-transform duration-300 group-hover:scale-110" />
               </a>
               <a
-                href="/founder/"
+                href={lh('/founder/')}
                 onClick={(e) => onNavigate('/founder/', e)}
                 className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
               >
@@ -237,7 +239,7 @@ export function Hero({
               return (
                 <a
                   key={phone.href}
-                  href={phone.href}
+                  href={lh(phone.href)}
                   onClick={(e) => onNavigate(phone.href, e)}
                   className={`group relative shrink-0 ${tiltClass} ${
                     phone.center
@@ -270,6 +272,8 @@ export function Hero({
                       <img
                         src={phone.image}
                         alt={t(phone.altEn, phone.altAr)}
+                        decoding="async"
+                        {...{ fetchpriority: phone.center ? 'high' : 'low' }}
                         className={`h-full w-full object-cover ${
                           phone.image.includes('portrait') ? 'object-top' : 'object-center'
                         } transition-transform duration-500 group-hover:scale-105`}

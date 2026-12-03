@@ -138,7 +138,7 @@ export function DockArchive({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-20 blur-3xl scale-110"
             style={{
-              backgroundImage: "url('/assets/germien-amer-portrait.jpg')",
+              backgroundImage: "url('/assets/germien-amer-portrait.webp')",
               backgroundPosition: 'center 25%',
               backgroundSize: 'cover',
             }}
@@ -310,8 +310,12 @@ export function DockArchive({
                         </p>
                       </div>
                       <img
-                        src="/assets/germien-amer-portrait.jpg"
+                        src="/assets/germien-amer-portrait.webp"
                         alt="Dr. Germien Amer"
+                        loading="lazy"
+                        decoding="async"
+                        width="80"
+                        height="96"
                         className="hidden sm:block h-24 w-20 shrink-0 rounded-xl object-cover border border-[#e5decb]"
                       />
                     </div>
@@ -340,7 +344,7 @@ export function DockArchive({
                       <DirectImage
                         src={photo.image}
                         alt={photo.title}
-                        fallbackSrc="/assets/germien-amer-leaders-award.jpg"
+                        fallbackSrc="/assets/germien-amer-leaders-award.webp"
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />

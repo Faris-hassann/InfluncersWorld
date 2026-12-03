@@ -1,104 +1,631 @@
+/**
+ * Single source of truth for on-page SEO.
+ *
+ * Used by:
+ *  - scripts/prerender.mjs (via the SSR bundle) to write static <head> tags,
+ *    sitemap.xml and robots.txt for every route in both languages.
+ *  - App.tsx on the client to keep the <head> in sync during SPA navigation.
+ *
+ * Keyword targets per page are documented in SEO.md.
+ */
+import books from '../content/books.json';
+import { faqs } from '../content/faqs';
+import { excerpt, parseDetailPath, type ContentDetail } from './content';
+import { resolveImageUrl } from './images';
+
+export type Lang = 'en' | 'ar';
+export const LANGS: Lang[] = ['en', 'ar'];
+
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://influencersplanet.com').replace(/\/+$/, '');
+export const SITE_NAME_EN = 'Influencer Planet';
+export const SITE_NAME_AR = 'كوكب المؤثرين';
+export const CONTACT_EMAIL = 'info@influencersplanet.com';
+
+// Social previews use the original JPGs (WebP is not rendered by every platform).
+const DEFAULT_IMAGE = { url: '/assets/germien-amer-portrait.jpg', width: 780, height: 984 };
+const LOGO = '/assets/planet-icon.png';
+
+// Canonical profile URLs (tracking parameters stripped) used for entity `sameAs`.
+const FOUNDER_PROFILES = [
+  'https://www.linkedin.com/in/germien-amer-459259109',
+  'https://x.com/germienamer',
+  'https://www.threads.com/@germienamer',
+  'https://www.tiktok.com/@germien.amer',
+  'https://www.youtube.com/@GermienAmer',
+];
+const PLATFORM_PROFILES = ['https://www.instagram.com/influencers_planet', 'https://www.youtube.com/@GermienAmer'];
+
+type PageType = 'WebPage' | 'AboutPage' | 'ProfilePage' | 'CollectionPage';
+
 export type RouteSeo = {
+  /** Canonical, trailing-slash path without language prefix. */
   path: string;
+  pageType: PageType;
   titleEn: string;
   titleAr: string;
   descriptionEn: string;
   descriptionAr: string;
+  crumbEn: string;
+  crumbAr: string;
+  image?: { url: string; width?: number; height?: number };
+  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
+  priority: number;
 };
 
+/** Keyed by normalized path (no trailing slash, no language prefix). */
 export const routeSeoMap: Record<string, RouteSeo> = {
   '/': {
     path: '/',
-    titleEn: 'Influencer Planet — Where Influence Becomes Power | Dr. Germien Amer',
-    titleAr: 'كوكب المؤثرين — حيث يصنع المؤثرون قوة التأثير | د. جرمين عامر',
+    pageType: 'WebPage',
+    titleEn: 'Influencer Planet | Influencer Media Platform by Dr. Germien Amer',
+    titleAr: 'كوكب المؤثرين | منصة إعلام المؤثرين — د. جرمين عامر',
     descriptionEn:
-      "Influencer Planet explores digital influence, the creator economy and responsible communication. Discover Dr. Germien Amer's eight books, research, articles, podcast, and events in English and Arabic.",
+      'Influencer Planet (كوكب المؤثرين) is a bilingual platform on influencer media, the creator economy and media ethics: books, articles, podcast and events by Dr. Germien Amer.',
     descriptionAr:
-      'كوكب المؤثرين منصة معرفية وإعلامية أسستها د. جرمين عامر لاستكشاف صناعة التأثير الرقمي واقتصاد صناع المحتوى والاتصال المسؤول.',
+      'كوكب المؤثرين منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر حول إعلام المؤثرين واقتصاد صناع المحتوى وأخلاقيات الإعلام: كتب ومقالات وبودكاست وفعاليات.',
+    crumbEn: 'Home',
+    crumbAr: 'الرئيسية',
+    changefreq: 'weekly',
+    priority: 1,
   },
   '/about': {
     path: '/about/',
-    titleEn: 'About Us | Influencer Planet — Overview, Objectives, Vision & Mission',
+    pageType: 'AboutPage',
+    titleEn: 'About Influencer Planet | Vision, Mission & Objectives',
     titleAr: 'من نحن | كوكب المؤثرين — الرؤية والرسالة والأهداف',
     descriptionEn:
-      'Discover Influencer Planet: a specialized media communication and knowledge platform for the digital influence industry, its strategic objectives, vision, and mission.',
+      'Influencer Planet is the first specialized media and knowledge platform for the digital influence industry. Learn about our vision, mission and strategic objectives.',
     descriptionAr:
-      'تعرّف على منصة كوكب المؤثرين: أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي، وأهدافها الاستراتيجية ورؤيتها ورسالتها.',
-  },
-  '/code-of-conduct': {
-    path: '/code-of-conduct/',
-    titleEn: 'Code of Conduct | Influencer Planet — Ethical & Professional Charter',
-    titleAr: 'ميثاق الشرف المهني والأخلاقي | كوكب المؤثرين',
-    descriptionEn:
-      'Explore Influencer Planet’s Professional and Ethical Code of Conduct for influencer and content creators: general principles, commitments, accountability, and declaration.',
-    descriptionAr:
-      'تعرّف على ميثاق الشرف المهني والأخلاقي للمؤثرين وصُنّاع المحتوى من منصة كوكب المؤثرين.',
-  },
-  '/terms': {
-    path: '/terms/',
-    titleEn: 'Terms & Conditions of Membership and Use | Influencer Planet',
-    titleAr: 'شروط وقواعد الانضمام والاستخدام | كوكب المؤثرين',
-    descriptionEn:
-      'Read the Terms & Conditions of Membership and Use for Influencer Planet, including membership requirements, ethical conduct, brand rules, privacy, and legal governance.',
-    descriptionAr:
-      'اقرأ شروط وقواعد الانضمام والاستخدام لمنصة كوكب المؤثرين للمؤثرين وصناع المحتوى والعلامات التجارية.',
-  },
-  '/collaboration-agreement': {
-    path: '/collaboration-agreement/',
-    titleEn: 'Collaboration Agreement | Influencer Planet — Proposed Agency Contract',
-    titleAr: 'مقترح عقد التعاون | كوكب المؤثرين — عقد الإنفلونسر والوكالة الإعلانية',
-    descriptionEn:
-      'Review the Proposed Influencer–Advertising Agency Collaboration Agreement from Influencer Planet covering scope of work, compensation, IP rights, confidentiality, and governance.',
-    descriptionAr:
-      'اطلع على مقترح عقد التعاون بين الإنفلونسر والوكالة الإعلانية من منصة كوكب المؤثرين.',
+      'كوكب المؤثرين أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي. تعرّف على رؤيتنا ورسالتنا وأهدافنا الاستراتيجية.',
+    crumbEn: 'About us',
+    crumbAr: 'من نحن',
+    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    changefreq: 'monthly',
+    priority: 0.8,
   },
   '/founder': {
     path: '/founder/',
-    titleEn: 'Dr. Germien Amer | Founder of Influencer Planet',
-    titleAr: 'د. جرمين عامر | مؤسِّسة كوكب المؤثرين',
+    pageType: 'ProfilePage',
+    titleEn: 'Dr. Germien Amer | Author, Media Leader & Founder',
+    titleAr: 'د. جرمين عامر | كاتبة وإعلامية ومؤسِّسة كوكب المؤثرين',
     descriptionEn:
-      'Meet Dr. Germien Amer, founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, author of 8 books, and researcher in digital media.',
+      'Dr. Germien Amer: founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, PhD in Mass Communication and author of eight books.',
     descriptionAr:
-      'تعرّف على د. جرمين عامر، مؤسِّسة كوكب المؤثرين ورئيس قطاع الاتصال المؤسسي بالمصرف المتحد ومؤلفة ٨ كتب في إعلام المؤثرين.',
+      'د. جرمين عامر مؤسِّسة كوكب المؤثرين، رئيس قطاع الاتصال المؤسسي والداخلي بالمصرف المتحد، دكتوراه في الإعلام ومؤلفة ثمانية كتب في إعلام المؤثرين.',
+    crumbEn: 'Founder',
+    crumbAr: 'المؤسسة',
+    image: DEFAULT_IMAGE,
+    changefreq: 'monthly',
+    priority: 0.9,
+  },
+  '/code-of-conduct': {
+    path: '/code-of-conduct/',
+    pageType: 'WebPage',
+    titleEn: 'Influencer Code of Conduct | Ethics Charter for Creators',
+    titleAr: 'ميثاق الشرف المهني والأخلاقي للمؤثرين | كوكب المؤثرين',
+    descriptionEn:
+      'The Influencer Planet professional and ethical code of conduct for influencers and content creators: principles, transparency, paid-content disclosure and accountability.',
+    descriptionAr:
+      'ميثاق الشرف المهني والأخلاقي للمؤثرين وصناع المحتوى من كوكب المؤثرين: المبادئ العامة والشفافية والإفصاح عن المحتوى المدفوع والمساءلة.',
+    crumbEn: 'Code of Conduct',
+    crumbAr: 'ميثاق الشرف',
+    changefreq: 'yearly',
+    priority: 0.8,
+  },
+  '/terms': {
+    path: '/terms/',
+    pageType: 'WebPage',
+    titleEn: 'Terms & Conditions of Membership | Influencer Planet',
+    titleAr: 'شروط وقواعد الانضمام والاستخدام | كوكب المؤثرين',
+    descriptionEn:
+      'Terms and conditions of membership and use of Influencer Planet for influencers, content creators and brands: requirements, conduct, privacy and governance.',
+    descriptionAr:
+      'شروط وقواعد الانضمام والاستخدام لمنصة كوكب المؤثرين للمؤثرين وصناع المحتوى والعلامات التجارية: المتطلبات والسلوك والخصوصية والحوكمة.',
+    crumbEn: 'Terms & Conditions',
+    crumbAr: 'الشروط والأحكام',
+    changefreq: 'yearly',
+    priority: 0.4,
+  },
+  '/collaboration-agreement': {
+    path: '/collaboration-agreement/',
+    pageType: 'WebPage',
+    titleEn: 'Influencer–Agency Collaboration Agreement | Influencer Planet',
+    titleAr: 'عقد التعاون بين الإنفلونسر والوكالة الإعلانية | كوكب المؤثرين',
+    descriptionEn:
+      'A proposed influencer and advertising agency contract covering scope of work, compensation, intellectual property, confidentiality, disclosure and governance.',
+    descriptionAr:
+      'مقترح عقد تعاون بين الإنفلونسر والوكالة الإعلانية يشمل نطاق العمل والمقابل المالي وحقوق الملكية الفكرية والسرية والإفصاح والحوكمة.',
+    crumbEn: 'Collaboration Agreement',
+    crumbAr: 'عقد التعاون',
+    changefreq: 'yearly',
+    priority: 0.6,
   },
   '/articles': {
     path: '/articles/',
-    titleEn: 'Articles & Insights | Influencer Planet — Dr. Germien Amer',
-    titleAr: 'المقالات والتحليلات | كوكب المؤثرين — د. جرمين عامر',
+    pageType: 'CollectionPage',
+    titleEn: 'Articles on Digital Influence & Media Ethics | Influencer Planet',
+    titleAr: 'مقالات التأثير الرقمي وأخلاقيات الإعلام | كوكب المؤثرين',
     descriptionEn:
-      'Read Dr. Germien Amer’s specialized columns and articles on digital influence, AI literacy, corporate communication, and media ethics.',
+      'Columns and analysis by Dr. Germien Amer on digital influence, the creator economy, AI literacy, corporate communication and media ethics.',
     descriptionAr:
-      'اقرأ مقالات وتحليلات د. جرمين عامر المتخصصة حول صناعة التأثير الرقمي والذكاء الاصطناعي والاتصال المؤسسي وأخلاقيات الإعلام.',
+      'مقالات وتحليلات د. جرمين عامر حول صناعة التأثير الرقمي واقتصاد صناع المحتوى ومحو أمية الذكاء الاصطناعي والاتصال المؤسسي وأخلاقيات الإعلام.',
+    crumbEn: 'Articles',
+    crumbAr: 'المقالات',
+    changefreq: 'weekly',
+    priority: 0.8,
   },
   '/news': {
     path: '/news/',
-    titleEn: 'News & Dispatches | Influencer Planet — Dr. Germien Amer',
-    titleAr: 'الأخبار والبيانات | كوكب المؤثرين — د. جرمين عامر',
+    pageType: 'CollectionPage',
+    titleEn: 'News & Press Releases | Influencer Planet',
+    titleAr: 'الأخبار والبيانات الصحفية | كوكب المؤثرين',
     descriptionEn:
-      'Latest press releases, book announcements, Cairo International Book Fair updates, and media dispatches from Influencer Planet.',
+      'Latest news from Influencer Planet and Dr. Germien Amer: book releases, Cairo International Book Fair updates, awards and press releases.',
     descriptionAr:
-      'أحدث الأخبار والبيانات الصحفية وإصدارات الكتب وتغطيات معرض القاهرة الدولي للكتاب من كوكب المؤثرين.',
+      'أحدث أخبار كوكب المؤثرين ود. جرمين عامر: إصدارات الكتب وتغطيات معرض القاهرة الدولي للكتاب والتكريمات والبيانات الصحفية.',
+    crumbEn: 'News',
+    crumbAr: 'الأخبار',
+    image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
+    changefreq: 'weekly',
+    priority: 0.7,
   },
   '/podcasts': {
     path: '/podcasts/',
-    titleEn: '#Influencer_Planet Podcast | Cairo Business Radio — Dr. Germien Amer',
-    titleAr: 'بودكاست #كوكب_المؤثرين | راديو بيزنس القاهرة — د. جرمين عامر',
+    pageType: 'CollectionPage',
+    titleEn: '#Influencer_Planet Podcast | Cairo Business Radio',
+    titleAr: 'بودكاست #كوكب_المؤثرين | راديو بيزنس القاهرة',
     descriptionEn:
-      'Explore all episodes of the #Influencer_Planet podcast hosted by Dr. Germien Amer on Cairo Business Radio covering digital trust and the creator economy.',
+      'Listen to the #Influencer_Planet podcast hosted by Dr. Germien Amer on Cairo Business Radio: episodes on digital trust, influencer marketing and the creator economy.',
     descriptionAr:
-      'استمع وتصفح جميع حلقات بودكاست كوكب المؤثرين من تقديم د. جرمين عامر على راديو بيزنس القاهرة.',
+      'استمع إلى بودكاست #كوكب_المؤثرين من تقديم د. جرمين عامر على راديو بيزنس القاهرة: حلقات عن الثقة الرقمية وتسويق المؤثرين واقتصاد صناع المحتوى.',
+    crumbEn: 'Podcasts',
+    crumbAr: 'البودكاست',
+    changefreq: 'weekly',
+    priority: 0.7,
   },
   '/events': {
     path: '/events/',
-    titleEn: 'Events, Book Fairs & Speaking | Influencer Planet — Dr. Germien Amer',
-    titleAr: 'الفعاليات ومعارض الكتب والندوات | كوكب المؤثرين — د. جرمين عامر',
+    pageType: 'CollectionPage',
+    titleEn: 'Events, Talks & Book Signings | Dr. Germien Amer',
+    titleAr: 'الفعاليات والندوات وحفلات التوقيع | د. جرمين عامر',
     descriptionEn:
-      'Keynote appearances, Cairo International Book Fair signings, media ethics forums, and leadership panels featuring Dr. Germien Amer.',
+      'Keynotes, panels, media ethics forums and Cairo International Book Fair signings featuring Dr. Germien Amer. Invite her to speak at your event.',
     descriptionAr:
-      'الندوات الرئيسية وحفلات التوقيع في معرض القاهرة الدولي للكتاب ومنتديات أخلاقيات الإعلام بمشاركة د. جرمين عامر.',
+      'الكلمات الرئيسية والندوات ومنتديات أخلاقيات الإعلام وحفلات التوقيع في معرض القاهرة الدولي للكتاب بمشاركة د. جرمين عامر. ادعُها للتحدث في فعاليتك.',
+    crumbEn: 'Events',
+    crumbAr: 'الفعاليات',
+    image: { url: '/assets/germien-amer-leaders-award.jpg', width: 1280, height: 700 },
+    changefreq: 'weekly',
+    priority: 0.7,
   },
 };
 
+const notFoundSeo: RouteSeo = {
+  path: '/404/',
+  pageType: 'WebPage',
+  titleEn: 'Page not found | Influencer Planet',
+  titleAr: 'الصفحة غير موجودة | كوكب المؤثرين',
+  descriptionEn: 'The page you are looking for does not exist or has moved.',
+  descriptionAr: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
+  crumbEn: 'Not found',
+  crumbAr: 'غير موجودة',
+  changefreq: 'yearly',
+  priority: 0,
+};
+
+export const indexablePaths = Object.keys(routeSeoMap);
+
+export function isKnownPath(normalizedPath: string) {
+  return normalizedPath in routeSeoMap;
+}
+
 export function getRouteSeo(normalizedPath: string): RouteSeo {
-  return routeSeoMap[normalizedPath] ?? routeSeoMap['/'];
+  return routeSeoMap[normalizedPath] ?? notFoundSeo;
+}
+
+/** '/ar/about/' -> { lang: 'ar', path: '/about' } ; '/about/' -> { lang: 'en', path: '/about' } */
+export function splitLangPath(pathname: string): { lang: Lang; path: string } {
+  const match = pathname.match(/^\/ar(?=\/|$)/);
+  const rest = match ? pathname.slice(3) : pathname;
+  return { lang: match ? 'ar' : 'en', path: rest.replace(/\/+$/, '') || '/' };
+}
+
+/** Adds or removes the /ar prefix on an internal href (keeps any #hash or ?query). */
+export function localizeHref(href: string, lang: Lang): string {
+  if (!href.startsWith('/')) return href;
+  const unprefixed = href.replace(/^\/ar(?=[/?#]|$)/, '') || '/';
+  const withSlash = unprefixed.startsWith('/') ? unprefixed : '/' + unprefixed;
+  return lang === 'ar' ? '/ar' + withSlash : withSlash;
+}
+
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : SITE_URL + path);
+const pageUrl = (seo: RouteSeo, lang: Lang) => abs(localizeHref(seo.path, lang));
+
+// ---------------------------------------------------------------------------
+// Head tags
+// ---------------------------------------------------------------------------
+
+/** SEO entry for an article/news page, built from its record. */
+function detailRouteSeo(detail: ContentDetail): RouteSeo {
+  const collection = routeSeoMap['/' + detail.kind];
+  const image = detail.image ? resolveImageUrl(detail.image, 1200) : '';
+  return {
+    path: detail.path,
+    pageType: 'WebPage',
+    titleEn: `${detail.title} | Influencer Planet`,
+    titleAr: `${detail.titleAr || detail.title} | كوكب المؤثرين`,
+    descriptionEn: excerpt(detail.description),
+    descriptionAr: excerpt(detail.descriptionAr || detail.description),
+    crumbEn: detail.title,
+    crumbAr: detail.titleAr || detail.title,
+    image: image ? { url: image } : collection.image,
+    changefreq: 'monthly',
+    priority: 0.6,
+  };
+}
+
+/**
+ * Article/news URLs are only "known" once their record is available; until
+ * then (client-side loading) they get the noindex fallback.
+ */
+function resolveRoute(normalizedPath: string, detail?: ContentDetail | null) {
+  const parsed = parseDetailPath(normalizedPath);
+  if (parsed) {
+    if (detail && detail.kind === parsed.kind && detail.id === parsed.id) {
+      return { known: true, seo: detailRouteSeo(detail), detail };
+    }
+    return { known: false, seo: notFoundSeo, detail: null };
+  }
+  return { known: isKnownPath(normalizedPath), seo: getRouteSeo(normalizedPath), detail: null };
+}
+
+export type HeadTag = { tag: 'title' | 'meta' | 'link' | 'script'; attrs: Record<string, string>; content?: string };
+
+export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: ContentDetail | null): HeadTag[] {
+  const { known, seo, detail } = resolveRoute(normalizedPath, pageDetail);
+  const ar = lang === 'ar';
+  const title = ar ? seo.titleAr : seo.titleEn;
+  const description = ar ? seo.descriptionAr : seo.descriptionEn;
+  const image = seo.image ?? DEFAULT_IMAGE;
+  const url = pageUrl(seo, lang);
+
+  const tags: HeadTag[] = [
+    { tag: 'title', attrs: {}, content: title },
+    { tag: 'meta', attrs: { name: 'description', content: description } },
+    {
+      tag: 'meta',
+      attrs: {
+        name: 'robots',
+        content: known ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow',
+      },
+    },
+  ];
+
+  if (known) {
+    tags.push(
+      { tag: 'link', attrs: { rel: 'canonical', href: url } },
+      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'en', href: pageUrl(seo, 'en') } },
+      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'ar', href: pageUrl(seo, 'ar') } },
+      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: pageUrl(seo, 'en') } },
+    );
+  }
+
+  tags.push(
+    { tag: 'meta', attrs: { property: 'og:site_name', content: ar ? SITE_NAME_AR : SITE_NAME_EN } },
+    {
+      tag: 'meta',
+      attrs: { property: 'og:type', content: detail ? 'article' : seo.pageType === 'ProfilePage' ? 'profile' : 'website' },
+    },
+    { tag: 'meta', attrs: { property: 'og:title', content: title } },
+    { tag: 'meta', attrs: { property: 'og:description', content: description } },
+    { tag: 'meta', attrs: { property: 'og:url', content: url } },
+    { tag: 'meta', attrs: { property: 'og:locale', content: ar ? 'ar_EG' : 'en_US' } },
+    { tag: 'meta', attrs: { property: 'og:locale:alternate', content: ar ? 'en_US' : 'ar_EG' } },
+    { tag: 'meta', attrs: { property: 'og:image', content: abs(image.url) } },
+    ...(image.width && image.height
+      ? [
+          { tag: 'meta', attrs: { property: 'og:image:width', content: String(image.width) } } as HeadTag,
+          { tag: 'meta', attrs: { property: 'og:image:height', content: String(image.height) } } as HeadTag,
+        ]
+      : []),
+    {
+      tag: 'meta',
+      attrs: {
+        property: 'og:image:alt',
+        content: detail ? (ar && detail.titleAr ? detail.titleAr : detail.title) : ar ? 'د. جرمين عامر، مؤسِّسة كوكب المؤثرين' : 'Dr. Germien Amer, founder of Influencer Planet',
+      },
+    },
+    { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+    { tag: 'meta', attrs: { name: 'twitter:creator', content: '@germienamer' } },
+    { tag: 'meta', attrs: { name: 'twitter:title', content: title } },
+    { tag: 'meta', attrs: { name: 'twitter:description', content: description } },
+    { tag: 'meta', attrs: { name: 'twitter:image', content: abs(image.url) } },
+  );
+
+  if (detail) {
+    tags.push(
+      { tag: 'meta', attrs: { property: 'article:published_time', content: new Date(detail.date).toISOString() } },
+      { tag: 'meta', attrs: { property: 'article:author', content: abs('/founder/') } },
+      ...(detail.category ? [{ tag: 'meta', attrs: { property: 'article:section', content: detail.category } } as HeadTag] : []),
+    );
+  }
+
+  if (known) {
+    tags.push({
+      tag: 'script',
+      attrs: { type: 'application/ld+json' },
+      content: JSON.stringify(buildStructuredData(normalizedPath, lang, detail)),
+    });
+  }
+  return tags;
+}
+
+// ---------------------------------------------------------------------------
+// Structured data (schema.org JSON-LD)
+// ---------------------------------------------------------------------------
+
+const ids = {
+  website: abs('/#website'),
+  org: abs('/#organization'),
+  person: abs('/founder/#germien-amer'),
+};
+
+function buildStructuredData(normalizedPath: string, lang: Lang, detail: ContentDetail | null) {
+  const seo = detail ? detailRouteSeo(detail) : getRouteSeo(normalizedPath);
+  const ar = lang === 'ar';
+  const url = pageUrl(seo, lang);
+  const inLanguage = ar ? 'ar' : 'en';
+
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'WebSite',
+      '@id': ids.website,
+      url: abs('/'),
+      name: SITE_NAME_EN,
+      alternateName: SITE_NAME_AR,
+      inLanguage: ['en', 'ar'],
+      publisher: { '@id': ids.org },
+    },
+    {
+      '@type': 'Organization',
+      '@id': ids.org,
+      name: SITE_NAME_EN,
+      alternateName: SITE_NAME_AR,
+      url: abs('/'),
+      logo: { '@type': 'ImageObject', url: abs(LOGO) },
+      email: CONTACT_EMAIL,
+      founder: { '@id': ids.person },
+      sameAs: PLATFORM_PROFILES,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: CONTACT_EMAIL,
+        availableLanguage: ['English', 'Arabic'],
+      },
+    },
+    {
+      '@type': 'Person',
+      '@id': ids.person,
+      name: 'Dr. Germien Amer',
+      alternateName: 'د. جرمين عامر',
+      url: abs('/founder/'),
+      image: abs(DEFAULT_IMAGE.url),
+      jobTitle: 'Head of Corporate & Internal Communications',
+      description:
+        'Egyptian media and corporate communication leader, author of eight books and researcher in influencer media; founder of Influencer Planet.',
+      nationality: { '@type': 'Country', name: 'Egypt' },
+      worksFor: { '@type': 'Organization', name: 'The United Bank' },
+      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'PhD in Mass Communication' },
+      knowsAbout: [
+        'Influencer media',
+        'Creator economy',
+        'Corporate communication',
+        'Media ethics',
+        'Digital literacy',
+        'Artificial intelligence literacy',
+      ],
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'The American University in Cairo' },
+        { '@type': 'CollegeOrUniversity', name: 'Liverpool John Moores University' },
+        { '@type': 'CollegeOrUniversity', name: 'Lincoln University College' },
+      ],
+      memberOf: [
+        { '@type': 'Organization', name: 'General Union of Egyptian Writers' },
+        { '@type': 'Organization', name: 'Arab Media Professionals Union' },
+      ],
+      award: [
+        'Inspirers of Change Award, Leaders Platform (2024)',
+        'Top 50 Most Influential Women, The Fifty Forum (2018)',
+        'One of 30 Egyptian Success Stories, Egyptian Women’s Forum (2019)',
+        'Top 25 Most Influential Women in Egyptian Banking (2020)',
+      ],
+      sameAs: FOUNDER_PROFILES,
+    },
+  ];
+
+  const crumbs = [routeSeoMap['/']];
+  if (detail) crumbs.push(routeSeoMap['/' + detail.kind]);
+  if (normalizedPath !== '/') crumbs.push(seo);
+  const breadcrumbId = url + '#breadcrumb';
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: ar ? crumb.crumbAr : crumb.crumbEn,
+      item: pageUrl(crumb, lang),
+    })),
+  });
+
+  const page: Record<string, unknown> = {
+    '@type': seo.pageType,
+    '@id': url + '#webpage',
+    url,
+    name: ar ? seo.titleAr : seo.titleEn,
+    description: ar ? seo.descriptionAr : seo.descriptionEn,
+    inLanguage,
+    isPartOf: { '@id': ids.website },
+    about: { '@id': normalizedPath === '/founder' ? ids.person : ids.org },
+    breadcrumb: { '@id': breadcrumbId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs((seo.image ?? DEFAULT_IMAGE).url) },
+  };
+  if (seo.pageType === 'ProfilePage') page.mainEntity = { '@id': ids.person };
+  if (detail) {
+    page.about = { '@id': ids.org };
+    page.mainEntity = { '@id': url + '#article' };
+  }
+  graph.push(page);
+
+  if (detail) {
+    graph.push({
+      '@type': detail.kind === 'news' ? 'NewsArticle' : 'Article',
+      '@id': url + '#article',
+      mainEntityOfPage: { '@id': url + '#webpage' },
+      headline: (ar && detail.titleAr ? detail.titleAr : detail.title).slice(0, 110),
+      alternativeHeadline: ar ? detail.title : detail.titleAr || undefined,
+      description: ar ? seo.descriptionAr : seo.descriptionEn,
+      inLanguage,
+      datePublished: new Date(detail.date).toISOString(),
+      image: seo.image ? [abs(seo.image.url)] : undefined,
+      articleSection: (ar ? detail.categoryAr : detail.category) || undefined,
+      author: { '@id': ids.person },
+      publisher: { '@id': ids.org },
+      isPartOf: { '@id': ids.website },
+    });
+  }
+
+  if (normalizedPath === '/') {
+    for (const book of books) {
+      graph.push({
+        '@type': 'Book',
+        name: ar && book.titleAr ? book.titleAr : book.title.replace(/\s+/g, ' '),
+        alternateName: ar ? book.title.replace(/\s+/g, ' ') : book.titleAr,
+        author: { '@id': ids.person },
+        image: abs(book.imageUrl),
+        inLanguage: ['ar', 'en'],
+        datePublished: book.publishedOn.slice(0, 4),
+        url: abs(localizeHref('/#books', lang)),
+      });
+    }
+    graph.push(
+      {
+        '@type': 'PodcastSeries',
+        name: '#Influencer_Planet',
+        url: abs(localizeHref('/podcasts/', lang)),
+        author: { '@id': ids.person },
+        publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': url + '#faq',
+        inLanguage,
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: ar ? faq.qAr : faq.qEn,
+          acceptedAnswer: { '@type': 'Answer', text: ar ? faq.aAr : faq.aEn },
+        })),
+      },
+    );
+  }
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+// ---------------------------------------------------------------------------
+// Serialisation
+// ---------------------------------------------------------------------------
+
+const escapeAttr = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeText = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// JSON-LD must not contain a literal "</script".
+const escapeJson = (value: string) => value.replace(/</g, '\\u003c');
+
+/** Server: tags as an HTML string. Every tag carries data-seo so the client can replace it. */
+export function headToHtml(tags: HeadTag[]): string {
+  return tags
+    .map(({ tag, attrs, content }) => {
+      const attrString = Object.entries({ ...attrs, 'data-seo': '' })
+        .map(([key, value]) => (value === '' ? key : `${key}="${escapeAttr(value)}"`))
+        .join(' ');
+      if (tag === 'meta' || tag === 'link') return `<${tag} ${attrString} />`;
+      const body = tag === 'script' ? escapeJson(content ?? '') : escapeText(content ?? '');
+      return `<${tag} ${attrString}>${body}</${tag}>`;
+    })
+    .join('\n    ');
+}
+
+/** Client: replace all previously rendered SEO tags with a fresh set. */
+export function applyHead(tags: HeadTag[]) {
+  const head = document.head;
+  head.querySelectorAll('[data-seo]').forEach((node) => node.remove());
+  for (const { tag, attrs, content } of tags) {
+    if (tag === 'title') {
+      document.title = content ?? '';
+      continue;
+    }
+    const element = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+    element.setAttribute('data-seo', '');
+    if (content) element.textContent = content;
+    head.appendChild(element);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sitemap & robots
+// ---------------------------------------------------------------------------
+
+export function buildSitemap(lastmod: string, details: ContentDetail[] = []): string {
+  const routes = [
+    ...indexablePaths.map((path) => ({ seo: routeSeoMap[path], lastmod })),
+    ...details.map((detail) => ({ seo: detailRouteSeo(detail), lastmod: detail.date.slice(0, 10) })),
+  ];
+  const entries = routes.flatMap(({ seo, lastmod }) => {
+    const alternates = LANGS.map(
+      (lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${pageUrl(seo, lang)}" />`,
+    )
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(seo, 'en')}" />`)
+      .join('\n');
+    return LANGS.map(
+      (lang) => `  <url>
+    <loc>${pageUrl(seo, lang)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${seo.changefreq}</changefreq>
+    <priority>${seo.priority.toFixed(1)}</priority>
+${alternates}
+  </url>`,
+    );
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`;
+}
+
+export function buildRobots(): string {
+  return `# Influencer Planet — crawl rules
+User-agent: *
+Allow: /
+
+# AI / answer-engine crawlers are welcome (see /llms.txt)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
 }
