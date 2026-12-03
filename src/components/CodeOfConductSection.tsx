@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import {
+  ArrowRight,
   CheckCircle2,
-  ChevronDown,
   FileSignature,
   Gavel,
   Scale,
@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../lib/language';
 
-const charterTabs = [
+export const charterTabs = [
   {
     id: 'principles',
     labelEn: 'First: General Principles',
@@ -166,7 +166,11 @@ const charterTabs = [
   },
 ] as const;
 
-export function CodeOfConductSection() {
+export function CodeOfConductSection({
+  onNavigate,
+}: {
+  onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   const [activeTab, setActiveTab] = useState<(typeof charterTabs)[number]['id']>('principles');
   const { isArabic, t } = useLanguage();
   const current = charterTabs.find((tab) => tab.id === activeTab) ?? charterTabs[0];
@@ -292,51 +296,23 @@ export function CodeOfConductSection() {
           </div>
         </div>
 
-        {/* Expandable Full Charter Reader */}
-        <details className="mt-6 rounded-3xl border border-[#eae4d7] bg-white p-5 sm:p-6 group">
-          <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-base font-semibold text-charcoal">
-            <span>
-              {t(
-                'Read the complete Code of Conduct document',
-                'اقرأ النص الكامل لميثاق الشرف المهني والأخلاقي'
-              )}
-            </span>
-            <ChevronDown
-              size={18}
-              className="shrink-0 text-gold-dark transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <div className="mt-6 space-y-6 border-t border-[#e7dfd0] pt-6">
-            {charterTabs.map((section) => (
-              <div key={section.id} className="space-y-2">
-                <h4 className="font-display text-lg font-semibold text-charcoal">
-                  {t(section.labelEn, section.labelAr)}
-                </h4>
-                <p className="text-sm font-medium text-gold-ink">
-                  {t(section.descEn, section.descAr)}
-                </p>
-                <ul className="space-y-1.5 ps-4 list-disc text-sm leading-relaxed text-neutral-700">
-                  {section.items.map((item) => (
-                    <li key={item.titleEn}>
-                      <strong className="text-charcoal">{t(item.titleEn, item.titleAr)}:</strong>{' '}
-                      {t(item.textEn, item.textAr)}
-                    </li>
-                  ))}
-                </ul>
-                {'signatureEn' in section && (
-                  <div className="pt-2 space-y-2">
-                    <p className="font-mono text-xs text-charcoal">
-                      {t(section.signatureEn, section.signatureAr)}
-                    </p>
-                    {isArabic && 'noteAr' in section && (
-                      <p className="text-xs leading-relaxed text-neutral-600">{section.noteAr}</p>
-                    )}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </details>
+        {/* Link to Full Code of Conduct Page */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#eae4d7] bg-white px-6 py-5 shadow-bento">
+          <p className="text-sm font-medium text-neutral-700">
+            {t(
+              'Explore the full Code of Conduct reference framework, accountability mechanism, and declaration wording.',
+              'استعرض النص الكامل لميثاق الشرف المهني والأخلاقي وآلية المساءلة وصيغة الإقرار.'
+            )}
+          </p>
+          <a
+            href="/code-of-conduct/"
+            onClick={(e) => onNavigate?.('/code-of-conduct/', e)}
+            className="btn-hover inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
+          >
+            {t('View Full Code of Conduct', 'عرض الميثاق الكامل')}
+            <ArrowRight size={14} />
+          </a>
+        </div>
       </div>
     </section>
   );

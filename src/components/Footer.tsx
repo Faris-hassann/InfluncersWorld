@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
-import { Mail, Radio } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { BrandLogoBadge } from './BrandMark';
+import { founderSocials, platformSocials } from './SocialIcons';
 import { useLanguage } from '../lib/language';
 
 const colExplore = [
@@ -9,6 +10,9 @@ const colExplore = [
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
   { en: 'Join Influencer Hub', ar: 'انضم إلى Influencer Hub', href: '/#join' },
   { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' },
+  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
+  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
+  { en: 'Collaboration Agreement', ar: 'مقترح عقد التعاون', href: '/collaboration-agreement/' },
 ];
 
 const colContent = [
@@ -80,34 +84,77 @@ export function Footer({
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-              {t('Connect', 'تواصل')}
-            </p>
-            <div className="mt-4 space-y-3 text-sm font-medium text-neutral-700">
-              <a
-                href="mailto:info@influencersplanet.com"
-                className="flex items-center gap-2 hover:text-gold-dark transition-colors duration-300"
-              >
-                <Mail size={15} className="text-gold-dark" />
-                info@influencersplanet.com
-              </a>
-              <a
-                href="mailto:contact@influencersplanet.com"
-                className="flex items-center gap-2 hover:text-gold-dark transition-colors duration-300"
-              >
-                <Mail size={15} className="text-gold-dark" />
-                contact@influencersplanet.com
-              </a>
-              <a
-                href="https://www.youtube.com/@GermienAmer"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 hover:text-gold-dark transition-colors duration-300"
-              >
-                <Radio size={15} className="text-gold-dark" />
-                {t('YouTube · @GermienAmer', 'يوتيوب · @GermienAmer')}
-              </a>
+          <div className="lg:col-span-3 space-y-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
+                {t('Connect', 'تواصل')}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <a
+                  href="mailto:info@influencersplanet.com"
+                  aria-label="info@influencersplanet.com"
+                  title="info@influencersplanet.com"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                >
+                  <Mail size={16} />
+                </a>
+                <a
+                  href="mailto:contact@influencersplanet.com"
+                  aria-label="contact@influencersplanet.com"
+                  title="contact@influencersplanet.com"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                >
+                  <Mail size={16} />
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
+                {t('Influencer Planet', 'كوكب المؤثرين')}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {platformSocials.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={`platform-${social.name}`}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Influencer Planet ${social.name}`}
+                      title={`Influencer Planet · ${social.name}`}
+                      className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
+                {t('Dr. Germien Amer', 'د. جرمين عامر')}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {founderSocials.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={`founder-${social.name}`}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Dr. Germien Amer ${social.name}`}
+                      title={`Dr. Germien Amer · ${social.name}`}
+                      className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

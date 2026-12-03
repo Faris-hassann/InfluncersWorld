@@ -10,6 +10,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import BilingualCopy from './BilingualCopy';
+import { founderSocials } from './SocialIcons';
 import { documents } from '../content/documents';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
@@ -235,6 +236,26 @@ export function FounderPage({
                   <span>{t('Explore Her 8 Books', 'استكشف كتبها الثمانية')}</span>
                   <BookOpen size={16} />
                 </a>
+              </div>
+
+              {/* Founder Social Media Icon Links */}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                {founderSocials.map((social) => {
+                  const Icon = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Dr. Germien Amer ${social.name}`}
+                      title={`Dr. Germien Amer · ${social.name}`}
+                      className="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:border-gold-light hover:bg-gold-metallic hover:text-charcoal"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

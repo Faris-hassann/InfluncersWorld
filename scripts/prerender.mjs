@@ -29,6 +29,27 @@ const subRoutes = [
       'Discover Influencer Planet: a specialized media communication and knowledge platform for the digital influence industry, its strategic objectives, vision, and mission.',
   },
   {
+    dir: 'code-of-conduct',
+    pathname: '/code-of-conduct/',
+    title: 'Code of Conduct | Influencer Planet — Ethical & Professional Charter',
+    description:
+      'Explore Influencer Planet’s Professional and Ethical Code of Conduct for influencer and content creators.',
+  },
+  {
+    dir: 'terms',
+    pathname: '/terms/',
+    title: 'Terms & Conditions of Membership and Use | Influencer Planet',
+    description:
+      'Read the Terms & Conditions of Membership and Use for Influencer Planet.',
+  },
+  {
+    dir: 'collaboration-agreement',
+    pathname: '/collaboration-agreement/',
+    title: 'Collaboration Agreement | Influencer Planet — Proposed Agency Contract',
+    description:
+      'Review the Proposed Influencer–Advertising Agency Collaboration Agreement from Influencer Planet.',
+  },
+  {
     dir: 'founder',
     pathname: '/founder/',
     title: 'Dr. Germien Amer | Founder of Influencer Planet',

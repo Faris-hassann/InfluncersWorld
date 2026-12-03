@@ -25,6 +25,33 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     descriptionAr:
       'تعرّف على منصة كوكب المؤثرين: أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي، وأهدافها الاستراتيجية ورؤيتها ورسالتها.',
   },
+  '/code-of-conduct': {
+    path: '/code-of-conduct/',
+    titleEn: 'Code of Conduct | Influencer Planet — Ethical & Professional Charter',
+    titleAr: 'ميثاق الشرف المهني والأخلاقي | كوكب المؤثرين',
+    descriptionEn:
+      'Explore Influencer Planet’s Professional and Ethical Code of Conduct for influencer and content creators: general principles, commitments, accountability, and declaration.',
+    descriptionAr:
+      'تعرّف على ميثاق الشرف المهني والأخلاقي للمؤثرين وصُنّاع المحتوى من منصة كوكب المؤثرين.',
+  },
+  '/terms': {
+    path: '/terms/',
+    titleEn: 'Terms & Conditions of Membership and Use | Influencer Planet',
+    titleAr: 'شروط وقواعد الانضمام والاستخدام | كوكب المؤثرين',
+    descriptionEn:
+      'Read the Terms & Conditions of Membership and Use for Influencer Planet, including membership requirements, ethical conduct, brand rules, privacy, and legal governance.',
+    descriptionAr:
+      'اقرأ شروط وقواعد الانضمام والاستخدام لمنصة كوكب المؤثرين للمؤثرين وصناع المحتوى والعلامات التجارية.',
+  },
+  '/collaboration-agreement': {
+    path: '/collaboration-agreement/',
+    titleEn: 'Collaboration Agreement | Influencer Planet — Proposed Agency Contract',
+    titleAr: 'مقترح عقد التعاون | كوكب المؤثرين — عقد الإنفلونسر والوكالة الإعلانية',
+    descriptionEn:
+      'Review the Proposed Influencer–Advertising Agency Collaboration Agreement from Influencer Planet covering scope of work, compensation, IP rights, confidentiality, and governance.',
+    descriptionAr:
+      'اطلع على مقترح عقد التعاون بين الإنفلونسر والوكالة الإعلانية من منصة كوكب المؤثرين.',
+  },
   '/founder': {
     path: '/founder/',
     titleEn: 'Dr. Germien Amer | Founder of Influencer Planet',

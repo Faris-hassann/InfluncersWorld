@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowRight, Globe2, Mail, MapPin } from 'lucide-react';
+import { useState, type FormEvent, type MouseEvent } from 'react';
+import { ArrowRight, Globe2, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { api } from '../lib/api';
 import { useLanguage } from '../lib/language';
 
@@ -18,10 +18,16 @@ const purposes = [
   { en: 'Other inquiry', ar: 'استفسار آخر' },
 ];
 
-function InquiryForm({ join = false }: { join?: boolean }) {
+function InquiryForm({
+  join = false,
+  onNavigate,
+}: {
+  join?: boolean;
+  onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -29,6 +35,16 @@ function InquiryForm({ join = false }: { join?: boolean }) {
 
     const form = event.currentTarget;
     const data = new FormData(form);
+    if (join && !data.get('acceptTerms')) {
+      setError(
+        t(
+          'Please agree to the Terms & Conditions and Collaboration Agreement before joining.',
+          'يرجى الموافقة على شروط وقواعد الانضمام ومقترح عقد التعاون قبل إرسال الطلب.'
+        )
+      );
+      setState('error');
+      return;
+    }
     const read = (name: string) => String(data.get(name) ?? '').trim();
     const interests = data.getAll('interests').join(', ');
     const description = join
@@ -168,6 +184,73 @@ function InquiryForm({ join = false }: { join?: boolean }) {
         </div>
       )}
 
+      {join && (
+        <label className="mt-5 flex items-start gap-3 rounded-2xl border border-gold-light/25 bg-white/5 p-4 text-xs leading-relaxed text-neutral-200 cursor-pointer transition-colors hover:border-gold-light/50 hover:bg-white/10">
+          <input
+            type="checkbox"
+            name="acceptTerms"
+            required
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-charcoal accent-[#e8b948] cursor-pointer"
+          />
+          <span className="flex-1">
+            {isArabic ? (
+              <>
+                أقر بالاطلاع والموافقة على{' '}
+                <a
+                  href="/terms/"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate?.('/terms/', e);
+                  }}
+                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
+                >
+                  شروط وقواعد الانضمام والاستخدام
+                </a>{' '}
+                و{' '}
+                <a
+                  href="/collaboration-agreement/"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate?.('/collaboration-agreement/', e);
+                  }}
+                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
+                >
+                  مقترح عقد التعاون بين الإنفلونسر والوكالة الإعلانية
+                </a>
+                . <span className="text-gold-light font-bold">*</span>
+              </>
+            ) : (
+              <>
+                I agree to the{' '}
+                <a
+                  href="/terms/"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate?.('/terms/', e);
+                  }}
+                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
+                >
+                  Terms &amp; Conditions of Membership and Use
+                </a>{' '}
+                and the{' '}
+                <a
+                  href="/collaboration-agreement/"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate?.('/collaboration-agreement/', e);
+                  }}
+                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
+                >
+                  Collaboration Agreement
+                </a>
+                . <span className="text-gold-light font-bold">*</span>
+              </>
+            )}
+          </span>
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold-light/80" aria-hidden="true" />
+        </label>
+      )}
+
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
@@ -211,13 +294,18 @@ function InquiryForm({ join = false }: { join?: boolean }) {
   );
 }
 
-export function CommunitySections() {
+export function CommunitySections({
+  onNavigate,
+}: {
+  onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const [joinExpanded, setJoinExpanded] = useState(false);
   const { t } = useLanguage();
 
   return (
     <>
-      {/* JOIN OUR PLANET (Marqo-style Dark Rounded CTA Banner) */}
-      <section id="join" className="bg-white px-4 py-12 sm:px-6 sm:py-16">
+      {/* JOIN INFLUENCER HUB (Marqo-style Dark Rounded CTA Banner) */}
+      <section id="join" className="scroll-mt-24 bg-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-charcoal p-7 sm:p-12 lg:p-16 text-white shadow-2xl relative isolate">
           <div
             aria-hidden="true"
@@ -231,18 +319,53 @@ export function CommunitySections() {
               <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold-light">
                 {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
-                {t('Stay in the Orbit of Influence.', 'ابقَ في مدار التأثير.')}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] sm:text-4xl">
                 {t(
-                  'Receive new essays, book releases, podcast episodes, and event invitations directly from Dr. Germien Amer’s editorial desk.',
-                  'احصل على أحدث المقالات وإصدارات الكتب وحلقات البودكاست ودعوات الفعاليات مباشرة من مكتب د. جرمين عامر التحريري.'
+                  'Calling All Influencer & Content Creators… Your Place Is Here!',
+                  'إلى كل مؤثر وصانع محتوى.. مكانك هنا!'
                 )}
-              </p>
+              </h2>
+              <div className="mt-4 space-y-2.5 text-sm leading-relaxed text-neutral-300">
+                <p>
+                  {t(
+                    'Are you an influencer or content creator? Do you have a story to tell, a message to share, or a community that follows and engages with your content? Influencer Planet is opening its doors to you!',
+                    'هل أنت مؤثر؟ صانع محتوى؟ تمتلك فكرة، أو رسالة، أو مجتمعًا يتابعك ويتفاعل مع ما تقدمه؟ كوكب المؤثرين يفتح أبوابه أمامك!'
+                  )}
+                </p>
+                {joinExpanded && (
+                  <>
+                    <p>
+                      {t(
+                        'Join the Influencer Planet community and become part of a platform dedicated to advancing the digital influence industry, empowering creative talent, and promoting professionalism, credibility, and responsibility.',
+                        'انضم إلى مجتمع كوكب المؤثرين، وكن جزءًا من منصة تسعى إلى تطوير صناعة التأثير الرقمي، ودعم المواهب، وتعزيز الاحترافية والمصداقية والمسؤولية في عالم المؤثرين.'
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        'Expand your knowledge, exchange experiences, explore content creation trends, discover collaboration and partnership opportunities, and share your vision—whether you are a macro, micro, or nano influencer, or just starting your journey.',
+                        'هنا ستجد مساحة لاكتساب المعرفة، وتبادل الخبرات، والتعرف على أحدث اتجاهات صناعة المحتوى، واستكشاف فرص التعاون والشراكات—سواء كنت مؤثرًا كبيرًا أو متوسطًا أو صغيرًا، أو في بداية رحلتك.'
+                      )}
+                    </p>
+                    <p className="font-semibold text-gold-light">
+                      {t(
+                        'Don’t just follow what is happening on Influencer Planet… Be one of the people shaping it! Influencer Planet… Your Influence Deserves a Place.',
+                        'لا تكن مجرد متابع لما يحدث على كوكب المؤثرين.. كن أحد صُنّاعه! كوكب المؤثرين.. تأثيرك يستحق أن يكون له مكان.'
+                      )}
+                    </p>
+                  </>
+                )}
+              </div>
+              <button
+                type="button"
+                aria-expanded={joinExpanded}
+                onClick={() => setJoinExpanded((prev) => !prev)}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-gold-light underline underline-offset-4 hover:text-white transition-colors"
+              >
+                {joinExpanded ? t('Show less', 'عرض أقل') : t('View more', 'عرض المزيد')}
+              </button>
             </div>
             <div className="lg:col-span-7">
-              <InquiryForm join />
+              <InquiryForm join onNavigate={onNavigate} />
             </div>
           </div>
         </div>

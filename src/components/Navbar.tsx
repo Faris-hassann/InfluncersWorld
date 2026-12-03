@@ -16,6 +16,8 @@ const exploreLinks = [
   { en: 'News', ar: 'الأخبار', href: '/news/' },
   { en: 'Podcasts', ar: 'البودكاست', href: '/podcasts/' },
   { en: 'Events', ar: 'الفعاليات', href: '/events/' },
+  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
+  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
 ];
 const contactLink = { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' };
 const joinHref = '/#join';

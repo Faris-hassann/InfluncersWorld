@@ -2,15 +2,12 @@ import { useState, type MouseEvent } from 'react';
 import {
   ArrowRight,
   BrainCircuit,
-  ChevronDown,
   Globe2,
   Languages,
   ShieldCheck,
   Sparkles,
   Users,
 } from 'lucide-react';
-import BilingualCopy from './BilingualCopy';
-import { documents } from '../content/documents';
 import { useLanguage } from '../lib/language';
 
 const studioBriefs = [
@@ -324,32 +321,6 @@ export function AboutBento({
             </div>
           </a>
         </div>
-
-        {/* Expandable Full Overview Bilingual Reader */}
-        <details className="mt-8 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-5 sm:p-6 group">
-          <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-base font-semibold text-charcoal">
-            <span>
-              {t(
-                'Read the complete Influencer Planet Overview',
-                'اقرأ النص الكامل للتعريف بمنصة كوكب المؤثرين'
-              )}
-            </span>
-            <ChevronDown
-              size={18}
-              className="shrink-0 text-gold-dark transition-transform group-open:rotate-180"
-            />
-          </summary>
-          <div className="mt-6 border-t border-[#e7dfd0] pt-6">
-            <BilingualCopy
-              english={documents.overviewEn}
-              arabic={documents.overviewAr}
-              englishTitle="Influencer Planet"
-              arabicTitle="كوكب المؤثرين"
-              skipEnglish={1}
-              skipArabic={1}
-            />
-          </div>
-        </details>
       </div>
     </section>
   );

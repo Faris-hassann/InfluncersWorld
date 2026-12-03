@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
 import { AboutPage } from './components/AboutPage';
 import { BooksSection } from './components/BooksSection';
+import { CodeOfConductPage } from './components/CodeOfConductPage';
 import { CodeOfConductSection } from './components/CodeOfConductSection';
+import { CollaborationAgreementPage } from './components/CollaborationAgreementPage';
 import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
 import { DockArchive } from './components/DockArchive';
@@ -12,6 +14,7 @@ import { FounderPage } from './components/FounderPage';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ReadingDialog } from './components/ReadingDialog';
+import { TermsPage } from './components/TermsPage';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { LanguageProvider, useLanguage } from './lib/language';
 import { getRouteSeo } from './lib/seo';
@@ -46,6 +49,9 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
   const normalizedPath = currentPath.replace(/\/$/, '') || '/';
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
+  const isCodeOfConduct = normalizedPath === '/code-of-conduct';
+  const isTerms = normalizedPath === '/terms';
+  const isCollaboration = normalizedPath === '/collaboration-agreement';
   const collectionKind = collectionRoutes[normalizedPath];
 
   useEffect(() => {
@@ -102,6 +108,12 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
       <main id="main" tabIndex={-1}>
         {isAbout ? (
           <AboutPage onNavigate={handleNavigate} />
+        ) : isCodeOfConduct ? (
+          <CodeOfConductPage onNavigate={handleNavigate} />
+        ) : isTerms ? (
+          <TermsPage onNavigate={handleNavigate} />
+        ) : isCollaboration ? (
+          <CollaborationAgreementPage onNavigate={handleNavigate} />
         ) : isFounder ? (
           <FounderPage
             editions={editions}
@@ -119,7 +131,7 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
           <>
             <Hero onNavigate={handleNavigate} />
             <AboutBento onNavigate={handleNavigate} />
-            <CodeOfConductSection />
+            <CodeOfConductSection onNavigate={handleNavigate} />
             <BooksSection onRead={setActiveItem} />
             <DockArchive editions={editions} onRead={setActiveItem} />
             <EditorialSections
@@ -127,7 +139,7 @@ function AppShell({ pathname = '/' }: { pathname?: string }) {
               onRead={setActiveItem}
               onNavigate={handleNavigate}
             />
-            <CommunitySections />
+            <CommunitySections onNavigate={handleNavigate} />
           </>
         )}
       </main>
