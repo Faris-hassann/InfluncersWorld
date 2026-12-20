@@ -4,6 +4,7 @@ import type { ContentDetail } from '../lib/content';
 import { dateLabel, textParagraphs, videoUrl, type Editions, type ReadingItem } from '../lib/editions';
 import { htmlToPlainText } from '../lib/api';
 import { useLanguage } from '../lib/language';
+import { resolveArticleTopic } from '../lib/topics';
 import { DirectImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
@@ -41,13 +42,31 @@ export function ContentDetailPage({
   const collectionHref = `/${detail.kind}/`;
   const showArabic = isArabic && Boolean(detail.descriptionAr?.trim());
   const title = isArabic && detail.titleAr ? detail.titleAr : detail.title;
-  const category = isArabic ? detail.categoryAr || detail.category : detail.category;
+  const currentTopic =
+    detail.kind === 'articles'
+      ? resolveArticleTopic({
+          category: detail.category,
+          categoryAr: detail.categoryAr,
+          title: detail.title,
+          titleAr: detail.titleAr,
+          description: detail.description,
+        })
+      : null;
+  const category = currentTopic
+    ? isArabic
+      ? currentTopic.nameAr
+      : currentTopic.nameEn
+    : isArabic
+      ? detail.categoryAr || detail.category
+      : detail.category;
   const paragraphs = textParagraphs(showArabic ? detail.descriptionAr! : detail.description);
   const video = videoUrl(detail.video);
   const gallery = detail.images?.length ? detail.images : detail.image ? [detail.image] : [];
-  const related = (detail.kind === 'articles' ? editions.articles : editions.news)
-    .filter((item) => item.id !== detail.id && item.href)
-    .slice(0, 3);
+  const pool = (detail.kind === 'articles' ? editions.articles : editions.news).filter(
+    (item) => item.id !== detail.id && item.href
+  );
+  const sameTopic = currentTopic ? pool.filter((item) => item.topicId === currentTopic.id) : [];
+  const related = [...sameTopic, ...pool.filter((item) => !sameTopic.includes(item))].slice(0, 3);
 
   return (
     <article className="bg-white" lang={showArabic ? 'ar' : 'en'}>

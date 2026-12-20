@@ -13,6 +13,7 @@ import {
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
+import { ARTICLE_TOPICS } from '../lib/topics';
 import { DirectImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 import { faqs } from '../content/faqs';
@@ -26,15 +27,17 @@ export function EditorialSections({
   onRead: (item: ReadingItem) => void;
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const { isArabic, t, lh } = useLanguage();
 
   const filteredArticles =
-    selectedCategory === 'all'
+    selectedTopic === 'all'
       ? editions.articles
-      : editions.articles.filter(
-          (art) => art.category?.toLowerCase() === selectedCategory.toLowerCase()
-        );
+      : editions.articles.filter((art) => art.topicId === selectedTopic);
+
+  const activeTopics = ARTICLE_TOPICS.filter((topic) =>
+    editions.articles.some((art) => art.topicId === topic.id)
+  );
 
   const visibleArticles = filteredArticles.slice(0, 6);
   const leadNews = editions.news[0];
@@ -49,7 +52,7 @@ export function EditorialSections({
             <div className="max-w-[660px]">
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
                 <FileText size={13} />
-                {t('Articles · Ideas & Analysis', 'المقالات · أفكار وتحليلات')}
+                {t('Knowledge Hub · Latest Articles & Research', 'مركز المعرفة · أحدث المقالات والأبحاث')}
               </p>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
                 {t(
@@ -59,33 +62,34 @@ export function EditorialSections({
               </h2>
             </div>
 
-            {editions.categories.length > 0 && (
-              <div className="flex flex-wrap gap-2" role="group" aria-label={t('Filter articles by category', 'تصفية المقالات حسب التصنيف')}>
+            {activeTopics.length > 0 && (
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t('Filter articles by topic', 'تصفية المقالات حسب الموضوع')}>
                 <button
                   type="button"
-                  onClick={() => setSelectedCategory('all')}
+                  onClick={() => setSelectedTopic('all')}
                   className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
-                    selectedCategory === 'all'
+                    selectedTopic === 'all'
                       ? 'bg-charcoal text-white'
                       : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
                   }`}
                 >
                   {t(`All (${editions.articles.length})`, `الكل (${editions.articles.length})`)}
                 </button>
-                {editions.categories.map((cat) => {
-                  const active = selectedCategory.toLowerCase() === cat.nameEn.toLowerCase();
+                {activeTopics.map((topic) => {
+                  const active = selectedTopic === topic.id;
+                  const count = editions.articles.filter((a) => a.topicId === topic.id).length;
                   return (
                     <button
-                      key={cat.id}
+                      key={topic.id}
                       type="button"
-                      onClick={() => setSelectedCategory(cat.nameEn)}
+                      onClick={() => setSelectedTopic(topic.id)}
                       className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
                         active
                           ? 'bg-gold-metallic text-charcoal'
                           : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
                       }`}
                     >
-                      {isArabic && cat.nameAr ? cat.nameAr : cat.nameEn}
+                      {isArabic ? topic.shortAr : topic.shortEn} ({count})
                     </button>
                   );
                 })}
@@ -109,16 +113,16 @@ export function EditorialSections({
                       fallbackSrc="/assets/germien-amer-book-signing.webp"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    {art.category && (
-                      <span className="absolute top-3 left-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
-                        {art.category}
+                    {(art.topicEn || art.category) && (
+                      <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
+                        {isArabic ? art.topicAr || art.categoryAr || art.category : art.topicEn || art.category}
                       </span>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
                       <p className="text-xs font-semibold text-neutral-500">
-                        {dateLabel(art.date) || t('Article', 'مقال')}
+                        {dateLabel(art.date) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
                       </p>
                       <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">
                         {isArabic && art.titleAr ? art.titleAr : art.title}

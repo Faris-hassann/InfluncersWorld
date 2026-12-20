@@ -6,21 +6,24 @@ import { useLanguage } from '../lib/language';
 
 const colExplore = [
   { en: 'Home', ar: 'الرئيسية', href: '/' },
-  { en: 'About us', ar: 'من نحن', href: '/about/' },
+  { en: 'About Us', ar: 'من نحن', href: '/about/' },
+  { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
+  { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
+  { en: 'Join as an Influencer', ar: 'انضم كمؤثر', href: '/join/' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
-  { en: 'Join Influencer Hub', ar: 'انضم إلى Influencer Hub', href: '/#join' },
-  { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' },
-  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
-  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
-  { en: 'Collaboration Agreement', ar: 'مقترح عقد التعاون', href: '/collaboration-agreement/' },
+  { en: 'Contact Us', ar: 'تواصل معنا', href: '/#contact' },
+  { en: 'Privacy Policy', ar: 'سياسة الخصوصية', href: '/privacy-policy/' },
 ];
 
 const colContent = [
-  { en: 'Books', ar: 'الكتب', href: '/#books' },
-  { en: 'Articles', ar: 'المقالات', href: '/articles/' },
-  { en: 'News', ar: 'الأخبار', href: '/news/' },
+  { en: 'Knowledge Hub (Articles)', ar: 'مركز المعرفة (المقالات)', href: '/articles/' },
+  { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
+  { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
   { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },
   { en: 'Events', ar: 'الفعاليات', href: '/events/' },
+  { en: 'News', ar: 'الأخبار', href: '/news/' },
+  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
+  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
 ];
 
 export function Footer({
@@ -89,22 +92,20 @@ export function Footer({
               <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
                 {t('Connect', 'تواصل')}
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 space-y-2 text-xs font-medium text-neutral-700">
                 <a
                   href="mailto:info@influencersplanet.com"
-                  aria-label="info@influencersplanet.com"
-                  title="info@influencersplanet.com"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                  className="flex items-center gap-2 hover:text-gold-dark transition-colors"
                 >
-                  <Mail size={16} />
+                  <Mail size={14} className="shrink-0 text-gold-dark" />
+                  <span>info@influencersplanet.com</span>
                 </a>
                 <a
                   href="mailto:contact@influencersplanet.com"
-                  aria-label="contact@influencersplanet.com"
-                  title="contact@influencersplanet.com"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
+                  className="flex items-center gap-2 hover:text-gold-dark transition-colors"
                 >
-                  <Mail size={16} />
+                  <Mail size={14} className="shrink-0 text-gold-dark" />
+                  <span>contact@influencersplanet.com</span>
                 </a>
               </div>
             </div>

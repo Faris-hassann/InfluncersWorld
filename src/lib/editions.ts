@@ -11,6 +11,7 @@ import {
 } from './api';
 import { documents } from '../content/documents';
 import { detailPath, readEditionsSnapshot } from './content';
+import { resolveArticleTopic, type ArticleTopicId } from './topics';
 import staticBooks from '../content/books.json';
 
 export type ReadingItem = {
@@ -24,6 +25,12 @@ export type ReadingItem = {
   date?: string;
   video?: string | null;
   category?: string | null;
+  categoryAr?: string | null;
+  topicId?: ArticleTopicId;
+  topicEn?: string;
+  topicAr?: string;
+  authorEn?: string;
+  authorAr?: string;
   kind: string;
   /** Set for articles and news: their own page (opens instead of the reading dialog). */
   href?: string;
@@ -157,6 +164,13 @@ function toItem(record: News | Podcast | Book, kind: string): ReadingItem {
 }
 
 function toArticle(record: Article): ReadingItem {
+  const topic = resolveArticleTopic({
+    category: record.articleCategory?.nameEn,
+    categoryAr: record.articleCategory?.nameAr,
+    title: record.titleEn,
+    titleAr: record.titleAr,
+    description: record.descriptionEn,
+  });
   return {
     id: record.id,
     title: record.titleEn,
@@ -166,7 +180,13 @@ function toArticle(record: Article): ReadingItem {
     image: record.imageUrls?.[0] || record.articleCategory?.imageUrl,
     images: record.imageUrls,
     date: record.publishedOn,
-    category: record.articleCategory?.nameEn ?? null,
+    category: record.articleCategory?.nameEn ?? topic.nameEn,
+    categoryAr: record.articleCategory?.nameAr ?? topic.nameAr,
+    topicId: topic.id,
+    topicEn: topic.nameEn,
+    topicAr: topic.nameAr,
+    authorEn: 'Dr. Germien Amer',
+    authorAr: 'د. جرمين عامر',
     kind: 'Article',
     href: detailPath('articles', record.id, record.titleEn),
   };

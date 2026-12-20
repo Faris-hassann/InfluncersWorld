@@ -10,44 +10,44 @@ const featuredAcross = [
 
 const heroPhones = [
   {
-    href: '/founder/',
-    image: '/assets/germien-amer-portrait.webp',
-    altEn: 'Dr. Germien Amer at the Cairo International Book Fair',
-    altAr: 'د. جرمين عامر في معرض القاهرة الدولي للكتاب',
-    badgeEn: 'Founder Profile',
-    badgeAr: 'ملف المؤسسة',
-    titleEn: 'Dr. Germien Amer',
-    titleAr: 'د. جرمين عامر',
-    subtitleEn: 'PhD Mass Communication · Author',
-    subtitleAr: 'دكتوراه في الإعلام · كاتبة وباحثة',
+    href: '/influencers/',
+    image: '/assets/services/2.webp',
+    altEn: 'Learn to Influence — Training and Talent Discovery at Influencers Planet',
+    altAr: 'تعلّم التأثير — التدريب واكتشاف المواهب في كوكب المؤثرين',
+    badgeEn: 'Educational Hub',
+    badgeAr: 'المركز التعليمي',
+    titleEn: 'Learn to Influence',
+    titleAr: 'التدريب وتنمية المواهب',
+    subtitleEn: 'Training & Talent Discovery',
+    subtitleAr: 'برامج تدريبية وتوجيه مهني',
     icon: Sparkles,
     center: false,
   },
   {
-    href: '/#news',
-    image: '/assets/mobile1.webp',
-    altEn: 'Influencer Planet global media and digital influence ecosystem',
-    altAr: 'كوكب المؤثرين — منظومة الإعلام الرقمي وصناعة التأثير',
-    badgeEn: 'Eighth Book',
-    badgeAr: 'الكتاب الثامن',
-    titleEn: 'The Architects of Media Influence',
-    titleAr: 'مهندسو التأثير الإعلامي',
-    subtitleEn: 'Published Agreement · Oct 2026',
-    subtitleAr: 'اتفاقية النشر · أكتوبر ٢٠٢٦',
+    href: '/#books',
+    image: '/assets/services/3.webp',
+    altEn: 'Build Your Stardom — Personal Branding and Visibility at Influencers Planet',
+    altAr: 'ابنِ نجوميتك — بناء العلامة الشخصية والظهور الإعلامي',
+    badgeEn: 'Stardom Hub',
+    badgeAr: 'مركز النجومية',
+    titleEn: 'Build Your Stardom',
+    titleAr: 'بناء العلامة الشخصية',
+    subtitleEn: 'Personal Branding & Visibility',
+    subtitleAr: 'تعزيز الحضور الرقمي والإعلامي',
     icon: Newspaper,
     center: true,
   },
   {
-    href: '/#events',
-    image: '/assets/mobile2.webp',
-    altEn: 'Digital creator studio and influencer media production',
-    altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
-    badgeEn: 'Recognition',
-    badgeAr: 'التكريمات',
-    titleEn: 'Inspirers of Change & G100',
-    titleAr: 'ملهمو التغيير و G100',
-    subtitleEn: 'Leaders Platform · Global Honour',
-    subtitleAr: 'منصة القادة · تكريم دولي',
+    href: '/for-brands/',
+    image: '/assets/services/4.webp',
+    altEn: 'Expert Consultancy — Personal Guidance and Professional Support',
+    altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني',
+    badgeEn: 'Consultation Hub',
+    badgeAr: 'مركز الاستشارات',
+    titleEn: 'Expert Consultancy',
+    titleAr: 'استشارات وتوجيه مهني',
+    subtitleEn: 'Creators, Brands & Agencies',
+    subtitleAr: 'للمؤثرين والعلامات التجارية',
     icon: Award,
     center: false,
   },
@@ -55,8 +55,10 @@ const heroPhones = [
 
 export function Hero({
   onNavigate,
+  articleCount = 22,
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+  articleCount?: number;
 }) {
   const { isArabic, t, lh } = useLanguage();
 
@@ -94,11 +96,11 @@ export function Hero({
 
           <div className="hidden lg:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>{t('Thought Leadership', 'القيادة الفكرية')}</span>
+              <span>{t('Knowledge Hub', 'مركز المعرفة')}</span>
               <TrendingUp size={14} />
             </div>
             <p className="mt-2 font-display text-3xl font-bold tracking-tight">
-              {t('100+ Articles', '+١٠٠ مقال')}
+              {t(`${articleCount} Articles`, `${articleCount} مقالاً`)}
             </p>
             <div className="mt-2 flex items-end gap-1.5 h-7">
               {[42, 68, 54, 86, 72, 95, 88].map((h, i) => (
@@ -155,67 +157,64 @@ export function Hero({
               <span className="font-medium">
                 {isArabic ? (
                   <>
-                    تأسيس <strong className="text-white">د. جرمين عامر</strong>
+                    <strong className="text-white">كوكب المؤثرين</strong> .. بوابتك للنجومية واحتراف التأثير
                   </>
                 ) : (
                   <>
-                    Founded by <strong className="text-white">Dr. Germien Amer</strong>
+                    <strong className="text-white">Empowering Influencers.</strong> Elevating Influence.
                   </>
                 )}
               </span>
               <a
-                href={lh('/#join')}
-                onClick={(e) => onNavigate('/#join', e)}
+                href={lh('/influencers/')}
+                onClick={(e) => onNavigate('/influencers/', e)}
                 className="btn-hover inline-flex items-center gap-1 rounded-full bg-gold-metallic px-3 py-1 font-bold text-charcoal"
               >
-                {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
-                <ArrowRight size={12} />
+                {t('5 Hubs', '٥ مراكز')}
+                <ArrowRight size={12} className="rtl:rotate-180" />
               </a>
             </div>
 
-            <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[68px] lg:leading-[1.05]">
+            <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[62px] lg:leading-[1.06]">
               {isArabic ? (
                 <>
-                  حيث يصنع{' '}
-                  <span className="text-gold-metallic px-1">المؤثرون</span>
-                  <br />
-                  قوة التأثير الحقيقية.
+                  المنصة المعرفية والمهنية{' '}
+                  <span className="text-gold-metallic px-1">لصناعة المؤثرين</span>
                 </>
               ) : (
                 <>
-                  Where{' '}
-                  <span className="font-script text-[1.22em] font-normal text-gold-metallic px-1">
+                  The Knowledge &amp; Professional Platform for the{' '}
+                  <span className="font-script text-[1.18em] font-normal text-gold-metallic px-1">
                     Influencer
-                  </span>
-                  <br />
-                  Shapes Real Power.
+                  </span>{' '}
+                  Industry.
                 </>
               )}
             </h1>
 
-            <p className="mx-auto mt-6 max-w-[56ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
               {t(
-                'A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry',
-                'اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.'
+                'Serving influencers, content creators, brands, media professionals, and researchers — where influencers grow, knowledge leads, and influence becomes a profession.',
+                'نخدم المؤثرين وصناع المحتوى والعلامات التجارية والإعلاميين والباحثين — حيث ينمو المؤثرون، وتقود المعرفة، ويصبح التأثير مهنة احترافية.'
               )}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
-                href={lh('/#books')}
-                onClick={(e) => onNavigate('/#books', e)}
+                href={lh('/join/')}
+                onClick={(e) => onNavigate('/join/', e)}
                 className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light hover:shadow-[0_12px_32px_rgba(232,185,72,0.3)]"
               >
-                <span>{t('Explore the Books', 'استكشف الكتب')}</span>
-                <BookOpen size={16} className="transition-transform duration-300 group-hover:scale-110" />
+                <span>{t('Join as an Influencer', 'انضم كمؤثر')}</span>
+                <ArrowRight size={16} className="rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
-                href={lh('/founder/')}
-                onClick={(e) => onNavigate('/founder/', e)}
+                href={lh('/for-brands/')}
+                onClick={(e) => onNavigate('/for-brands/', e)}
                 className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
               >
-                <span>{t('Meet the Founder', 'تعرّف على المؤسسة')}</span>
-                <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                <span>{t('For Brands', 'للعلامات التجارية')}</span>
+                <ArrowRight size={16} className="rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
           </div>

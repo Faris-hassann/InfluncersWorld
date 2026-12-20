@@ -83,6 +83,80 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     changefreq: 'monthly',
     priority: 0.8,
   },
+  '/influencers': {
+    path: '/influencers/',
+    pageType: 'WebPage',
+    titleEn: 'For Influencers | 5 Hubs & Professional Services | Influencer Planet',
+    titleAr: 'للمؤثرين | المراكز الخمسة والخدمات المهنية | كوكب المؤثرين',
+    descriptionEn:
+      'Explore Influencer Planet’s 5 Hubs and 6 professional services: Educational Hub, Knowledge Hub, Consultation Hub, Stardom Hub, and Community Hub.',
+    descriptionAr:
+      'اكتشف المراكز الخمسة والخدمات الست لكوكب المؤثرين: المركز التعليمي ومركز المعرفة ومركز الاستشارات ومركز النجومية ومجتمع كوكب المؤثرين.',
+    crumbEn: 'Influencers',
+    crumbAr: 'المؤثرون',
+    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    changefreq: 'monthly',
+    priority: 0.9,
+  },
+  '/for-brands': {
+    path: '/for-brands/',
+    pageType: 'WebPage',
+    titleEn: 'For Brands & Agencies | Partner with Influencer Planet',
+    titleAr: 'للعلامات التجارية والوكالات | شراكات كوكب المؤثرين',
+    descriptionEn:
+      'Submit a campaign or partnership inquiry for brands and agencies: creator matching, ethical influencer marketing, corporate workshops, and specialized consultancy.',
+    descriptionAr:
+      'أرسل استفسار حملتك أو شراكتك للعلامات التجارية والوكالات: اختيار المؤثرين وتسويق أخلاقي وورش تدريبية واستشارات متخصصة.',
+    crumbEn: 'For Brands',
+    crumbAr: 'للعلامات التجارية',
+    image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
+    changefreq: 'monthly',
+    priority: 0.9,
+  },
+  '/join': {
+    path: '/join/',
+    pageType: 'WebPage',
+    titleEn: 'Join as an Influencer | Creator Membership Application | Influencer Planet',
+    titleAr: 'انضم كمؤثر | طلب عضوية صناع المحتوى | كوكب المؤثرين',
+    descriptionEn:
+      'Apply to join Influencer Planet’s verified creator community. Access training, personal branding, consultancy, and ethical brand partnerships.',
+    descriptionAr:
+      'قدّم طلبك للانضمام إلى مجتمع كوكب المؤثرين واستفد من التدريب وبناء العلامة الشخصية والاستشارات وفرص الشراكات المهنية.',
+    crumbEn: 'Join as an Influencer',
+    crumbAr: 'انضم كمؤثر',
+    image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
+    changefreq: 'monthly',
+    priority: 0.9,
+  },
+  '/research': {
+    path: '/research/',
+    pageType: 'CollectionPage',
+    titleEn: 'Research, Reports & Policy Frameworks | Influencer Planet',
+    titleAr: 'الأبحاث والتقارير والأطر المهنية | كوكب المؤثرين',
+    descriptionEn:
+      'Scopus-indexed studies, ethical charters, collaboration contract models, books, and analytical reports on the digital influence industry.',
+    descriptionAr:
+      'دراسات مفهرسة في سكوبس ومواثيق أخلاقية ونماذج عقود تعاون وكتب وتقارير تحليلية حول صناعة التأثير الرقمي.',
+    crumbEn: 'Research & Reports',
+    crumbAr: 'الأبحاث والتقارير',
+    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    changefreq: 'weekly',
+    priority: 0.8,
+  },
+  '/privacy-policy': {
+    path: '/privacy-policy/',
+    pageType: 'WebPage',
+    titleEn: 'Privacy Policy | Influencer Planet',
+    titleAr: 'سياسة الخصوصية | كوكب المؤثرين',
+    descriptionEn:
+      'Learn how Influencer Planet collects, protects, and uses personal information submitted through membership, brand inquiry, and contact forms.',
+    descriptionAr:
+      'تعرّف على كيفية جمع وحماية واستخدام البيانات الشخصية المقدمة عبر نماذج العضوية واستفسارات العلامات التجارية والتواصل في كوكب المؤثرين.',
+    crumbEn: 'Privacy Policy',
+    crumbAr: 'سياسة الخصوصية',
+    changefreq: 'yearly',
+    priority: 0.4,
+  },
   '/founder': {
     path: '/founder/',
     pageType: 'ProfilePage',

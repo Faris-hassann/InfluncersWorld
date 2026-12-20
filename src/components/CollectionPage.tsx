@@ -13,6 +13,7 @@ import {
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
+import { ARTICLE_TOPICS } from '../lib/topics';
 import { DirectImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
@@ -31,14 +32,14 @@ const collectionMeta: Record<
   }
 > = {
   articles: {
-    badgeEn: 'Articles · Ideas & Analysis',
-    badgeAr: 'المقالات · أفكار وتحليلات',
-    titleEn: 'All Articles & Specialized Columns.',
-    titleAr: 'جميع المقالات والأعمدة المتخصصة.',
+    badgeEn: 'Knowledge Hub · Articles & Analysis',
+    badgeAr: 'مركز المعرفة · المقالات والتحليلات',
+    titleEn: 'Knowledge Hub & Articles.',
+    titleAr: 'مركز المعرفة والمقالات المتخصصة.',
     subtitleEn:
-      'In-depth essays and research columns by Dr. Germien Amer exploring digital influence, AI literacy, media ethics, and corporate communication.',
+      'Browse published articles organized by topic — covering the influencer industry, AI, cybersecurity, the creator economy, ethics, social impact, research, and community.',
     subtitleAr:
-      'مقالات ودراسات معمّقة بقلم د. جرمين عامر حول صناعة التأثير الرقمي ومحو أمية الذكاء الاصطناعي وأخلاقيات الإعلام والاتصال المؤسسي.',
+      'تصفح المقالات المنشورة مصنفة حسب الموضوع — تشمل صناعة التأثير والذكاء الاصطناعي والأمن السيبراني واقتصاد صناع المحتوى والأخلاقيات والأثر الاجتماعي والأبحاث والمجتمع.',
     icon: FileText,
   },
   news: {
@@ -105,7 +106,9 @@ export function CollectionPage({
     let base = rawItems;
     if (kind === 'articles' && selectedCategory !== 'all') {
       base = base.filter(
-        (item) => item.category?.toLowerCase() === selectedCategory.toLowerCase()
+        (item) =>
+          item.topicId === selectedCategory ||
+          item.category?.toLowerCase() === selectedCategory.toLowerCase()
       );
     }
     if (query.trim()) {
@@ -214,11 +217,11 @@ export function CollectionPage({
             />
           </div>
 
-          {kind === 'articles' && editions.categories.length > 0 && (
+          {kind === 'articles' && (
             <div
               className="flex flex-wrap gap-2"
               role="group"
-              aria-label={t('Filter articles by category', 'تصفية المقالات حسب التصنيف')}
+              aria-label={t('Filter articles by topic', 'تصفية المقالات حسب الموضوع')}
             >
               <button
                 type="button"
@@ -229,22 +232,24 @@ export function CollectionPage({
                     : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
                 }`}
               >
-                {t(`All (${rawItems.length})`, `الكل (${rawItems.length})`)}
+                {t(`All Topics (${rawItems.length})`, `كل الموضوعات (${rawItems.length})`)}
               </button>
-              {editions.categories.map((cat) => {
-                const active = selectedCategory.toLowerCase() === cat.nameEn.toLowerCase();
+              {ARTICLE_TOPICS.map((topic) => {
+                const count = rawItems.filter((item) => item.topicId === topic.id).length;
+                const active = selectedCategory === topic.id;
                 return (
                   <button
-                    key={cat.id}
+                    key={topic.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat.nameEn)}
+                    onClick={() => setSelectedCategory(topic.id)}
                     className={`rounded-full px-4 py-2 text-xs font-bold ${
                       active
                         ? 'bg-gold-metallic text-charcoal'
                         : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
                     }`}
                   >
-                    {isArabic && cat.nameAr ? cat.nameAr : cat.nameEn}
+                    {isArabic ? topic.nameAr : topic.nameEn}
+                    {count > 0 ? ` (${count})` : ''}
                   </button>
                 );
               })}
@@ -269,9 +274,9 @@ export function CollectionPage({
                     fallbackSrc="/assets/germien-amer-book-signing.webp"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  {item.category && (
-                    <span className="absolute top-3 left-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
-                      {item.category}
+                  {(item.topicEn || item.category) && (
+                    <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
+                      {isArabic ? item.topicAr || item.categoryAr || item.category : item.topicEn || item.category}
                     </span>
                   )}
                 </div>
@@ -279,6 +284,7 @@ export function CollectionPage({
                   <div>
                     <p className="text-xs font-semibold text-neutral-500">
                       {dateLabel(item.date) || item.kind}
+                      {kind === 'articles' ? ` · ${t(item.authorEn || 'Dr. Germien Amer', item.authorAr || 'د. جرمين عامر')}` : ''}
                     </p>
                     <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">
                       {isArabic && item.titleAr ? item.titleAr : item.title}

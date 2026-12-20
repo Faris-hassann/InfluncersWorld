@@ -66,32 +66,32 @@ const founderPhones = [
 
 const founderGallery = [
   {
-    image: '/assets/books/book-2.webp',
+    image: '/assets/books/book-8.webp',
     tagEn: '2024 Edition',
     tagAr: 'إصدار ٢٠٢٤',
-    titleEn: '50 Metaversal Shots',
+    titleEn: '50 Metaverse Snapshots',
     titleAr: '٥٠ لقطة ميتافيرسية',
   },
   {
-    image: '/assets/books/book-4.webp',
+    image: '/assets/books/book-7.webp',
     tagEn: '2025 Edition',
     tagAr: 'إصدار ٢٠٢٥',
     titleEn: 'Influencer Planet (EN)',
     titleAr: 'كوكب المؤثرين (إنجليزي)',
   },
   {
-    image: '/assets/books/book-6.webp',
+    image: '/assets/books/book-2.webp',
     tagEn: '2026 Edition',
     tagAr: 'إصدار ٢٠٢٦',
-    titleEn: 'Tale of Influencer Planets',
-    titleAr: 'حكاية كواكب المؤثرين',
+    titleEn: 'Tales of Influencer Planet',
+    titleAr: 'حكايات كوكب المؤثرين',
   },
   {
-    image: '/assets/books/book-8.webp',
-    tagEn: 'Latest Release',
-    tagAr: 'أحدث إصدار',
-    titleEn: 'Influential Power Creator',
-    titleAr: 'صُنّاع النفوذ الإعلامي',
+    image: '/assets/books/book-1.webp',
+    tagEn: 'Forthcoming · 2027',
+    tagAr: 'إصدار مرتقب · ٢٠٢٧',
+    titleEn: 'The Architects of Media Influence',
+    titleAr: 'صناع النفوذ الإعلامي',
   },
 ];
 
@@ -117,10 +117,10 @@ const milestones = [
   {
     icon: BookOpen,
     label: { en: 'Authorship', ar: 'التأليف' },
-    title: { en: '8 Books & 100+ Articles', ar: '٨ كتب وأكثر من ١٠٠ مقال' },
+    title: { en: '8 Books & Specialized Columns', ar: '٨ كتب ومقالات متخصصة' },
     detail: {
-      en: 'Translated across Arabic, English & Braille at Cairo International Book Fair',
-      ar: 'مترجمة بين العربية والإنجليزية وطريقة برايل في معرض القاهرة الدولي للكتاب',
+      en: 'Published across Arabic, English & Braille at Cairo International Book Fair (2023–2027)',
+      ar: 'منشورة بالعربية والإنجليزية وطريقة برايل في معرض القاهرة الدولي للكتاب (٢٠٢٣–٢٠٢٧)',
     },
   },
 ];

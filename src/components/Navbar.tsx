@@ -5,23 +5,36 @@ import { useLanguage } from '../lib/language';
 
 const primaryLinks = [
   { en: 'Home', ar: 'الرئيسية', href: '/' },
-  { en: 'About us', ar: 'من نحن', href: '/about/' },
-  { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
-  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/#code-of-conduct' },
-  { en: 'Books', ar: 'الكتب', href: '/#books' },
+  { en: 'About Us', ar: 'من نحن', href: '/about/' },
+  { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
+  { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
 ];
-const exploreLinks = [
-  { en: 'Archive', ar: 'الأرشيف', href: '/#archive-dock' },
-  { en: 'Articles', ar: 'المقالات', href: '/articles/' },
-  { en: 'News', ar: 'الأخبار', href: '/news/' },
-  { en: 'Podcasts', ar: 'البودكاست', href: '/podcasts/' },
+const knowledgeLinks = [
+  { en: 'Knowledge Hub (Articles)', ar: 'مركز المعرفة (المقالات)', href: '/articles/' },
+  { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
+  { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
+  { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },
   { en: 'Events', ar: 'الفعاليات', href: '/events/' },
+  { en: 'News', ar: 'الأخبار', href: '/news/' },
+  { en: 'Meet the Founder', ar: 'عن المؤسسة', href: '/founder/' },
   { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
-  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
 ];
-const contactLink = { en: 'Contact us', ar: 'تواصل معنا', href: '/#contact' };
-const joinHref = '/#join';
-const mobileLinks = [...primaryLinks, ...exploreLinks, contactLink];
+const contactLink = { en: 'Contact Us', ar: 'تواصل معنا', href: '/#contact' };
+const joinHref = '/join/';
+const mobileLinks = [
+  { en: 'Home', ar: 'الرئيسية', href: '/' },
+  { en: 'About Us', ar: 'من نحن', href: '/about/' },
+  { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
+  { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
+  { en: 'Knowledge Hub', ar: 'مركز المعرفة', href: '/articles/' },
+  { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
+  { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
+  { en: 'Podcast & Events', ar: 'البودكاست والفعاليات', href: '/podcasts/' },
+  { en: 'Events', ar: 'الفعاليات', href: '/events/' },
+  { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
+  { en: 'Join the Planet', ar: 'انضم إلى الكوكب', href: '/join/' },
+  contactLink,
+];
 
 export function Navbar({
   pathname,
@@ -147,18 +160,18 @@ export function Navbar({
               aria-controls="explore-nav"
               onClick={() => setOpenMenu(exploreOpen ? null : 'explore')}
               className={`flex items-center gap-1 rounded-full px-3 py-2 text-[13px] font-medium transition-colors duration-300 ${
-                desktopLinkClass(exploreLinks.some((link) => !!currentFor(link.href)))
+                desktopLinkClass(knowledgeLinks.some((link) => !!currentFor(link.href)))
               }`}
             >
-              {t('Explore', 'استكشف')}
+              {t('Knowledge Hub', 'مركز المعرفة')}
               <ChevronDown size={14} aria-hidden="true" className={exploreOpen ? 'rotate-180' : ''} />
             </button>
             <div
               id="explore-nav"
               hidden={!exploreOpen}
-              className="absolute start-0 top-full mt-2 min-w-40 rounded-2xl border border-[#e5decb] bg-white p-1.5 shadow-xl"
+              className="absolute start-0 top-full mt-2 min-w-52 rounded-2xl border border-[#e5decb] bg-white p-1.5 shadow-xl"
             >
-              {exploreLinks.map((link) => renderLink(link, true))}
+              {knowledgeLinks.map((link) => renderLink(link, true))}
             </div>
           </div>
           {renderLink(contactLink)}
@@ -208,7 +221,7 @@ export function Navbar({
             aria-current={currentFor(joinHref)}
             className="btn-hover hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gold-metallic px-4 py-2.5 text-[13px] font-bold text-charcoal shadow-gold-glow whitespace-nowrap"
           >
-            {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
+            {t('Join as an Influencer', 'انضم كمؤثر')}
             <ArrowUpRight size={15} strokeWidth={2.4} aria-hidden="true" />
           </a>
 
@@ -239,15 +252,25 @@ export function Navbar({
         <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
           {mobileLinks.map((link) => renderLink(link, true))}
         </div>
-        <a
-          href={lh(joinHref)}
-          onClick={(e) => handleClick(joinHref, e)}
-          aria-current={currentFor(joinHref)}
-          className="btn-hover mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-gold-metallic px-5 py-3 text-sm font-bold text-charcoal shadow-gold-glow sm:hidden"
-        >
-          {t('Join our Planet', 'انضم إلى كوكبنا')}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:hidden">
+          <a
+            href={lh(joinHref)}
+            onClick={(e) => handleClick(joinHref, e)}
+            aria-current={currentFor(joinHref)}
+            className="btn-hover flex w-full items-center justify-center gap-2 rounded-full bg-gold-metallic px-5 py-3 text-sm font-bold text-charcoal shadow-gold-glow"
+          >
+            {t('Join as an Influencer', 'انضم كمؤثر')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a
+            href={lh('/for-brands/')}
+            onClick={(e) => handleClick('/for-brands/', e)}
+            className="btn-hover flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3 text-sm font-bold text-white"
+          >
+            {t('For Brands', 'للعلامات التجارية')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </nav>
     </header>
   );

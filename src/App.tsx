@@ -11,11 +11,17 @@ import { ContentDetailPage } from './components/ContentDetailPage';
 import { DockArchive } from './components/DockArchive';
 import { EditorialSections } from './components/EditorialSections';
 import { Footer } from './components/Footer';
+import { ForBrandsPage } from './components/ForBrandsPage';
 import { FounderPage } from './components/FounderPage';
 import { Hero } from './components/Hero';
+import { InfluencersPage } from './components/InfluencersPage';
+import { JoinPage } from './components/JoinPage';
 import { Navbar } from './components/Navbar';
 import { NotFoundPage } from './components/NotFoundPage';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ReadingDialog } from './components/ReadingDialog';
+import { ResearchPage } from './components/ResearchPage';
+import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
@@ -80,6 +86,11 @@ function AppShell({
   const isKnown = detailRoute ? currentDetail !== null : isKnownPath(normalizedPath);
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
+  const isInfluencers = normalizedPath === '/influencers';
+  const isForBrands = normalizedPath === '/for-brands';
+  const isJoin = normalizedPath === '/join';
+  const isResearch = normalizedPath === '/research';
+  const isPrivacy = normalizedPath === '/privacy-policy';
   const isCodeOfConduct = normalizedPath === '/code-of-conduct';
   const isTerms = normalizedPath === '/terms';
   const isCollaboration = normalizedPath === '/collaboration-agreement';
@@ -146,6 +157,16 @@ function AppShell({
           />
         ) : isAbout ? (
           <AboutPage onNavigate={handleNavigate} />
+        ) : isInfluencers ? (
+          <InfluencersPage onNavigate={handleNavigate} />
+        ) : isForBrands ? (
+          <ForBrandsPage onNavigate={handleNavigate} />
+        ) : isJoin ? (
+          <JoinPage onNavigate={handleNavigate} />
+        ) : isResearch ? (
+          <ResearchPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
+        ) : isPrivacy ? (
+          <PrivacyPolicyPage onNavigate={handleNavigate} />
         ) : isCodeOfConduct ? (
           <CodeOfConductPage onNavigate={handleNavigate} />
         ) : isTerms ? (
@@ -167,8 +188,9 @@ function AppShell({
           />
         ) : (
           <>
-            <Hero onNavigate={handleNavigate} />
+            <Hero onNavigate={handleNavigate} articleCount={editions.articles.length || 22} />
             <AboutBento onNavigate={handleNavigate} />
+            <ServicesHubsSection onNavigate={handleNavigate} showFullServices />
             <CodeOfConductSection onNavigate={handleNavigate} />
             <BooksSection onRead={openItem} />
             <DockArchive editions={editions} onRead={openItem} />
