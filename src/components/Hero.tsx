@@ -1,11 +1,14 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight, Award, BookOpen, Mic2, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, GraduationCap, MessagesSquare, Mic2, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
 import { SpeechBubbleMark } from './BrandMark';
 import { useLanguage } from '../lib/language';
 
-const featuredAcross = [
-  { en: 'Cairo International Book Fair', ar: 'معرض القاهرة الدولي للكتاب' },
-  { en: 'Scopus Indexed Research', ar: 'أبحاث مفهرسة في سكوبس' },
+const hubStrip = [
+  { icon: GraduationCap, en: 'Educational Hub', ar: 'المركز التعليمي', noteEn: 'Training & talent', noteAr: 'تدريب وتنمية مواهب', href: '/educational-hub/' },
+  { icon: BookOpen, en: 'Knowledge Hub', ar: 'مركز المعرفة', noteEn: 'Articles, research & books', noteAr: 'مقالات وأبحاث وكتب', href: '/knowledge-hub/' },
+  { icon: MessagesSquare, en: 'Consultation Hub', ar: 'مركز الاستشارات', noteEn: 'Professional guidance', noteAr: 'إرشاد مهني متخصص', href: '/join/#consultation' },
+  { icon: Star, en: 'Stardom Hub', ar: 'مركز النجومية', noteEn: 'Personal brand & visibility', noteAr: 'علامة شخصية وظهور إعلامي', href: '/stardom-hub/' },
+  { icon: Users, en: 'Community Hub', ar: 'مركز المجتمع', noteEn: 'Events & networking', noteAr: 'فعاليات وتشبيك مهني', href: '/community-hub/' },
 ];
 
 // One woman, one mixed group, one man. The group is in the centre because it is
@@ -70,7 +73,7 @@ export function Hero({
   return (
     <section id="top" className="relative -mt-20 overflow-hidden bg-white">
       {/* Marqo-inspired Dark-to-White Atmospheric Canvas in Brand Charcoal & Metallic Gold */}
-      <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-0">
+      <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
         {/* Subtle planet horizon texture */}
         <div
           aria-hidden="true"
@@ -86,7 +89,7 @@ export function Hero({
 
         {/* Floating Tilted Glassmorphic Cards */}
         <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
-          <div className="hidden lg:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
+          <div className="hidden xl:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
               <span>{t('Published Books', 'الكتب المنشورة')}</span>
               <BookOpen size={14} />
@@ -99,7 +102,7 @@ export function Hero({
             </p>
           </div>
 
-          <div className="hidden lg:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
+          <div className="hidden xl:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
               <span>{t('Knowledge Hub', 'مركز المعرفة')}</span>
               <TrendingUp size={14} />
@@ -226,7 +229,7 @@ export function Hero({
 
           {/* Marqo-style 3 Wider 3D iPhone Mockups with Smooth Bottom Fade */}
           <div
-            className="hero-phone-stage pointer-events-auto relative z-[1] mx-auto mt-14 flex h-[450px] max-w-[1200px] items-start justify-center gap-6 sm:h-[540px] sm:gap-8 md:h-[590px] md:gap-10 overflow-hidden"
+            className="hero-phone-stage pointer-events-auto relative z-[1] mx-auto mt-14 flex h-[450px] max-w-[1200px] items-start justify-center gap-6 sm:h-[400px] sm:gap-5 md:h-[470px] md:gap-7 lg:h-[590px] lg:gap-10 overflow-hidden"
             style={{
               maskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
               WebkitMaskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
@@ -247,8 +250,8 @@ export function Hero({
                   onClick={(e) => onNavigate(phone.href, e)}
                   className={`group relative shrink-0 ${tiltClass} ${
                     phone.center
-                      ? 'w-[86vw] max-w-[320px] sm:w-[310px] md:w-[340px] h-[560px] sm:h-[620px] md:h-[650px]'
-                      : 'hidden sm:block w-[245px] md:w-[285px] h-[485px] md:h-[555px] mt-[40px]'
+                      ? 'w-[86vw] max-w-[320px] sm:w-[210px] md:w-[250px] lg:w-[340px] h-[560px] sm:h-[440px] md:h-[520px] lg:h-[650px]'
+                      : 'hidden sm:block sm:w-[155px] md:w-[195px] lg:w-[285px] sm:h-[350px] md:h-[430px] lg:h-[555px] mt-[40px]'
                   }`}
                 >
                   {/* Side Hardware Buttons */}
@@ -336,22 +339,37 @@ export function Hero({
         />
       </div>
 
-      {/* Featured & Recognized Strip on Pure White */}
-      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 border-b border-[#eae4d7]">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500">
-          {t('Published, Broadcast & Recognized Across', 'منشور ومُذاع ومُكرّم عبر')}
-        </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-          {featuredAcross.map((org) => (
-            <span
-              key={org.en}
-              className="font-display text-sm font-semibold tracking-tight text-neutral-700"
-            >
-              {t(org.en, org.ar)}
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* Hubs strip on pure white */}
+      <nav
+        aria-labelledby="hero-hubs"
+        className="mx-auto max-w-[1240px] border-b border-[#eae4d7] px-4 py-10 sm:px-6"
+      >
+        <h2 id="hero-hubs" className="text-center font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-3xl">
+          {t('Our Hubs', 'مراكزنا')}
+        </h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-6 lg:grid-cols-5">
+          {hubStrip.map((hub, idx) => {
+            const Icon = hub.icon;
+            return (
+              <li key={hub.href} className={`${idx < 3 ? 'sm:col-span-2' : 'sm:col-span-3'} lg:col-span-1`}>
+                <a
+                  href={lh(hub.href)}
+                  onClick={(e) => onNavigate(hub.href, e)}
+                  className="group flex h-full items-center gap-3.5 rounded-2xl border border-[#e5decb] bg-[#faf9f6] p-4 transition-colors duration-300 hover:border-gold hover:bg-white sm:flex-col sm:items-start"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-charcoal text-gold-light transition-colors duration-300 group-hover:bg-gold group-hover:text-charcoal">
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-display text-base font-semibold text-charcoal">{t(hub.en, hub.ar)}</span>
+                    <span className="mt-0.5 block text-sm text-neutral-600">{t(hub.noteEn, hub.noteAr)}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </section>
   );
 }

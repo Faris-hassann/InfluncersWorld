@@ -98,7 +98,7 @@ function SpineShelf({ onSelect }: { onSelect: (item: ReadingItem) => void }) {
       </div>
 
       <div
-        className={`spine-track-wrap select-none overflow-hidden py-3 ${
+        className={`spine-track-wrap touch-pan-y select-none overflow-hidden py-3 ${
           dragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
         onMouseEnter={() => {

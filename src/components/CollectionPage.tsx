@@ -127,7 +127,7 @@ export function CollectionPage({
     <div className="bg-white">
       {/* Hero section matching the main landing page */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-20 sm:pb-24">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20 sm:pb-24">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-25 mix-blend-screen"
@@ -157,7 +157,7 @@ export function CollectionPage({
               {t(meta.badgeEn, meta.badgeAr)}
             </p>
 
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
+            <h1 className="mt-5 font-display text-[1.8rem] leading-tight min-[400px]:text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
               {t(meta.titleEn, meta.titleAr)}
             </h1>
 

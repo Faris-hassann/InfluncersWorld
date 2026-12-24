@@ -61,13 +61,14 @@ export function ServicesHubsSection({
         {/* 5 Hubs Visual Cards Showcase using public/assets/services/1..5 */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {planetHubs.map((hub, idx) => {
-            const spanClass = idx < 2 ? 'lg:col-span-3' : 'lg:col-span-2';
+            // The fifth card is alone on its row on tablets, so it takes the full width there.
+            const spanClass = idx < 2 ? 'lg:col-span-3' : idx === 4 ? 'md:col-span-2' : 'lg:col-span-2';
             return (
               <article
                 key={hub.id}
                 className={`group flex flex-col overflow-hidden rounded-[28px] border border-[#e5decb] bg-white shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 ${spanClass}`}
               >
-                <div className="relative aspect-[16/11] w-full overflow-hidden bg-charcoal">
+                <div className={`relative aspect-[16/11] ${idx === 4 ? 'md:max-lg:aspect-[16/7]' : ''} w-full overflow-hidden bg-charcoal`}>
                   <img
                     src={hub.image}
                     alt={t(hub.altEn, hub.altAr)}

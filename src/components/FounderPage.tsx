@@ -140,7 +140,7 @@ export function FounderPage({
     <div className="bg-white">
       {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-0">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
           {/* Subtle grid & planet horizon textures */}
           <div
             aria-hidden="true"
@@ -261,7 +261,7 @@ export function FounderPage({
 
             {/* 3D iPhone Mockup Stage */}
             <div
-              className="hero-phone-stage pointer-events-auto relative z-[1] mx-auto mt-14 flex h-[420px] max-w-[1200px] items-start justify-center gap-6 sm:h-[500px] sm:gap-8 md:h-[540px] md:gap-10 overflow-hidden"
+              className="hero-phone-stage pointer-events-auto relative z-[1] mx-auto mt-14 flex h-[420px] max-w-[1200px] items-start justify-center gap-6 sm:h-[390px] sm:gap-5 md:h-[450px] md:gap-7 lg:h-[540px] lg:gap-10 overflow-hidden"
               style={{
                 maskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
                 WebkitMaskImage: 'linear-gradient(to bottom, black 38%, transparent 88%)',
@@ -282,8 +282,8 @@ export function FounderPage({
                     onClick={(e) => onNavigate(phone.href, e)}
                     className={`group relative shrink-0 ${tiltClass} ${
                       phone.center
-                        ? 'w-[86vw] max-w-[320px] sm:w-[310px] md:w-[340px] h-[540px] sm:h-[600px] md:h-[630px]'
-                        : 'hidden sm:block w-[245px] md:w-[285px] h-[475px] md:h-[540px] mt-[40px]'
+                        ? 'w-[86vw] max-w-[320px] sm:w-[210px] md:w-[250px] lg:w-[340px] h-[540px] sm:h-[430px] md:h-[500px] lg:h-[630px]'
+                        : 'hidden sm:block sm:w-[155px] md:w-[195px] lg:w-[285px] sm:h-[345px] md:h-[420px] lg:h-[540px] mt-[40px]'
                     }`}
                   >
                     <div className="h-full w-full rounded-[46px] bg-gradient-to-b from-[#2c2b29] via-[#171615] to-[#111110] p-[9px] ring-1 ring-white/20">
@@ -379,7 +379,7 @@ export function FounderPage({
       {/* Full Bilingual Biography with Subtle Grid Pattern */}
       <section id="founder-bio" className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6 grid gap-10 lg:grid-cols-12 items-start border-t border-[#eae4d7]">
         <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
-        <figure className="relative lg:col-span-5 lg:sticky lg:top-28 xl:top-36 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
+        <figure className="relative lg:col-span-5 lg:sticky lg:top-28 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
           <img
             src="/assets/germien-amer-leaders-award.webp"
             alt={t('Dr. Germien Amer accepting an award on stage', 'د. جرمين عامر تتسلم جائزة على المنصة')}

@@ -204,7 +204,7 @@ export function AboutBento({
                 )}
               </p>
             </div>
-            <div className="mt-6 grid grid-cols-2 gap-2.5">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 md:grid-cols-1 xl:grid-cols-2">
               <div className="rounded-2xl border border-[#eae4d7] bg-white p-3">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-gold-ink">
                   {t('Founded', 'التأسيس')}

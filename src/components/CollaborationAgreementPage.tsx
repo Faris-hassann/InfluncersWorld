@@ -172,7 +172,7 @@ export function CollaborationAgreementPage({
     <div className="bg-white">
       {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-20">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20">
           <div
             aria-hidden="true"
             className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-40"
@@ -334,20 +334,20 @@ export function CollaborationAgreementPage({
           <h2 className="font-display text-2xl font-semibold text-charcoal">
             {t('Signatures', 'التوقيع')}
           </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
             {signatureParties.map((sig) => (
               <div
                 key={sig.en}
-                className="rounded-2xl border border-dashed border-gold/50 bg-white p-5 space-y-2.5 text-sm text-charcoal"
+                className="min-w-0 rounded-2xl border border-dashed border-gold/50 bg-white p-5 space-y-2.5 text-sm text-charcoal"
               >
                 <p className="font-display font-semibold">{t(sig.en, sig.ar)}</p>
-                <p className="font-mono text-xs text-neutral-600">
+                <p className="overflow-hidden whitespace-nowrap font-mono text-xs text-neutral-600">
                   {t('Name: ....................................', 'الاسم: ................')}
                 </p>
-                <p className="font-mono text-xs text-neutral-600">
+                <p className="overflow-hidden whitespace-nowrap font-mono text-xs text-neutral-600">
                   {t('Signature: .................................', 'التوقيع: ..............')}
                 </p>
-                <p className="font-mono text-xs text-neutral-600">
+                <p className="overflow-hidden whitespace-nowrap font-mono text-xs text-neutral-600">
                   {t('Date: .......................................', 'التاريخ: ..............')}
                 </p>
               </div>

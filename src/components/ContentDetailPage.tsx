@@ -71,7 +71,7 @@ export function ContentDetailPage({
   return (
     <article className="bg-white" lang={showArabic ? 'ar' : 'en'}>
       <header className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-16 sm:pb-20">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-16 sm:pb-20">
           <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6">
             <nav aria-label={t('Breadcrumb', 'مسار التنقل')}>
               <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-neutral-300">

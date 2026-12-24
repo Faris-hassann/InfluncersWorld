@@ -287,7 +287,7 @@ export function EditorialSections({
                 <Mic2 size={13} />
                 {t('Podcast · Cairo Business Radio', 'البودكاست · راديو بيزنس القاهرة')}
               </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              <h2 className="mt-4 font-display text-2xl min-[400px]:text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
                 {t('#Influencer_Planet On Air.', 'بودكاست #كوكب_المؤثرين على الهواء.')}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">

@@ -30,6 +30,7 @@ body {
   color: #1a1a1a;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-wrap: break-word;
 }
 
 body:has(dialog[open]) {
@@ -38,13 +39,6 @@ body:has(dialog[open]) {
 
 [id] {
   scroll-margin-top: 104px;
-}
-
-/* The desktop header has a second row (hubs). */
-@media (min-width: 1280px) {
-  [id] {
-    scroll-margin-top: 140px;
-  }
 }
 
 [lang='ar'] {
