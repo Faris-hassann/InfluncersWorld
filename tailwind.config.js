@@ -4,29 +4,17 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Poppins"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
-        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Poppins"', 'sans-serif'],
-        script: ['"Great Vibes"', 'cursive'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        arabic: ['"Cairo"', 'Tahoma', 'Arial', 'sans-serif'],
+        // One family drawn for both Arabic and Latin, so the two languages look like one brand.
+        sans: ['"Alexandria Variable"', 'Tahoma', 'Arial', 'sans-serif'],
       },
       colors: {
-        charcoal: '#1A1A1A',
-        ink: '#1A1A1A',
-        gold: {
-          light: '#E8B948',
-          DEFAULT: '#D49A2A',
-          dark: '#9E6B14',
-          ink: '#8A5C12',
-        },
-        mist: '#FAF9F6',
+        ink: { DEFAULT: '#1a1a1a', soft: '#55585e' },
+        // Sampled from the logo. Used for actions and the speech-bubble frame only.
+        brand: { DEFAULT: '#fa9d00', dark: '#e58f00', pale: '#fff3dd' },
+        mist: '#f4f5f7',
+        line: '#dfe2e6',
       },
-      boxShadow: {
-        glass: '0 8px 32px rgba(26, 26, 26, 0.12)',
-        'gold-glow': '0 12px 40px -10px rgba(212, 154, 42, 0.45)',
-        bento: '0 4px 24px -4px rgba(26, 26, 26, 0.06)',
-        'os-window': '0 24px 70px -12px rgba(26, 26, 26, 0.28)',
-      },
+      maxWidth: { page: '1200px', prose: '68ch' },
     },
   },
   plugins: [],

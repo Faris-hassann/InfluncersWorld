@@ -2,7 +2,7 @@
 
 How SEO is set up on this site, and what still has to be done outside the code.
 
-All on-page SEO data lives in **`src/lib/seo.ts`**. The site's routes, titles, descriptions, structured data, sitemap and robots rules come from that one file. To add a page, add an entry to `routeSeoMap` and handle the route in `App.tsx`. `npm run build` then prerenders it in both languages and adds it to the sitemap.
+All on-page SEO data lives in **`src/lib/seo.ts`**. The site's routes, titles, descriptions, structured data, sitemap and robots rules come from that one file. To add a page, add an entry to `routeSeoMap` and handle the route in `renderPage` in `App.tsx`. `npm run build` then prerenders it in both languages and adds it to the sitemap.
 
 ## Environment variables (`.env`)
 
@@ -23,8 +23,10 @@ The site targets two languages, so each page has an English URL and an Arabic UR
 |---|---|---|---|
 | `/` | Influencer Planet / كوكب المؤثرين | influencer media platform, منصة إعلام المؤثرين, creator economy | Navigational + informational |
 | `/about/` | influencer media platform / منصة إعلامية للمؤثرين | vision, mission, objectives | Informational |
-| `/why-influencer-planet/` | why Influencer Planet / لماذا كوكب المؤثرين | professional influence, responsible influence | Informational |
-| `/knowledge-hub/`, `/educational-hub/`, `/stardom-hub/`, `/community-hub/` | influencer training, personal branding, creator community / تدريب المؤثرين | hub names | Informational + commercial |
+| `/influencers/` | influencer training and consultations / تدريب واستشارات المؤثرين | the five hubs | Informational + commercial |
+| `/books/` | Germien Amer books / كتب د. جرمين عامر | influencer media books | Informational |
+| `/contact/` | invite Germien Amer to speak / دعوة د. جرمين عامر | workshops, media inquiries | Transactional |
+| `/knowledge-hub/`, `/educational-hub/`, `/consultation-hub/`, `/stardom-hub/`, `/community-hub/` | influencer training, personal branding, creator community / تدريب المؤثرين | hub names | Informational + commercial |
 | `/media-center/` | Influencer Planet media center / المركز الإعلامي لكوكب المؤثرين | news, podcast, events | Navigational |
 | `/join/` and its three sibling pages | join as an influencer, research contributor, brand, instructor / انضم إلى كوكب المؤثرين | membership application | Transactional |
 | `/founder/` | Germien Amer / جرمين عامر | Germien Amer books, د. جرمين عامر كتب, United Bank communications | Navigational (brand/person) |
@@ -75,7 +77,7 @@ Every article and news item has its own page:
   - its own title, description and Open Graph tags
   - `article:published_time`
   - `Article` or `NewsArticle` structured data with the author and publisher
-  - a breadcrumb (Home › Articles › title), shown on the page and in structured data
+  - a breadcrumb (Home › Articles › title) in structured data, and a link back to the list on the page
   - related articles
   - a link to the author page
 - **How the pages get built:** `npm run build` fetches all articles and news from the API (`VITE_API_URL`) and prerenders a page for each one in both languages. It also adds them to `sitemap.xml`. List pages and the home page embed a trimmed snapshot of the lists, so the links to every article are in the static HTML.
@@ -91,9 +93,9 @@ Still to do (content):
 
 ## 9. Internal linking
 
-- The navbar and footer link to every indexable page. Footer "Content" links now point to the dedicated pages instead of anchors on the home page.
-- Arabic pages link to Arabic URLs. All internal hrefs go through `lh()` from `useLanguage()`.
-- Every page has `BreadcrumbList` structured data. Article and news pages also show a visible breadcrumb and "more articles" links.
+- The header and footer link to every indexable page.
+- Arabic pages link to Arabic URLs. Use the `Link` component from `src/lib/navigation.tsx` for internal links; it adds the language prefix.
+- Every page has `BreadcrumbList` structured data. Article and news pages also show "more articles" links.
 - The 404 page links to the main sections.
 - When writing articles, link to the code of conduct, the founder page and related articles.
 
@@ -113,16 +115,15 @@ Avoid paid link schemes and link farms.
 ## 11. Image optimisation
 
 - Photos are served as WebP. `npm run images` regenerates the `.webp` files from the JPG/PNG originals (resized to a maximum width of 1400px). The originals are kept for social previews.
-- Images below the fold load lazily (`loading="lazy" decoding="async"`). The central hero image gets `fetchpriority="high"`.
+- Images below the fold load lazily (`loading="lazy" decoding="async"`).
 - Every content image has descriptive bilingual alt text. Decorative images use `alt=""`.
 
 ## 12. Page speed and Core Web Vitals
 
 - Every route is prerendered to static HTML (fast first paint, crawlable without JavaScript).
-- Google Fonts load without blocking rendering (`media="print"` swap), and the duplicate Plus Jakarta Sans request was removed.
+- The one font family (Alexandria, for Arabic and Latin) is served from our own domain. The browser downloads only the scripts a page uses.
 - React is split into its own long-cache chunk. Hashed bundles live in `/_app/` with a 1-year immutable cache. Images in `/assets/` are cached for 7 days.
 - About 940 KB of image weight was saved by the WebP conversion.
-- Next step: lazy-load the long legal pages (`TermsPage` and others) to shrink the main bundle (333 KB).
 
 ## 13. Mobile
 
@@ -140,20 +141,21 @@ The site has a responsive layout, a `viewport` meta tag with `viewport-fit=cover
 
 ## 16. Structured data
 
-The JSON-LD on each page is built from `src/lib/seo.ts`. All pages get `WebSite`, `Organization`, `Person`, `BreadcrumbList` and `WebPage`, `AboutPage`, `ProfilePage` or `CollectionPage`. The home page adds `Book` ×8, `PodcastSeries` and `FAQPage`. Validate with Google's Rich Results Test and validator.schema.org after deploying.
+The JSON-LD on each page is built from `src/lib/seo.ts`. All pages get `WebSite`, `Organization`, `Person`, `BreadcrumbList` and `WebPage`, `AboutPage`, `ProfilePage` or `CollectionPage`. The home page adds `FAQPage`, `/books/` adds `Book` ×8 and `/podcasts/` adds `PodcastSeries`. Validate with Google's Rich Results Test and validator.schema.org after deploying.
 
 ## 17. Canonical tags and redirects
 
 - Every page has a self-referencing canonical URL plus `hreflang` links for en, ar and x-default.
 - Unknown URLs get a real 404 (`dist/404.html`) with links back into the site.
-- 301 redirects are configured in `vercel.json`.
+- 301 redirects are configured in `vercel.json`. Old home-page anchors (`/#contact`, `/#books`, …) are handled by `movedPages` in `App.tsx`.
+- First-time visitors with an Arabic browser go from an English URL to its `/ar/` version (inline script in `index.html`). Search engines still see both versions.
 - After launch, check the Search Console "Pages" report for 404s and add redirects for any old URLs.
 
 **Pick one host:** decide between `www` and the bare domain. In the Vercel domain settings, redirect the other one with a 301. `VITE_SITE_URL` must match the host you choose.
 
 ## 18. Security
 
-HTTPS is provided by Vercel. `vercel.json` adds HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and COOP headers. A strict Content-Security-Policy is not enabled yet. It would need allow-lists for Google Fonts, Google Drive images, the API and GA. If you add one, test it in `Content-Security-Policy-Report-Only` mode first.
+HTTPS is provided by Vercel. `vercel.json` adds HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` and COOP headers. A strict Content-Security-Policy is not enabled yet. It would need allow-lists for Google Drive images, the API and GA. If you add one, test it in `Content-Security-Policy-Report-Only` mode first.
 
 ## 19. Local SEO (business dependent)
 

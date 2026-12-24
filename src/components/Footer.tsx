@@ -1,183 +1,110 @@
-import type { MouseEvent } from 'react';
-import { Mail } from 'lucide-react';
-import { BrandLogoBadge } from './BrandMark';
-import { founderSocials, platformSocials } from './SocialIcons';
+import { hubs } from '../content/platform';
+import { joinRoles } from '../content/join';
+import type { Text } from '../content/text';
 import { useLanguage } from '../lib/language';
+import { Link } from '../lib/navigation';
+import { Logo } from './Header';
+import { founderSocials, platformSocials } from './icons';
+import { Container } from './ui';
 
-const colExplore = [
-  { en: 'Home', ar: 'الرئيسية', href: '/' },
-  { en: 'About Us', ar: 'من نحن', href: '/about/' },
-  { en: 'Why Influencer Planet', ar: 'لماذا كوكب المؤثرين', href: '/why-influencer-planet/' },
-  { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
-  { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
-  { en: 'Join the Planet', ar: 'انضم إلى الكوكب', href: '/join/' },
-  { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
-  { en: 'Contact Us', ar: 'تواصل معنا', href: '/#contact' },
-  { en: 'Privacy Policy', ar: 'سياسة الخصوصية', href: '/privacy-policy/' },
+const columns: { title: Text; links: { href: string; label: Text }[] }[] = [
+  {
+    title: { en: 'Join', ar: 'انضم إلينا' },
+    links: joinRoles.map((role) => ({ href: role.href, label: role.name })),
+  },
+  {
+    title: { en: 'What we offer', ar: 'ماذا نقدم' },
+    links: hubs.map((hub) => ({ href: hub.href, label: hub.name })),
+  },
+  {
+    title: { en: 'Read and watch', ar: 'اقرأ وشاهد' },
+    links: [
+      { href: '/articles/', label: { en: 'Articles', ar: 'المقالات' } },
+      { href: '/news/', label: { en: 'News', ar: 'الأخبار' } },
+      { href: '/books/', label: { en: 'Books', ar: 'الكتب' } },
+      { href: '/research/', label: { en: 'Research', ar: 'الأبحاث' } },
+      { href: '/podcasts/', label: { en: 'Podcast', ar: 'البودكاست' } },
+      { href: '/events/', label: { en: 'Events', ar: 'الفعاليات' } },
+      { href: '/media-center/', label: { en: 'Media center', ar: 'المركز الإعلامي' } },
+    ],
+  },
+  {
+    title: { en: 'About', ar: 'عن المنصة' },
+    links: [
+      { href: '/about/', label: { en: 'About us', ar: 'من نحن' } },
+      { href: '/founder/', label: { en: 'Dr. Germien Amer', ar: 'د. جرمين عامر' } },
+      { href: '/for-brands/', label: { en: 'For brands', ar: 'للعلامات التجارية' } },
+      { href: '/contact/', label: { en: 'Contact', ar: 'تواصل معنا' } },
+      { href: '/code-of-conduct/', label: { en: 'Code of conduct', ar: 'ميثاق الشرف' } },
+      { href: '/collaboration-agreement/', label: { en: 'Contract template', ar: 'نموذج عقد التعاون' } },
+      { href: '/terms/', label: { en: 'Terms', ar: 'الشروط والأحكام' } },
+      { href: '/privacy-policy/', label: { en: 'Privacy', ar: 'سياسة الخصوصية' } },
+    ],
+  },
 ];
 
-const colContent = [
-  { en: 'Media Center', ar: 'المركز الإعلامي', href: '/media-center/' },
-  { en: 'Knowledge Hub', ar: 'مركز المعرفة', href: '/knowledge-hub/' },
-  { en: 'Educational Hub', ar: 'المركز التعليمي', href: '/educational-hub/' },
-  { en: 'Stardom Hub', ar: 'مركز النجومية', href: '/stardom-hub/' },
-  { en: 'Community Hub', ar: 'مركز المجتمع', href: '/community-hub/' },
-  { en: 'Articles', ar: 'المقالات', href: '/articles/' },
-  { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
-  { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
-  { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },
-  { en: 'Events', ar: 'الفعاليات', href: '/events/' },
-  { en: 'News', ar: 'الأخبار', href: '/news/' },
-  { en: 'Code of Conduct', ar: 'ميثاق الشرف', href: '/code-of-conduct/' },
-  { en: 'Terms & Conditions', ar: 'الشروط والأحكام', href: '/terms/' },
-];
-
-export function Footer({
-  onNavigate,
-}: {
-  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
-}) {
-  const { t, lh } = useLanguage();
-
+export function SocialLinks({ owner }: { owner: 'platform' | 'founder' }) {
+  const { t } = useLanguage();
+  const name = owner === 'platform' ? t('Influencer Planet', 'كوكب المؤثرين') : t('Dr. Germien Amer', 'د. جرمين عامر');
   return (
-    <footer className="border-t border-[#eae4d7] bg-[#faf9f6] pt-16 pb-8 text-charcoal">
-      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-        <div className="grid gap-10 pb-12 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-4">
-            <a href={lh('/')} onClick={(e) => onNavigate('/', e)} className="inline-block">
-              <BrandLogoBadge size="lg" />
-            </a>
-            <p className="max-w-sm text-sm leading-relaxed text-neutral-600">
-              {t(
-                'An independent bilingual platform founded by Dr. Germien Amer exploring digital influence, responsible communication, AI literacy, and the creator economy.',
-                'منصة معرفية مستقلة ثنائية اللغة أسستها د. جرمين عامر لاستكشاف التأثير الرقمي والاتصال المسؤول ومحو أمية الذكاء الاصطناعي واقتصاد صناع المحتوى.'
-              )}
+    <ul className="-mx-2.5 flex flex-wrap">
+      {(owner === 'platform' ? platformSocials : founderSocials).map(({ name: network, href, icon: Icon }) => (
+        <li key={network}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t(`${name} on ${network}`, `${name} على ${network}`)}
+            className="grid h-11 w-11 place-items-center rounded-lg hover:bg-line"
+          >
+            <Icon className="h-5 w-5" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Footer() {
+  const { t, tx } = useLanguage();
+  return (
+    <footer className="bg-mist py-16">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
+          <div>
+            <Link href="/" className="inline-block" aria-label={t('Influencer Planet, home page', 'كوكب المؤثرين، الصفحة الرئيسية')}>
+              <Logo />
+            </Link>
+            <p className="mt-5">
+              <a href="mailto:info@influencersplanet.com" className="text-link">
+                info@influencersplanet.com
+              </a>
             </p>
-          </div>
-
-          <nav aria-label={t('Explore', 'استكشف')} className="lg:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-              {t('Explore', 'استكشف')}
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-neutral-700">
-              {colExplore.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={lh(item.href)}
-                    onClick={(e) => onNavigate(item.href, e)}
-                    className="hover:text-gold-dark transition-colors duration-300"
-                  >
-                    {t(item.en, item.ar)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label={t('Publications & Media', 'الإصدارات والإعلام')} className="lg:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-              {t('Publishing', 'الإصدارات')}
-            </p>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium text-neutral-700">
-              {colContent.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={lh(item.href)}
-                    onClick={(e) => onNavigate(item.href, e)}
-                    className="hover:text-gold-dark transition-colors duration-300"
-                  >
-                    {t(item.en, item.ar)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-3 space-y-5">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-                {t('Connect', 'تواصل')}
-              </p>
-              <div className="mt-3 space-y-2 text-xs font-medium text-neutral-700">
-                <a
-                  href="mailto:info@influencersplanet.com"
-                  className="flex items-center gap-2 hover:text-gold-dark transition-colors"
-                >
-                  <Mail size={14} className="shrink-0 text-gold-dark" />
-                  <span>info@influencersplanet.com</span>
-                </a>
-                <a
-                  href="mailto:contact@influencersplanet.com"
-                  className="flex items-center gap-2 hover:text-gold-dark transition-colors"
-                >
-                  <Mail size={14} className="shrink-0 text-gold-dark" />
-                  <span>contact@influencersplanet.com</span>
-                </a>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-                {t('Influencer Planet', 'كوكب المؤثرين')}
-              </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                {platformSocials.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={`platform-${social.name}`}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Influencer Planet ${social.name}`}
-                      title={`Influencer Planet · ${social.name}`}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-                {t('Dr. Germien Amer', 'د. جرمين عامر')}
-              </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                {founderSocials.map((social) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={`founder-${social.name}`}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Dr. Germien Amer ${social.name}`}
-                      title={`Dr. Germien Amer · ${social.name}`}
-                      className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  );
-                })}
-              </div>
+            <div className="mt-4">
+              <SocialLinks owner="platform" />
             </div>
           </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+            {columns.map((column) => (
+              <nav key={column.title.en} aria-label={tx(column.title)}>
+                <p className="font-semibold">{tx(column.title)}</p>
+                <ul className="mt-3">
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="inline-block py-1.5 text-[15px] text-ink-soft hover:text-ink hover:underline">
+                        {tx(link.label)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
-
-        <div className="flex flex-col justify-between gap-3 border-t border-[#e5decb] pt-6 text-xs text-neutral-500 sm:flex-row">
-          <span>
-            {t(
-              '© 2026 Influencer Planet · Dr. Germien Amer. All rights reserved.',
-              '© ٢٠٢٦ كوكب المؤثرين · د. جرمين عامر. جميع الحقوق محفوظة.'
-            )}
-          </span>
-          <span className="font-semibold text-gold-ink">
-            {t('كوكب المؤثرين', 'Influencer Planet')}
-          </span>
-        </div>
-      </div>
+        <p className="mt-14 border-t border-line pt-6 text-sm text-ink-soft">
+          {t('© 2026 Influencer Planet, Dr. Germien Amer. All rights reserved.', '© ٢٠٢٦ كوكب المؤثرين، د. جرمين عامر. جميع الحقوق محفوظة.')}
+        </p>
+      </Container>
     </footer>
   );
 }

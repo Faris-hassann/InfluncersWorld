@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="author" content="Dr. Germien Amer" />
     <meta name="format-detection" content="telephone=no" />
     <!-- Search Console / Bing Webmaster verification (filled from .env at build time) -->
@@ -14,27 +14,25 @@
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&family=Instrument+Serif:ital@1&family=Poppins:wght@400;500;600;700;800&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Great+Vibes&family=Instrument+Serif:ital@1&family=Poppins:wght@400;500;600;700;800&display=swap"
-      />
-    </noscript>
+    <!-- First visit: use the browser's language. After that, the visitor's own choice. -->
+    <script>
+      (function () {
+        try {
+          var path = location.pathname;
+          if (/^\/ar(\/|$)/.test(path)) return;
+          var saved = localStorage.getItem('influencers-planet-lang');
+          var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          if (saved ? saved === 'ar' : /^ar/i.test(browser)) location.replace('/ar' + path + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <!--seo-head-->
     <title>Influencer Planet | Influencer Media Platform by Dr. Germien Amer</title>
     <!--/seo-head-->
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Influencer Planet (كوكب المؤثرين) is a bilingual knowledge and media platform on influencer media founded by Dr. Germien Amer, author, researcher and Head of Corporate and Internal Communications at The United Bank. Enable JavaScript to explore her books, podcast, talks, articles and contact information.</noscript>
+    <noscript>Turn on JavaScript to use the forms and search on this site.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

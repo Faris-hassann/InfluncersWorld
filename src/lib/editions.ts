@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import {
   api,
   htmlToPlainText,
   type Article,
   type ArticleCategory,
   type Award,
-  type Book,
   type News,
   type Podcast,
 } from './api';
@@ -58,33 +57,6 @@ export const fallbackNewsAnnouncement: ReadingItem = {
   kind: 'News',
 };
 
-export const fallbackPodcasts: ReadingItem[] = [
-  {
-    title: 'The #Influencer_Planet Podcast — Seasons 1 & 2',
-    titleAr: 'بودكاست كوكب المؤثرين — الموسمان الأول والثاني',
-    description:
-      'Hosted by Dr. Germien Amer across two seasons on Cairo Business Radio (CBR), examining how influence is built and monetised, digital credibility, creator ethics, and the future of the creator economy.',
-    descriptionAr:
-      'قدمت د. جرمين عامر موسمين متتاليين على راديو بيزنس القاهرة (CBR)، تناول فيهما صناعة التأثير واقتصاد صناع المحتوى والمصداقية الرقمية وأخلاقيات المؤثرين.',
-    image: '/assets/germien-amer-book-signing.webp',
-    date: '2025-11-01',
-    kind: 'Podcast',
-    video: 'https://www.youtube.com/@GermienAmer',
-  },
-  {
-    title: 'Who Protects the Child Influencer?',
-    titleAr: 'من يحمي الطفل المؤثر؟',
-    description:
-      'A signature conversation exploring privacy, informed consent, financial rights, and digital working conditions for children whose lives become public content.',
-    descriptionAr:
-      'حلقة خاصة تتناول الخصوصية والموافقة المستنيرة والحقوق المالية وحماية الأطفال المؤثرين في الفضاء الرقمي.',
-    image: '/assets/germien-amer-portrait.webp',
-    date: '2025-09-15',
-    kind: 'Podcast',
-    video: 'https://www.cairobusinessradio.com/',
-  },
-];
-
 export const fallbackEvents: ReadingItem[] = [
   {
     title: 'Influencer Planet at the Cairo International Book Fair',
@@ -122,12 +94,18 @@ export const fallbackRecognition: ReadingItem = {
   kind: 'Recognition',
 };
 
-const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+const formatDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
-export function dateLabel(date?: string): string {
+export const arabicDigits = (value: number | string) => String(value).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+
+/** Arabic dates are built by hand so the server and every browser render the same text. */
+export function dateLabel(date: string | undefined, language: 'en' | 'ar'): string {
   if (!date) return '';
   const value = new Date(date);
-  return Number.isNaN(value.getTime()) ? '' : formatDate.format(value);
+  if (Number.isNaN(value.getTime())) return '';
+  if (language === 'en') return formatDate.format(value);
+  return `${arabicDigits(value.getUTCDate())} ${ARABIC_MONTHS[value.getUTCMonth()]} ${arabicDigits(value.getUTCFullYear())}`;
 }
 
 export function textParagraphs(description: string): string[] {
@@ -147,7 +125,7 @@ export function videoUrl(value?: string | null): string | null {
   }
 }
 
-function toItem(record: News | Podcast | Book, kind: string): ReadingItem {
+function toItem(record: News | Podcast, kind: string): ReadingItem {
   const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = record;
   return {
     id,
@@ -217,7 +195,6 @@ export function useEditions() {
       categories: snapshot?.categories ?? ([] as ArticleCategory[]),
       podcasts: [] as Podcast[],
       awards: [] as Award[],
-      books: [] as Book[],
       loading: !snapshot,
     };
   });
@@ -225,13 +202,12 @@ export function useEditions() {
   useEffect(() => {
     let active = true;
     const load = async () => {
-      const [news, articles, categories, podcasts, awards, books] = await Promise.all([
+      const [news, articles, categories, podcasts, awards] = await Promise.all([
         api.getNews(),
         api.getArticles(),
         api.getCategories(),
         api.getPodcasts(),
         api.getAwards(),
-        api.getBooks(),
       ]);
       if (active) {
         // Keep the prerendered snapshot if the live request fails (fetchCollection returns []).
@@ -241,7 +217,6 @@ export function useEditions() {
           categories: categories.length ? categories : prev.categories,
           podcasts,
           awards,
-          books,
           loading: false,
         }));
       }
@@ -266,20 +241,24 @@ export function useEditions() {
 
   return {
     loading: state.loading,
-    rawArticles: state.articles,
-    categories: state.categories,
     books: staticBookItems,
-    dbBooks: state.books.length ? state.books.map((b) => toItem(b, 'Book')) : staticBookItems,
     news: newsItems,
     articles: state.articles.map(toArticle),
-    podcast: state.podcasts.length
-      ? state.podcasts.map((record) => toItem(record, 'Podcast'))
-      : fallbackPodcasts,
+    podcast: state.podcasts.map((record) => toItem(record, 'Podcast')),
     awards: state.awards.length
       ? state.awards.map(toAward)
       : [fallbackRecognition],
-    events: [...fallbackEvents, ...eventCoverageFromNews],
+    events: [...fallbackEvents, ...eventCoverageFromNews].sort((a, b) => Date.parse(b.date!) - Date.parse(a.date!)),
   };
 }
 
 export type Editions = ReturnType<typeof useEditions>;
+
+/** Loaded once in App and shared with every page. */
+export const EditionsContext = createContext<Editions | null>(null);
+
+export function useLibrary(): Editions {
+  const editions = useContext(EditionsContext);
+  if (!editions) throw new Error('useLibrary must be used inside EditionsContext');
+  return editions;
+}

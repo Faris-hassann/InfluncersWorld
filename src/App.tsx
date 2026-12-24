@@ -1,281 +1,233 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import { AboutBento } from './components/AboutBento';
-import { AboutPage } from './components/AboutPage';
-import { BooksSection } from './components/BooksSection';
-import { CodeOfConductPage } from './components/CodeOfConductPage';
-import { CodeOfConductSection } from './components/CodeOfConductSection';
-import { CollaborationAgreementPage } from './components/CollaborationAgreementPage';
-import { CollectionPage, type CollectionKind } from './components/CollectionPage';
-import { CommunitySections } from './components/CommunitySections';
-import { ContentDetailPage } from './components/ContentDetailPage';
-import { DockArchive } from './components/DockArchive';
-import { EditorialSections } from './components/EditorialSections';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
-import { ForBrandsPage } from './components/ForBrandsPage';
-import { FounderPage } from './components/FounderPage';
-import { Hero } from './components/Hero';
-import { HubPage, type HubPageId } from './components/HubPage';
-import { InfluencersPage } from './components/InfluencersPage';
-import { JoinPage } from './components/JoinPage';
-import { MediaCenterPage } from './components/MediaCenterPage';
-import { Navbar } from './components/Navbar';
-import { NotFoundPage } from './components/NotFoundPage';
-import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
-import { ReadingDialog } from './components/ReadingDialog';
-import { ResearchPage } from './components/ResearchPage';
-import { ServicesHubsSection } from './components/ServicesHubsSection';
-import { TermsPage } from './components/TermsPage';
-import { WhyPage } from './components/WhyPage';
+import { Header } from './components/Header';
+import { OpenItemContext, ReadingDialog } from './components/ReadingDialog';
 import { joinRoles } from './content/join';
-import { useEditions, type ReadingItem } from './lib/editions';
-import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
+import { hubs } from './content/platform';
 import { trackPageView } from './lib/analytics';
-import { LANGUAGE_STORAGE_KEY, LanguageProvider, useLanguage } from './lib/language';
+import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
+import { EditionsContext, useEditions, type ReadingItem } from './lib/editions';
+import { LanguageProvider, useLanguage } from './lib/language';
+import { NavigationContext, type Navigate } from './lib/navigation';
 import { applyHead, buildHead, isKnownPath, localizeHref, splitLangPath, type Lang } from './lib/seo';
+import { HomePage } from './pages/HomePage';
+import { JoinPage } from './pages/JoinPage';
+import { AgreementPage, CodeOfConductPage, NotFoundPage, PrivacyPage, TermsPage } from './pages/LegalPages';
+import { BooksPage, DetailPage, LibraryPage, MediaCenterPage, PodcastPage, ResearchPage } from './pages/LibraryPages';
+import { AboutPage, ContactPage, ForBrandsPage, FounderPage, HubPage, OfferPage } from './pages/PlatformPages';
 
-const collectionRoutes: Record<string, CollectionKind> = {
-  '/articles': 'articles',
-  '/news': 'news',
-  '/podcasts': 'podcasts',
-  '/events': 'events',
+/** Addresses from the previous site (mostly home-page anchors) and where that content lives now. */
+const movedPages: Record<string, string> = {
+  '/why-influencer-planet': '/about/',
+  '/#contact': '/contact/',
+  '/#books': '/books/',
+  '/#join': '/join/',
+  '/#podcast': '/podcasts/',
+  '/#services': '/influencers/',
+  '/#articles': '/articles/',
+  '/#news': '/news/',
+  '/#events': '/events/',
+  '/#about-overview': '/about/',
+  '/#code-of-conduct': '/code-of-conduct/',
 };
 
-const hubRoutes: Record<string, HubPageId> = {
-  '/knowledge-hub': 'knowledge-hub',
-  '/educational-hub': 'educational-hub',
-  '/stardom-hub': 'stardom-hub',
-  '/community-hub': 'community-hub',
-};
+function movedTo(href: string): string | undefined {
+  const { path } = splitLangPath(href.split(/[?#]/)[0]);
+  const hash = href.includes('#') ? '#' + href.split('#')[1] : '';
+  return movedPages[path === '/' ? '/' + hash : path];
+}
 
-function AppShell({
-  currentHref,
-  navigate,
-  pageData,
-}: {
-  currentHref: string;
-  navigate: (href: string, replace?: boolean) => void;
-  pageData?: ContentDetail | null;
-}) {
-  const [currentPath, fragment = ''] = currentHref.split('#');
-  const hash = fragment ? `#${fragment}` : '';
-  const editions = useEditions();
-  const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
-  const { language, t } = useLanguage();
+/** Page component for a known path without trailing slash or language prefix. */
+function renderPage(path: string) {
+  const joinRole = joinRoles.find((role) => role.href === `${path}/`);
+  if (joinRole) return <JoinPage role={joinRole} />;
+  const hub = hubs.find((item) => item.href === `${path}/`);
+  if (hub) return <HubPage key={hub.id} hub={hub} />;
 
-  const normalizedPath = splitLangPath(currentPath.split('?')[0]).path;
-  const detailRoute = parseDetailPath(normalizedPath);
-  const detailKey = detailRoute ? `${detailRoute.kind}:${detailRoute.id}` : '';
-  const matchesRoute = (data?: ContentDetail | null) =>
-    Boolean(data && detailRoute && data.kind === detailRoute.kind && data.id === detailRoute.id);
+  switch (path) {
+    case '/':
+      return <HomePage />;
+    case '/about':
+      return <AboutPage />;
+    case '/influencers':
+      return <OfferPage />;
+    case '/for-brands':
+      return <ForBrandsPage />;
+    case '/contact':
+      return <ContactPage />;
+    case '/founder':
+      return <FounderPage />;
+    case '/articles':
+      return <LibraryPage key="articles" kind="articles" />;
+    case '/news':
+      return <LibraryPage key="news" kind="news" />;
+    case '/events':
+      return <LibraryPage key="events" kind="events" />;
+    case '/books':
+      return <BooksPage />;
+    case '/podcasts':
+      return <PodcastPage />;
+    case '/research':
+      return <ResearchPage />;
+    case '/media-center':
+      return <MediaCenterPage />;
+    case '/terms':
+      return <TermsPage />;
+    case '/code-of-conduct':
+      return <CodeOfConductPage />;
+    case '/collaboration-agreement':
+      return <AgreementPage />;
+    case '/privacy-policy':
+      return <PrivacyPage />;
+    default:
+      return <NotFoundPage />;
+  }
+}
 
-  // Article/news record: prerendered data first, otherwise fetched by id.
-  // undefined = loading, null = does not exist.
-  const [detail, setDetail] = useState<ContentDetail | null | undefined>(() =>
-    matchesRoute(pageData) ? pageData : undefined
-  );
+/**
+ * The article or news record for the current URL: prerendered data first,
+ * otherwise fetched by id. undefined = loading, null = does not exist.
+ */
+function useDetail(path: string, pageData?: ContentDetail | null) {
+  const route = parseDetailPath(path);
+  const matches = (data?: ContentDetail | null) => Boolean(data && route && data.kind === route.kind && data.id === route.id);
+  const [detail, setDetail] = useState<ContentDetail | null | undefined>(() => (matches(pageData) ? pageData : undefined));
+  const key = route ? `${route.kind}:${route.id}` : '';
+
   useEffect(() => {
-    if (!detailRoute || matchesRoute(detail)) return;
+    if (!route || matches(detail)) return;
     let active = true;
     setDetail(undefined);
-    fetchDetail(detailRoute.kind, detailRoute.id).then((record) => {
+    fetchDetail(route.kind, route.id).then((record) => {
       if (active) setDetail(record ?? null);
     });
     return () => {
       active = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [detailKey]);
-  const currentDetail = matchesRoute(detail) ? detail! : detailRoute && detail === null ? null : undefined;
+  }, [key]);
+
+  return { isDetail: Boolean(route), detail: matches(detail) ? detail! : route && detail === null ? null : undefined };
+}
+
+function AppShell({
+  currentHref,
+  setLocation,
+  pageData,
+}: {
+  currentHref: string;
+  setLocation: (href: string, replace?: boolean) => void;
+  pageData?: ContentDetail | null;
+}) {
+  const { language, t } = useLanguage();
+  const editions = useEditions();
+  const [openItem, setOpenItem] = useState<ReadingItem | null>(null);
+  const main = useRef<HTMLElement>(null);
+
+  const [currentPath, fragment = ''] = currentHref.split('#');
+  const path = splitLangPath(currentPath.split('?')[0]).path;
+  const { isDetail, detail } = useDetail(path, pageData);
 
   // Old or mistyped slug for an existing id -> replace with the canonical URL.
   useEffect(() => {
-    if (!currentDetail) return;
-    const unprefixed = splitLangPath(window.location.pathname).path + '/';
-    if (unprefixed !== currentDetail.path) navigate(localizeHref(currentDetail.path, language) + window.location.hash, true);
-  }, [currentDetail, language, navigate]);
+    if (detail && path + '/' !== detail.path) setLocation(localizeHref(detail.path, language) + window.location.hash, true);
+  }, [detail, path, language, setLocation]);
 
-  const isKnown = detailRoute ? currentDetail !== null : isKnownPath(normalizedPath);
-  const isFounder = normalizedPath === '/founder';
-  const isAbout = normalizedPath === '/about';
-  const isInfluencers = normalizedPath === '/influencers';
-  const isForBrands = normalizedPath === '/for-brands';
-  const joinRole = joinRoles.find((role) => role.href === `${normalizedPath}/`);
-  const hubId = hubRoutes[normalizedPath];
-  const isWhy = normalizedPath === '/why-influencer-planet';
-  const isMediaCenter = normalizedPath === '/media-center';
-  const isResearch = normalizedPath === '/research';
-  const isPrivacy = normalizedPath === '/privacy-policy';
-  const isCodeOfConduct = normalizedPath === '/code-of-conduct';
-  const isTerms = normalizedPath === '/terms';
-  const isCollaboration = normalizedPath === '/collaboration-agreement';
-  const collectionKind = collectionRoutes[normalizedPath];
-
-  // Scroll on page/anchor changes, but not when only the language prefix changes.
-  const locationKey = normalizedPath + hash;
+  // Scroll on page/anchor changes, but not when only the language changes.
+  const locationKey = `${path}#${fragment}`;
   const previousLocationKey = useRef(locationKey);
-
+  const keepScroll = useRef(false);
   useEffect(() => {
     if (locationKey === previousLocationKey.current) return;
     previousLocationKey.current = locationKey;
-    scrollToDestination(hash);
-  }, [locationKey, hash]);
+    setOpenItem(null);
+    if (keepScroll.current) {
+      keepScroll.current = false;
+      return;
+    }
+    scrollToFragment(fragment);
+    if (!fragment) main.current?.focus({ preventScroll: true });
+  }, [locationKey, fragment]);
 
-  // Keep <head> (title, description, canonical, hreflang, Open Graph, JSON-LD) in sync
-  // with the route and language, then record the page view.
+  // Keep <head> in sync with the route and language, then record the page view.
   useEffect(() => {
-    applyHead(buildHead(normalizedPath, language, currentDetail));
-  }, [normalizedPath, language, currentDetail]);
-
+    applyHead(buildHead(path, language, detail));
+  }, [path, language, detail]);
   useEffect(() => {
     trackPageView(currentPath, language);
   }, [currentPath, language]);
 
-  const handleNavigate = (href: string, event?: MouseEvent<HTMLAnchorElement>) => {
-    if (!href.startsWith('/')) return;
+  const navigate: Navigate = (href, event, options) => {
     if (event) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const newTab = event.currentTarget.target === '_blank';
+      if (newTab || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
     }
-
-    const target = localizeHref(href, language);
+    const target = localizeHref(movedTo(href) ?? href, language);
     if (target === window.location.pathname + window.location.hash) {
-      scrollToDestination(target.includes('#') ? '#' + target.split('#')[1] : '');
+      scrollToFragment(target.split('#')[1]);
       return;
     }
-    navigate(target);
+    keepScroll.current = Boolean(options?.keepScroll);
+    setLocation(target);
   };
 
-  // Articles and news open their own page; other items open the reading dialog.
-  const openItem = (item: ReadingItem) => (item.href ? handleNavigate(item.href) : setActiveItem(item));
+  const page = isDetail ? detail === null ? <NotFoundPage /> : <DetailPage detail={detail} /> : isKnownPath(path) ? renderPage(path) : <NotFoundPage />;
 
   return (
-    <>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-charcoal focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white"
-      >
-        {t('Skip to content', 'تخطي إلى المحتوى')}
-      </a>
-
-      <Navbar pathname={normalizedPath} hash={hash} onNavigate={handleNavigate} />
-
-      <main id="main" tabIndex={-1}>
-        {!isKnown ? (
-          <NotFoundPage onNavigate={handleNavigate} />
-        ) : detailRoute ? (
-          <ContentDetailPage
-            detail={currentDetail ?? undefined}
-            editions={editions}
-            onRead={openItem}
-            onNavigate={handleNavigate}
-          />
-        ) : isAbout ? (
-          <AboutPage onNavigate={handleNavigate} />
-        ) : isInfluencers ? (
-          <InfluencersPage onNavigate={handleNavigate} />
-        ) : isForBrands ? (
-          <ForBrandsPage onNavigate={handleNavigate} />
-        ) : joinRole ? (
-          <JoinPage key={joinRole.id} roleId={joinRole.id} onNavigate={handleNavigate} />
-        ) : hubId ? (
-          <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
-        ) : isWhy ? (
-          <WhyPage onNavigate={handleNavigate} />
-        ) : isMediaCenter ? (
-          <MediaCenterPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
-        ) : isResearch ? (
-          <ResearchPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
-        ) : isPrivacy ? (
-          <PrivacyPolicyPage onNavigate={handleNavigate} />
-        ) : isCodeOfConduct ? (
-          <CodeOfConductPage onNavigate={handleNavigate} />
-        ) : isTerms ? (
-          <TermsPage onNavigate={handleNavigate} />
-        ) : isCollaboration ? (
-          <CollaborationAgreementPage onNavigate={handleNavigate} />
-        ) : isFounder ? (
-          <FounderPage
-            editions={editions}
-            onRead={openItem}
-            onNavigate={handleNavigate}
-          />
-        ) : collectionKind ? (
-          <CollectionPage
-            kind={collectionKind}
-            editions={editions}
-            onRead={openItem}
-            onNavigate={handleNavigate}
-          />
-        ) : (
-          <>
-            <Hero onNavigate={handleNavigate} articleCount={editions.articles.length || 22} />
-            <AboutBento onNavigate={handleNavigate} />
-            <ServicesHubsSection onNavigate={handleNavigate} showFullServices />
-            <CodeOfConductSection onNavigate={handleNavigate} />
-            <BooksSection onRead={openItem} />
-            <DockArchive editions={editions} onRead={openItem} />
-            <EditorialSections
-              editions={editions}
-              onRead={openItem}
-              onNavigate={handleNavigate}
-            />
-            <CommunitySections onNavigate={handleNavigate} />
-          </>
-        )}
-      </main>
-
-      <Footer onNavigate={handleNavigate} />
-
-      {activeItem && <ReadingDialog item={activeItem} close={() => setActiveItem(null)} />}
-    </>
+    <NavigationContext.Provider value={navigate}>
+      <EditionsContext.Provider value={editions}>
+        <OpenItemContext.Provider value={setOpenItem}>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-5 focus:py-3 focus:font-semibold">
+            {t('Skip to content', 'تخطَّ إلى المحتوى')}
+          </a>
+          <Header pathname={path} />
+          <main id="main" ref={main} tabIndex={-1} className="focus-visible:outline-none">
+            {page}
+          </main>
+          <Footer />
+          {openItem && <ReadingDialog item={openItem} close={() => setOpenItem(null)} />}
+        </OpenItemContext.Provider>
+      </EditionsContext.Provider>
+    </NavigationContext.Provider>
   );
 }
 
-function scrollToDestination(hash: string) {
-  if (hash) {
-    document.getElementById(hash.slice(1))?.scrollIntoView();
-  } else {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
+function scrollToFragment(fragment?: string) {
+  if (fragment) document.getElementById(fragment)?.scrollIntoView();
+  else window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 export default function App({ pathname = '/', pageData }: { pathname?: string; pageData?: ContentDetail | null }) {
   const [currentHref, setCurrentHref] = useState(pathname);
   const language: Lang = splitLangPath(currentHref.split(/[?#]/)[0]).lang;
 
-  const navigate = useCallback((href: string, replace = false) => {
+  const setLocation = useCallback((href: string, replace = false) => {
     window.history[replace ? 'replaceState' : 'pushState']({}, '', href);
     setCurrentHref(href);
   }, []);
 
   useEffect(() => {
-    const syncLocation = () => setCurrentHref(window.location.pathname + window.location.hash);
-    syncLocation();
-    window.addEventListener('popstate', syncLocation);
-    window.addEventListener('hashchange', syncLocation);
-
-    // Returning visitors who chose Arabic land on the Arabic URL.
-    try {
-      const { lang } = splitLangPath(window.location.pathname);
-      if (lang === 'en' && window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'ar') {
-        navigate(localizeHref(window.location.pathname + window.location.hash, 'ar'), true);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-
-    return () => {
-      window.removeEventListener('popstate', syncLocation);
-      window.removeEventListener('hashchange', syncLocation);
+    const sync = () => {
+      const href = window.location.pathname + window.location.hash;
+      const moved = movedTo(href);
+      if (moved) setLocation(localizeHref(moved, splitLangPath(window.location.pathname).lang), true);
+      else setCurrentHref(href);
     };
-  }, [navigate]);
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, [setLocation]);
 
-  const changeLanguage = (lang: Lang) =>
-    navigate(localizeHref(window.location.pathname + window.location.hash, lang), true);
+  const changeLanguage = (lang: Lang) => setLocation(localizeHref(window.location.pathname + window.location.hash, lang), true);
 
   return (
     <LanguageProvider language={language} onChange={changeLanguage}>
-      <AppShell currentHref={currentHref} navigate={navigate} pageData={pageData} />
+      <AppShell currentHref={currentHref} setLocation={setLocation} pageData={pageData} />
     </LanguageProvider>
   );
 }

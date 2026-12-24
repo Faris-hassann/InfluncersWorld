@@ -1,290 +1,133 @@
-@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/alexandria/wght.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --gold-light: #e8b948;
-  --gold: #d49a2a;
-  --gold-dark: #9e6b14;
-  --gold-ink: #8a5c12;
-  --charcoal: #1a1a1a;
-  --white: #ffffff;
-  --surface: #faf8f3;
-  --line: #eae4d7;
-  --muted: #5c564e;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #ffffff;
-  color: #1a1a1a;
-}
+  body {
+    min-width: 320px;
+    @apply bg-white font-sans text-base font-normal leading-relaxed text-ink antialiased;
+    overflow-wrap: break-word;
+  }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', sans-serif;
-  background-color: #ffffff;
-  color: #1a1a1a;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  overflow-wrap: break-word;
-}
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
 
-body:has(dialog[open]) {
-  overflow: hidden;
-}
+  [id] {
+    scroll-margin-top: 96px;
+  }
 
-[id] {
-  scroll-margin-top: 104px;
-}
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold leading-tight;
+    text-wrap: balance;
+  }
 
-[lang='ar'] {
-  font-family: 'Cairo', Tahoma, Arial, sans-serif;
-}
+  /* Arabic letters join: tracking breaks them, and they need more line height. */
+  [lang='ar'] h1,
+  [lang='ar'] h2,
+  [lang='ar'] h3 {
+    line-height: 1.4;
+  }
 
-:focus-visible {
-  outline: 2.5px solid #d49a2a;
-  outline-offset: 3px;
-}
-
-/* Brand metallic gold gradient text & backgrounds */
-.text-gold-metallic {
-  background: linear-gradient(125deg, #f3d078 0%, #e8b948 35%, #d49a2a 68%, #9e6b14 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.bg-gold-metallic {
-  background: linear-gradient(135deg, #e8b948 0%, #d49a2a 52%, #9e6b14 100%);
-}
-
-.bg-gold-metallic:hover {
-  background: linear-gradient(135deg, #f0c65c 0%, #dca433 52%, #ad7618 100%);
-}
-
-/* Global 0.3s button & CTA hover animation and transition */
-button:not(:disabled),
-.btn-hover {
-  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
-  button:not(:disabled):not(.book-spine-item):not(.dock-app-btn):hover,
-  .btn-hover:hover {
-    transform: translateY(-2px);
+  :focus-visible {
+    outline: 3px solid #1a1a1a;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-button:not(:disabled):active,
-.btn-hover:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* 3D iPhone Hero Showcase Transforms */
-.hero-phone-stage {
-  perspective: 1400px;
-}
-
-.hero-phone-left {
-  transform: rotateX(8deg) rotateY(18deg);
-  transform-style: preserve-3d;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-phone-left:hover {
-  transform: rotateX(3deg) rotateY(8deg) translateY(-8px);
-}
-
-.hero-phone-center {
-  transform: rotateX(6deg) rotateY(0deg);
-  transform-style: preserve-3d;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-phone-center:hover {
-  transform: rotateX(0deg) rotateY(0deg) translateY(-8px);
-}
-
-.hero-phone-right {
-  transform: rotateX(8deg) rotateY(-18deg);
-  transform-style: preserve-3d;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-phone-right:hover {
-  transform: rotateX(3deg) rotateY(-8deg) translateY(-8px);
-}
-
-/* Marqo-inspired Hero atmosphere using Brand Charcoal (#1A1A1A) + Metallic Gold (#D49A2A) */
-.marqo-hero-surface {
-  background:
-    radial-gradient(ellipse 75% 60% at 50% 68%, rgba(232, 185, 72, 0.42) 0%, rgba(212, 154, 42, 0.22) 38%, rgba(26, 26, 26, 0.96) 76%),
-    linear-gradient(180deg, #121212 0%, #1a1a1a 55%, #231b0d 82%, #ffffff 100%);
-}
-
-@keyframes hero-float {
-  0%, 100% {
-    transform: translateY(0px);
+@layer components {
+  .title-xl {
+    @apply text-[2.5rem] sm:text-6xl lg:text-[4.25rem] leading-[1.1] sm:leading-[1.1];
   }
-  50% {
-    transform: translateY(-8px);
+  .title-lg {
+    @apply text-3xl leading-tight sm:text-[2.6rem] sm:leading-tight;
+  }
+  .title-md {
+    @apply text-2xl leading-snug sm:text-3xl sm:leading-snug;
+  }
+
+  .field {
+    @apply block w-full rounded-lg border border-[#8b9098] bg-white px-4 py-3 text-base text-ink placeholder:text-[#6d727a];
+  }
+  .field:focus {
+    outline: 3px solid #fa9d00;
+    outline-offset: 0;
+    border-color: #1a1a1a;
+  }
+
+  .text-link {
+    @apply font-medium underline decoration-brand decoration-2 underline-offset-[6px] hover:decoration-ink;
+  }
+
+  /* The logo's speech bubble, used as a photo frame. */
+  .bubble {
+    position: relative;
+    padding-bottom: 44px;
+  }
+  .bubble-frame {
+    overflow: hidden;
+    border: 10px solid #fa9d00;
+    border-radius: 56px;
+    background: #1a1a1a;
+  }
+  .bubble-tail {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 56px;
+    width: 64px;
+    height: 54px;
+    fill: #fa9d00;
+  }
+  [dir='rtl'] .bubble-tail {
+    transform: scaleX(-1);
+  }
+
+  .reader-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(920px, calc(100% - 24px));
+    max-height: 90dvh;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #1a1a1a;
+  }
+  .reader-dialog::backdrop {
+    background: rgb(26 26 26 / 0.7);
   }
 }
 
-.animate-hero-float {
-  animation: hero-float 6s ease-in-out infinite;
-}
-
-.animate-hero-float-delayed {
-  animation: hero-float 7s ease-in-out 1.5s infinite;
-}
-
-/* Subtle editorial patterns for About & Founder pages */
-.editorial-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(212, 154, 42, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 154, 42, 0.08) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-.editorial-dot-pattern {
-  background-image: radial-gradient(rgba(212, 154, 42, 0.18) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Lume Stitches / Magazine Spine Shelf (Matches attached reference screenshot) */
-.spine-shelf-cabinet {
-  background: radial-gradient(ellipse at 50% 0%, #24211b 0%, #12110e 72%, #0c0b09 100%);
-}
-
-.spine-track-wrap {
-  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-}
-
-.book-spine-item {
-  position: relative;
-  border-radius: 6px;
-  box-shadow:
-    inset 4px 0 10px rgba(255, 255, 255, 0.16),
-    inset -5px 0 12px rgba(0, 0, 0, 0.45),
-    0 14px 26px rgba(0, 0, 0, 0.55);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.book-spine-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 22%,
-    rgba(0, 0, 0, 0.04) 68%,
-    rgba(0, 0, 0, 0.32) 100%
-  );
-  pointer-events: none;
-}
-
-.book-spine-item:hover {
-  transform: translateY(-10px) scale(1.025);
-  box-shadow:
-    inset 4px 0 12px rgba(255, 255, 255, 0.24),
-    inset -5px 0 12px rgba(0, 0, 0, 0.5),
-    0 20px 36px rgba(212, 154, 42, 0.22);
-}
-
-.writing-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}
-
-/* Dock Template macOS Workspace */
-.dock-glass {
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(22px) saturate(1.8);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 12px 32px rgba(26, 26, 26, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-.dock-app-btn {
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.dock-app-btn:hover {
-  transform: translateY(-8px) scale(1.16);
-}
-
-/* Accessible Reader Modal Dialog */
-.reader-dialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  border: 1px solid #e5dccb;
-  border-radius: 22px;
-  background: #ffffff;
-  color: #1a1a1a;
-  width: min(940px, calc(100% - 28px));
-  max-height: min(820px, 90dvh);
-  overflow: hidden;
-  overscroll-behavior: contain;
-  box-shadow: 0 28px 90px rgba(26, 26, 26, 0.35);
-}
-
-.reader-dialog[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-.modal-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(212, 154, 42, 0.55) transparent;
-}
-
-.modal-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.modal-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.modal-scroll::-webkit-scrollbar-thumb {
-  background: rgba(212, 154, 42, 0.45);
-  border-radius: 9999px;
-}
-
-.modal-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 154, 42, 0.75);
-}
-
-.reader-dialog::backdrop {
-  background: rgba(18, 16, 12, 0.76);
-  backdrop-filter: blur(6px);
+@media (max-width: 640px) {
+  .bubble {
+    padding-bottom: 35px;
+  }
+  .bubble-frame {
+    border-width: 7px;
+    border-radius: 36px;
+  }
+  .bubble-tail {
+    inset-inline-start: 36px;
+    width: 48px;
+    height: 42px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-hero-float,
-  .animate-hero-float-delayed {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation: none !important;
   }
 }

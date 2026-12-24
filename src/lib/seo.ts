@@ -59,10 +59,8 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     pageType: 'WebPage',
     titleEn: 'Influencer Planet | Influencer Media Platform by Dr. Germien Amer',
     titleAr: 'كوكب المؤثرين | منصة إعلام المؤثرين — د. جرمين عامر',
-    descriptionEn:
-      'Influencer Planet (كوكب المؤثرين) is a bilingual platform on influencer media, the creator economy and media ethics: books, articles, podcast and events by Dr. Germien Amer.',
-    descriptionAr:
-      'كوكب المؤثرين منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر حول إعلام المؤثرين واقتصاد صناع المحتوى وأخلاقيات الإعلام: كتب ومقالات وبودكاست وفعاليات.',
+    descriptionEn: 'Training, consultations, brand opportunities and a professional community for influencers, brands, researchers and trainers. Founded by Dr. Germien Amer.',
+    descriptionAr: 'تدريب واستشارات وفرص مع العلامات التجارية ومجتمع مهني للمؤثرين والعلامات التجارية والباحثين والمدربين. أسسته د. جرمين عامر.',
     crumbEn: 'Home',
     crumbAr: 'الرئيسية',
     changefreq: 'weekly',
@@ -71,12 +69,10 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/about': {
     path: '/about/',
     pageType: 'AboutPage',
-    titleEn: 'About Influencer Planet | Vision, Mission & Objectives',
+    titleEn: 'About Influencer Planet | Vision, Mission & Goals',
     titleAr: 'من نحن | كوكب المؤثرين — الرؤية والرسالة والأهداف',
-    descriptionEn:
-      'Influencer Planet is the first specialized media and knowledge platform for the digital influence industry. Learn about our vision, mission and strategic objectives.',
-    descriptionAr:
-      'كوكب المؤثرين أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي. تعرّف على رؤيتنا ورسالتنا وأهدافنا الاستراتيجية.',
+    descriptionEn: 'Influencer Planet is a media and knowledge platform for the influence industry, founded by Dr. Germien Amer in January 2023. Read our vision, mission and goals.',
+    descriptionAr: 'كوكب المؤثرين منصة إعلامية ومعرفية متخصصة في صناعة التأثير، أسستها د. جرمين عامر في يناير ٢٠٢٣. تعرّف على رؤيتنا ورسالتنا وأهدافنا.',
     crumbEn: 'About us',
     crumbAr: 'من نحن',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
@@ -86,14 +82,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/influencers': {
     path: '/influencers/',
     pageType: 'WebPage',
-    titleEn: 'For Influencers | 5 Hubs & Professional Services | Influencer Planet',
-    titleAr: 'للمؤثرين | المراكز الخمسة والخدمات المهنية | كوكب المؤثرين',
-    descriptionEn:
-      'Explore Influencer Planet’s 5 Hubs and 6 professional services: Educational Hub, Knowledge Hub, Consultation Hub, Stardom Hub, and Community Hub.',
-    descriptionAr:
-      'اكتشف المراكز الخمسة والخدمات الست لكوكب المؤثرين: المركز التعليمي ومركز المعرفة ومركز الاستشارات ومركز النجومية ومجتمع كوكب المؤثرين.',
-    crumbEn: 'Influencers',
-    crumbAr: 'المؤثرون',
+    titleEn: 'What We Offer | Training, Consultations & Brands | Influencer Planet',
+    titleAr: 'ماذا نقدم | التدريب والاستشارات والفرص | كوكب المؤثرين',
+    descriptionEn: 'Five hubs for influencers: training, consultations, personal branding and brand opportunities, community and events, and knowledge.',
+    descriptionAr: 'خمسة مراكز للمؤثرين: التعليم والاستشارات والنجومية والمجتمع والمعرفة. تعرّف على ما يقدمه كل مركز.',
+    crumbEn: 'What we offer',
+    crumbAr: 'ماذا نقدم',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
     changefreq: 'monthly',
     priority: 0.9,
@@ -116,12 +110,10 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/join': {
     path: '/join/',
     pageType: 'WebPage',
-    titleEn: 'Join as an Influencer | Creator Membership Application | Influencer Planet',
-    titleAr: 'انضم كمؤثر | طلب عضوية صناع المحتوى | كوكب المؤثرين',
-    descriptionEn:
-      'Apply to join Influencer Planet’s verified creator community. Access training, personal branding, consultancy, and ethical brand partnerships.',
-    descriptionAr:
-      'قدّم طلبك للانضمام إلى مجتمع كوكب المؤثرين واستفد من التدريب وبناء العلامة الشخصية والاستشارات وفرص الشراكات المهنية.',
+    titleEn: 'Join as an Influencer | Influencer Planet',
+    titleAr: 'انضم كمؤثر | كوكب المؤثرين',
+    descriptionEn: 'Join Influencer Planet for training, consultations, brand introductions and events. No minimum follower count, and only a short form to fill in.',
+    descriptionAr: 'انضم إلى كوكب المؤثرين للحصول على التدريب والاستشارات والتعريف بالعلامات التجارية والفعاليات. لا حد أدنى للمتابعين، والنموذج قصير.',
     crumbEn: 'Join as an Influencer',
     crumbAr: 'انضم كمؤثر',
     image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
@@ -163,30 +155,56 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     pageType: 'WebPage',
     titleEn: 'Join as an Instructor or Consultant | Influencer Planet',
     titleAr: 'انضم كمدرب أو استشاري | كوكب المؤثرين',
-    descriptionEn:
-      'Apply to train content creators or offer specialized consultations through Influencer Planet’s hubs. Share your specialization, experience and topics.',
-    descriptionAr:
-      'قدّم طلبك لتدريب صناع المحتوى أو تقديم استشارات متخصصة عبر مراكز كوكب المؤثرين، وشاركنا تخصصك وخبراتك وموضوعاتك.',
+    descriptionEn: 'Apply to train content creators or offer consultations through Influencer Planet’s hubs.',
+    descriptionAr: 'قدّم طلبك لتدريب صنّاع المحتوى أو تقديم استشارات متخصصة عبر مراكز كوكب المؤثرين.',
     crumbEn: 'Join as an Instructor or Consultant',
     crumbAr: 'انضم كمدرب أو استشاري',
     image: { url: '/assets/aboutusMobile1.jpeg', width: 640, height: 357 },
     changefreq: 'monthly',
     priority: 0.7,
   },
-  '/why-influencer-planet': {
-    path: '/why-influencer-planet/',
-    pageType: 'AboutPage',
-    titleEn: 'Why Influencer Planet? | Influence as a Profession',
-    titleAr: 'لماذا كوكب المؤثرين؟ | التأثير مهنة احترافية',
+  '/consultation-hub': {
+    path: '/consultation-hub/',
+    pageType: 'WebPage',
+    titleEn: 'Consultation Hub | Advice for Influencers | Influencer Planet',
+    titleAr: 'مركز الاستشارات | مشورة مهنية للمؤثرين | كوكب المؤثرين',
     descriptionEn:
-      'What makes Influencer Planet different: a focus on knowledge, credibility, professional skills and responsible influence rather than follower counts.',
+      'One-to-one advice for influencers on career direction, personal branding, content strategy, brand partnerships and contracts.',
     descriptionAr:
-      'ما الذي يميز كوكب المؤثرين: الاهتمام بالمعرفة والمصداقية والمهارات المهنية والتأثير المسؤول، وليس مجرد أعداد المتابعين.',
-    crumbEn: 'Why Influencer Planet',
-    crumbAr: 'لماذا كوكب المؤثرين',
-    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+      'استشارات فردية للمؤثرين حول المسار المهني والعلامة الشخصية واستراتيجية المحتوى والشراكات والعقود.',
+    crumbEn: 'Consultation Hub',
+    crumbAr: 'مركز الاستشارات',
+    image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
     changefreq: 'monthly',
     priority: 0.8,
+  },
+  '/books': {
+    path: '/books/',
+    pageType: 'CollectionPage',
+    titleEn: 'Books by Dr. Germien Amer | Influencer Planet',
+    titleAr: 'كتب د. جرمين عامر | كوكب المؤثرين',
+    descriptionEn:
+      'Books by Dr. Germien Amer on influencer media, cybercrime, the metaverse and digital culture, in Arabic and English. Read about each one or request a copy.',
+    descriptionAr:
+      'كتب د. جرمين عامر عن إعلام المؤثرين والجريمة الإلكترونية والميتافيرس والثقافة الرقمية بالعربية والإنجليزية. اقرأ عن كل كتاب أو اطلب نسخة.',
+    crumbEn: 'Books',
+    crumbAr: 'الكتب',
+    image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/contact': {
+    path: '/contact/',
+    pageType: 'WebPage',
+    titleEn: 'Contact Influencer Planet | Speaking, Media & Workshops',
+    titleAr: 'تواصل معنا | دعوات التحدث والإعلام وورش العمل | كوكب المؤثرين',
+    descriptionEn:
+      'Invite Dr. Germien Amer to speak, ask about workshops and consultations, or send a media inquiry to Influencer Planet.',
+    descriptionAr: 'ادعُ د. جرمين عامر للتحدث، أو اسأل عن ورش العمل والاستشارات، أو أرسل استفسارًا إعلاميًا إلى كوكب المؤثرين.',
+    crumbEn: 'Contact',
+    crumbAr: 'تواصل معنا',
+    changefreq: 'yearly',
+    priority: 0.7,
   },
   '/media-center': {
     path: '/media-center/',
@@ -297,10 +315,8 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     pageType: 'ProfilePage',
     titleEn: 'Dr. Germien Amer | Author, Media Leader & Founder',
     titleAr: 'د. جرمين عامر | كاتبة وإعلامية ومؤسِّسة كوكب المؤثرين',
-    descriptionEn:
-      'Dr. Germien Amer: founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, PhD in Mass Communication and author of eight books.',
-    descriptionAr:
-      'د. جرمين عامر مؤسِّسة كوكب المؤثرين، رئيس قطاع الاتصال المؤسسي والداخلي بالمصرف المتحد، دكتوراه في الإعلام ومؤلفة ثمانية كتب في إعلام المؤثرين.',
+    descriptionEn: 'Dr. Germien Amer: founder of Influencer Planet, Head of Corporate Communication at The United Bank, PhD in Mass Communication and author of seven published books.',
+    descriptionAr: 'د. جرمين عامر مؤسِّسة كوكب المؤثرين، رئيس قطاع الاتصال المؤسسي في المصرف المتحد، دكتوراه في الإعلام ومؤلفة سبعة كتب منشورة.',
     crumbEn: 'Founder',
     crumbAr: 'المؤسسة',
     image: DEFAULT_IMAGE,
@@ -621,7 +637,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       image: abs(DEFAULT_IMAGE.url),
       jobTitle: 'Head of Corporate & Internal Communications',
       description:
-        'Egyptian media and corporate communication leader, author of eight books and researcher in influencer media; founder of Influencer Planet.',
+        'Egyptian media and corporate communication leader, author of seven published books and researcher in influencer media; founder of Influencer Planet.',
       nationality: { '@type': 'Country', name: 'Egypt' },
       worksFor: { '@type': 'Organization', name: 'The United Bank' },
       hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'PhD in Mass Communication' },
@@ -704,38 +720,42 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
     });
   }
 
-  if (normalizedPath === '/') {
+  if (normalizedPath === '/books') {
     for (const book of books) {
       graph.push({
         '@type': 'Book',
-        name: ar && book.titleAr ? book.titleAr : book.title.replace(/\s+/g, ' '),
-        alternateName: ar ? book.title.replace(/\s+/g, ' ') : book.titleAr,
+        name: ar ? book.titleAr : book.title,
+        alternateName: ar ? book.title : book.titleAr,
         author: { '@id': ids.person },
         image: abs(book.imageUrl),
         inLanguage: ['ar', 'en'],
         datePublished: book.publishedOn.slice(0, 4),
-        url: abs(localizeHref('/#books', lang)),
+        url,
       });
     }
-    graph.push(
-      {
-        '@type': 'PodcastSeries',
-        name: '#Influencer_Planet',
-        url: abs(localizeHref('/podcasts/', lang)),
-        author: { '@id': ids.person },
-        publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': url + '#faq',
-        inLanguage,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: ar ? faq.qAr : faq.qEn,
-          acceptedAnswer: { '@type': 'Answer', text: ar ? faq.aAr : faq.aEn },
-        })),
-      },
-    );
+  }
+
+  if (normalizedPath === '/podcasts') {
+    graph.push({
+      '@type': 'PodcastSeries',
+      name: '#Influencer_Planet',
+      url,
+      author: { '@id': ids.person },
+      publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
+    });
+  }
+
+  if (normalizedPath === '/') {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      inLanguage,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: ar ? faq.qAr : faq.qEn,
+        acceptedAnswer: { '@type': 'Answer', text: ar ? faq.aAr : faq.aEn },
+      })),
+    });
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };
