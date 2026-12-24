@@ -47,7 +47,7 @@ export function SocialLinks({ owner }: { owner: 'platform' | 'founder' }) {
   const { t } = useLanguage();
   const name = owner === 'platform' ? t('Influencer Planet', 'كوكب المؤثرين') : t('Dr. Germien Amer', 'د. جرمين عامر');
   return (
-    <ul className="-mx-2.5 flex flex-wrap">
+    <ul className="flex flex-wrap gap-2">
       {(owner === 'platform' ? platformSocials : founderSocials).map(({ name: network, href, icon: Icon }) => (
         <li key={network}>
           <a
@@ -55,9 +55,9 @@ export function SocialLinks({ owner }: { owner: 'platform' | 'founder' }) {
             target="_blank"
             rel="noreferrer"
             aria-label={t(`${name} on ${network}`, `${name} على ${network}`)}
-            className="grid h-11 w-11 place-items-center rounded-lg hover:bg-line"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white text-ink transition-colors duration-300 hover:border-gold hover:bg-ink hover:text-gold-light"
           >
-            <Icon className="h-5 w-5" />
+            <Icon className="h-4 w-4" />
           </a>
         </li>
       ))}
@@ -68,12 +68,12 @@ export function SocialLinks({ owner }: { owner: 'platform' | 'founder' }) {
 export function Footer() {
   const { t, tx } = useLanguage();
   return (
-    <footer className="bg-mist py-16">
+    <footer className="border-t border-line bg-mist pb-10 pt-16">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.2fr_3fr]">
           <div>
             <Link href="/" className="inline-block" aria-label={t('Influencer Planet, home page', 'كوكب المؤثرين، الصفحة الرئيسية')}>
-              <Logo />
+              <Logo withName />
             </Link>
             <p className="mt-5">
               <a href="mailto:info@influencersplanet.com" className="text-link">
@@ -87,11 +87,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {columns.map((column) => (
               <nav key={column.title.en} aria-label={tx(column.title)}>
-                <p className="font-semibold">{tx(column.title)}</p>
+                <p className="font-display font-semibold text-gold-ink">{tx(column.title)}</p>
                 <ul className="mt-3">
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} className="inline-block py-1.5 text-[15px] text-ink-soft hover:text-ink hover:underline">
+                      <Link href={link.href} className="inline-block py-1.5 text-[15px] text-ink-soft transition-colors duration-300 hover:text-gold-ink">
                         {tx(link.label)}
                       </Link>
                     </li>

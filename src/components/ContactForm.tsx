@@ -21,7 +21,7 @@ const purposes: readonly Text[] = [
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block font-medium">{label}</span>
+      <span className="mb-2 block font-semibold">{label}</span>
       {children}
       {hint && <span className="mt-1.5 block text-sm text-ink-soft">{hint}</span>}
     </label>
@@ -70,7 +70,7 @@ export function ContactForm({ brand = false }: { brand?: boolean }) {
 
   if (state === 'sent') {
     return (
-      <div role="status" className="rounded-2xl bg-brand-pale p-8">
+      <div role="status" className="card !bg-gold-pale p-8">
         <h2 className="title-md">{t('Message sent', 'تم إرسال رسالتك')}</h2>
         <p className="mt-3">{t('Our team will read it and get back to you.', 'سيقرأها فريقنا ويتواصل معك.')}</p>
         <button type="button" onClick={() => setState('idle')} className="text-link mt-5">
@@ -81,7 +81,7 @@ export function ContactForm({ brand = false }: { brand?: boolean }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={submit} className="card grid gap-6 !bg-mist p-6 sm:grid-cols-2 sm:p-9">
       <Honeypot />
       <Field label={t('First name', 'الاسم الأول')}>
         <input name="firstName" autoComplete="given-name" required maxLength={100} className="field" />
@@ -136,7 +136,7 @@ export function ContactForm({ brand = false }: { brand?: boolean }) {
 export function SendError() {
   const { t } = useLanguage();
   return (
-    <p role="alert" className="mt-4 rounded-lg border-2 border-[#b3261e] p-4">
+    <p role="alert" className="mt-4 rounded-xl border-2 border-[#b3261e] p-4">
       {t('It was not sent. Check your connection and try again, or email ', 'لم يتم الإرسال. تحقق من اتصالك وحاول مرة أخرى، أو راسلنا على ')}
       <a href="mailto:info@influencersplanet.com" className="text-link">
         info@influencersplanet.com

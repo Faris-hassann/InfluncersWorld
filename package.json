@@ -10,7 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/alexandria": "^5.3.1",
+    "@fontsource-variable/cairo": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "lucide-react": "^0.469.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -23,6 +23,8 @@ export type ReadingItem = {
   images?: string[];
   date?: string;
   video?: string | null;
+  /** Podcast episodes: the page where the episode can be played. */
+  listen?: string;
   category?: string | null;
   categoryAr?: string | null;
   topicId?: ArticleTopicId;
@@ -125,7 +127,7 @@ export function videoUrl(value?: string | null): string | null {
   }
 }
 
-function toItem(record: News | Podcast, kind: string): ReadingItem {
+function toItem(record: News | Podcast, kind: string, listen?: string): ReadingItem {
   const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = record;
   return {
     id,
@@ -136,9 +138,28 @@ function toItem(record: News | Podcast, kind: string): ReadingItem {
     image: imageUrl,
     date: publishedOn,
     video: youtubeUrl,
+    listen,
     kind,
     href: kind === 'News' || kind === 'Event' ? detailPath('news', id, title) : undefined,
   };
+}
+
+/**
+ * The dashboard only takes YouTube links in the video field, so an episode's player link
+ * is a paragraph of its description. Here it becomes the "Listen" button instead.
+ */
+const LISTEN_PARAGRAPH = /<p[^>]*><a[^>]*href="(https:\/\/pod\.co\/[^"]+)"[^>]*>[^<]*<\/a><\/p>/;
+
+function toEpisode(record: Podcast): ReadingItem {
+  return toItem(
+    {
+      ...record,
+      description: record.description.replace(LISTEN_PARAGRAPH, ''),
+      descriptionAr: record.descriptionAr?.replace(LISTEN_PARAGRAPH, ''),
+    },
+    'Podcast',
+    record.description.match(LISTEN_PARAGRAPH)?.[1]
+  );
 }
 
 function toArticle(record: Article): ReadingItem {
@@ -196,6 +217,7 @@ export function useEditions() {
       podcasts: [] as Podcast[],
       awards: [] as Award[],
       loading: !snapshot,
+      podcastsLoading: true,
     };
   });
 
@@ -218,6 +240,7 @@ export function useEditions() {
           podcasts,
           awards,
           loading: false,
+          podcastsLoading: false,
         }));
       }
     };
@@ -241,10 +264,14 @@ export function useEditions() {
 
   return {
     loading: state.loading,
+    podcastsLoading: state.podcastsLoading,
     books: staticBookItems,
     news: newsItems,
     articles: state.articles.map(toArticle),
-    podcast: state.podcasts.map((record) => toItem(record, 'Podcast')),
+    podcast: state.podcasts
+      .map(toEpisode)
+      // Two episodes share a day, so the later record comes first.
+      .sort((a, b) => b.date!.slice(0, 10).localeCompare(a.date!.slice(0, 10)) || b.id! - a.id!),
     awards: state.awards.length
       ? state.awards.map(toAward)
       : [fallbackRecognition],

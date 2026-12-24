@@ -121,7 +121,7 @@ Avoid paid link schemes and link farms.
 ## 12. Page speed and Core Web Vitals
 
 - Every route is prerendered to static HTML (fast first paint, crawlable without JavaScript).
-- The one font family (Alexandria, for Arabic and Latin) is served from our own domain. The browser downloads only the scripts a page uses.
+- The fonts (Plus Jakarta Sans, Poppins and Great Vibes for Latin, Cairo for Arabic) are served from our own domain. The browser downloads only the scripts a page uses.
 - React is split into its own long-cache chunk. Hashed bundles live in `/_app/` with a 1-year immutable cache. Images in `/assets/` are cached for 7 days.
 - About 940 KB of image weight was saved by the WebP conversion.
 

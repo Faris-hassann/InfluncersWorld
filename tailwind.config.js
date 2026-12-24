@@ -4,17 +4,23 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // One family drawn for both Arabic and Latin, so the two languages look like one brand.
-        sans: ['"Alexandria Variable"', 'Tahoma', 'Arial', 'sans-serif'],
+        // Cairo follows each Latin face, so Arabic letters always use Cairo.
+        sans: ['"Plus Jakarta Sans Variable"', '"Cairo Variable"', 'Tahoma', 'Arial', 'sans-serif'],
+        display: ['Poppins', '"Cairo Variable"', 'Tahoma', 'Arial', 'sans-serif'],
+        script: ['"Great Vibes"', 'cursive'],
       },
       colors: {
-        ink: { DEFAULT: '#1a1a1a', soft: '#55585e' },
-        // Sampled from the logo. Used for actions and the speech-bubble frame only.
-        brand: { DEFAULT: '#fa9d00', dark: '#e58f00', pale: '#fff3dd' },
-        mist: '#f4f5f7',
-        line: '#dfe2e6',
+        ink: { DEFAULT: '#1a1a1a', soft: '#5c564e' },
+        // `ink` is the only gold dark enough for small text on white.
+        gold: { light: '#e8b948', DEFAULT: '#d49a2a', dark: '#9e6b14', ink: '#8a5c12', pale: '#faf6eb' },
+        mist: '#faf9f6',
+        line: '#e5decb',
       },
-      maxWidth: { page: '1200px', prose: '68ch' },
+      boxShadow: {
+        card: '0 4px 24px -4px rgba(26, 26, 26, 0.06)',
+        gold: '0 12px 40px -10px rgba(212, 154, 42, 0.45)',
+      },
+      maxWidth: { page: '1240px', prose: '68ch' },
     },
   },
   plugins: [],

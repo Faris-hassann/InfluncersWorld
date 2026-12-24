@@ -36,27 +36,29 @@ export function ItemCard({ item, level = 3 }: { item: ReadingItem; level?: 2 | 3
   const Heading = level === 2 ? 'h2' : 'h3';
   const topic = text.topic(item);
   return (
-    <ItemLink item={item} className="group block w-full">
+    <ItemLink item={item} className="card card-link group flex h-full w-full flex-col overflow-hidden">
       <DirectImage
         src={item.image}
         alt=""
         driveSize={800}
-        className="aspect-[16/10] w-full rounded-xl bg-mist object-cover"
+        className="aspect-[16/10] w-full bg-gold-pale object-cover"
       />
-      <Heading className="mt-4 text-lg leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline">
+      <div className="flex flex-1 flex-col p-6">
+      <Heading className="text-lg leading-snug transition-colors duration-300 group-hover:text-gold-ink">
         {text.title(item)}
       </Heading>
-      <p className="mt-2 text-sm text-ink-soft">
-        {topic && <span className="block">{topic}</span>}
+      <p className="mt-auto pt-4 text-sm text-ink-soft">
+        {topic && <span className="mb-1 block font-semibold text-gold-ink">{topic}</span>}
         {dateLabel(item.date, language)}
       </p>
+      </div>
     </ItemLink>
   );
 }
 
 export function ItemGrid({ items, level }: { items: ReadingItem[]; level?: 2 | 3 }) {
   return (
-    <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item, index) => (
         <li key={`${item.kind}-${item.id ?? 'x' + index}`}>
           <ItemCard item={item} level={level} />
@@ -71,11 +73,11 @@ export function ItemRows({ items }: { items: ReadingItem[] }) {
   const { language } = useLanguage();
   const text = useItemText();
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="card divide-y divide-line overflow-hidden">
       {items.map((item, index) => (
         <li key={`${item.kind}-${item.id ?? 'x' + index}`}>
-          <ItemLink item={item} className="group block w-full py-5">
-            <span className="block font-medium leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline">
+          <ItemLink item={item} className="group block w-full px-6 py-5 transition-colors duration-300 hover:bg-gold-pale">
+            <span className="block font-semibold leading-snug group-hover:text-gold-ink">
               {text.title(item)}
             </span>
             <span className="mt-1.5 block text-sm text-ink-soft">{dateLabel(item.date, language)}</span>

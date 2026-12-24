@@ -3,7 +3,7 @@ import { CheckList, Steps } from '../components/blocks';
 import { ContactForm } from '../components/ContactForm';
 import { SocialLinks } from '../components/Footer';
 import { ItemGrid, ItemRows } from '../components/Items';
-import { Bubble, ButtonLink, Container, JoinBand, PageHeader, Section, SectionHeading } from '../components/ui';
+import { PhotoFrame, ButtonLink, Container, JoinBand, PageHeader, Section, SectionHeading, buttonClass } from '../components/ui';
 import { founderBio, founderIntro, founderQuote } from '../content/founder';
 import { about, hubs, type Hub } from '../content/platform';
 import type { Text } from '../content/text';
@@ -20,9 +20,9 @@ export function AboutPage() {
         title={tx(about.title)}
         intro={tx(about.intro)}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img src="/assets/aboutusMobile3.webp" alt="" className="aspect-[3/2] w-full object-cover" />
-          </Bubble>
+          </PhotoFrame>
         }
       >
         <ButtonLink href="/join/">{t('Join the planet', 'انضم إلى الكوكب')}</ButtonLink>
@@ -37,22 +37,22 @@ export function AboutPage() {
           ))}
         </div>
         <h2 className="title-lg mt-20">{tx(about.beliefsTitle)}</h2>
-        <dl className="mt-10 grid gap-10 md:grid-cols-3">
+        <dl className="mt-10 grid gap-5 md:grid-cols-3">
           {about.beliefs.map((belief) => (
-            <div key={belief.title.en}>
-              <dt className="text-xl font-semibold leading-snug">{tx(belief.title)}</dt>
+            <div key={belief.title.en} className="card !bg-mist p-7">
+              <dt className="font-display text-xl font-semibold leading-snug">{tx(belief.title)}</dt>
               <dd className="mt-2 text-ink-soft">{tx(belief.text)}</dd>
             </div>
           ))}
         </dl>
       </Section>
       <Section tone="mist">
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-          <div>
-            <h2 className="title-md">{t('Our vision', 'رؤيتنا')}</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl bg-ink p-8 text-white sm:p-10">
+            <h2 className="title-md text-gold-light">{t('Our vision', 'رؤيتنا')}</h2>
             <p className="mt-4 text-lg">{tx(about.vision)}</p>
           </div>
-          <div>
+          <div className="card p-8 sm:p-10">
             <h2 className="title-md">{t('Our mission', 'رسالتنا')}</h2>
             <p className="mt-4 text-lg">{tx(about.mission)}</p>
           </div>
@@ -60,11 +60,11 @@ export function AboutPage() {
       </Section>
       <Section>
         <h2 className="title-lg">{tx(about.goalsTitle)}</h2>
-        <dl className="mt-10">
+        <dl className="mt-10 grid gap-5 md:grid-cols-2">
           {about.goals.map((goal) => (
-            <div key={goal.title.en} className="grid gap-2 border-t border-line py-6 md:grid-cols-[1fr_2fr] md:gap-10">
-              <dt className="text-lg font-semibold">{tx(goal.title)}</dt>
-              <dd className="text-ink-soft">{tx(goal.text)}</dd>
+            <div key={goal.title.en} className="card !bg-mist p-6">
+              <dt className="font-display text-lg font-semibold">{tx(goal.title)}</dt>
+              <dd className="mt-2 text-ink-soft">{tx(goal.text)}</dd>
             </div>
           ))}
         </dl>
@@ -86,11 +86,13 @@ export function OfferPage() {
         )}
       />
       <Container className="py-16 sm:py-20">
-        <ul className="space-y-16">
+        <ul className="space-y-6">
           {hubs.map((hub) => (
-            <li key={hub.id} id={hub.id} className="grid items-center gap-8 md:grid-cols-[340px_1fr] md:gap-14">
-              <img src={hub.image} alt={tx(hub.alt)} loading="lazy" className="aspect-video w-full rounded-2xl object-cover object-top" />
-              <div>
+            <li key={hub.id} id={hub.id} className="card grid items-center overflow-hidden md:grid-cols-[400px_1fr]">
+              <div className="relative aspect-video self-stretch bg-gold-pale md:aspect-auto md:min-h-[225px]">
+                <img src={hub.image} alt={tx(hub.alt)} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+              </div>
+              <div className="p-7 sm:p-10">
                 <h2 className="title-md">{tx(hub.name)}</h2>
                 <p className="mt-3 max-w-[60ch] text-lg text-ink-soft">{tx(hub.description)}</p>
                 <p className="mt-5">
@@ -118,9 +120,9 @@ export function HubPage({ hub }: { hub: Hub }) {
         title={tx(hub.name)}
         intro={tx(hub.description)}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img src={hub.image} alt={tx(hub.alt)} className="aspect-video w-full object-cover object-top" />
-          </Bubble>
+          </PhotoFrame>
         }
       >
         <ButtonLink href="/join/">{t('Join the planet', 'انضم إلى الكوكب')}</ButtonLink>
@@ -196,12 +198,12 @@ export function ForBrandsPage() {
           'نربط العلامات التجارية والوكالات والمؤسسات بصنّاع محتوى موثوقين، ونقدّم المشورة لحملات تحترم الجمهور.'
         )}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img src="/assets/aboutusMobile2.webp" alt={t('A team planning a marketing strategy together', 'فريق يخطط معًا لاستراتيجية تسويق')} className="aspect-[3/2] w-full object-cover" />
-          </Bubble>
+          </PhotoFrame>
         }
       >
-        <a href="#brief" className="inline-flex min-h-[52px] items-center rounded-lg bg-brand px-6 font-semibold hover:bg-brand-dark">
+        <a href="#brief" className={buttonClass()}>
           {t('Tell us about your campaign', 'أخبرنا عن حملتك')}
         </a>
         <Link href="/join/brand-institution/" className="text-link">
@@ -255,7 +257,7 @@ export function ContactPage() {
           'ادعُ د. جرمين عامر للتحدث، أو اسأل عن ورشة عمل، أو أرسل أي استفسار.'
         )}
       />
-      <Container className="grid gap-16 pb-24 pt-12 lg:grid-cols-[1.7fr_1fr] lg:gap-24">
+      <Container className="grid gap-14 pb-24 pt-12 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
         <ContactForm />
         <div className="space-y-10">
           <div>
@@ -292,7 +294,7 @@ export function FounderPage() {
         title={t('Dr. Germien Amer', 'د. جرمين عامر')}
         intro={tx(founderIntro)}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img
               src="/assets/germien-amer-portrait.webp"
               alt={t('Portrait of Dr. Germien Amer', 'صورة د. جرمين عامر')}
@@ -300,7 +302,7 @@ export function FounderPage() {
               height="984"
               className="aspect-square w-full object-cover object-top"
             />
-          </Bubble>
+          </PhotoFrame>
         }
       >
         <ButtonLink href="/contact/">{t('Invite her to speak', 'ادعُها للتحدث')}</ButtonLink>
@@ -315,7 +317,7 @@ export function FounderPage() {
         <div className="mt-14">
           {founderBio.map((group) => (
             <section key={group.title.en} className="grid gap-4 border-t border-line py-9 md:grid-cols-[1fr_2.4fr] md:gap-10">
-              <h2 className="text-xl">{tx(group.title)}</h2>
+              <h2 className="text-xl text-gold-ink">{tx(group.title)}</h2>
               <ul className="space-y-3">
                 {group.items.map((item) => (
                   <li key={item.en}>{tx(item)}</li>

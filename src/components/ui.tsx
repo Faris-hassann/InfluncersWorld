@@ -18,20 +18,19 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`py-16 sm:py-24 ${tone === 'mist' ? 'bg-mist' : ''}`}>
+    <section id={id} className={`py-16 sm:py-24 ${tone === 'mist' ? 'border-y border-line bg-mist' : ''}`}>
       <Container>{children}</Container>
     </section>
   );
 }
 
 const buttonStyles = {
-  primary: 'bg-brand text-ink hover:bg-brand-dark',
-  secondary: 'border-2 border-ink text-ink hover:bg-ink hover:text-white',
-  inverse: 'border-2 border-white text-white hover:bg-white hover:text-ink',
+  primary: 'bg-gold-metallic text-ink shadow-gold',
+  secondary: 'border border-[#cfc5ae] bg-white text-ink hover:border-ink hover:bg-ink hover:text-white',
 } as const;
 
 export const buttonClass = (variant: keyof typeof buttonStyles = 'primary') =>
-  `inline-flex min-h-[52px] items-center justify-center gap-2 rounded-lg px-6 py-3 text-center text-base font-semibold transition-colors duration-150 disabled:opacity-60 ${buttonStyles[variant]}`;
+  `inline-flex min-h-[51px] items-center justify-center gap-2 rounded-full px-7 py-3 text-center text-[15px] font-bold transition duration-300 hover:-translate-y-0.5 disabled:opacity-60 ${buttonStyles[variant]}`;
 
 export function ButtonLink({
   href,
@@ -57,14 +56,26 @@ export function ExternalLink({ href, className, children }: { href: string; clas
   );
 }
 
-/** Photo inside the logo's speech bubble. */
-export function Bubble({ children }: { children: ReactNode }) {
+export function PhotoFrame({ children }: { children: ReactNode }) {
+  return <div className="overflow-hidden rounded-[28px] border border-gold-light/40 bg-ink shadow-2xl">{children}</div>;
+}
+
+/** Dark, gold-lit top of a page. It runs under the floating menu and fades into the white page. */
+export function HeroSurface({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className="bubble">
-      <div className="bubble-frame">{children}</div>
-      <svg className="bubble-tail" viewBox="0 0 64 54" aria-hidden="true">
-        <path d="M0 0h64L6 53c-3 2.5-6 .5-6-3z" />
-      </svg>
+    <div className={`on-dark hero-surface relative -mt-20 overflow-hidden text-white ${className}`}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[760px] bg-cover opacity-25 mix-blend-screen"
+        style={{
+          backgroundImage: "url('/assets/editorial-planet.webp')",
+          backgroundPosition: 'center 70%',
+          maskImage: 'linear-gradient(180deg, black 0%, transparent 92%)',
+          WebkitMaskImage: 'linear-gradient(180deg, black 0%, transparent 92%)',
+        }}
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-white/0 to-white" />
+      <div className="relative">{children}</div>
     </div>
   );
 }
@@ -84,20 +95,25 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <Container className={`pt-10 sm:pt-16 ${image ? 'grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16' : ''}`}>
-      <div>
-        {back && (
-          <Link href={back.href} className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
-            <ArrowLeft size={16} className="rtl:rotate-180" aria-hidden="true" />
-            {back.label}
-          </Link>
-        )}
-        <h1 className="title-lg max-w-[22ch] lg:text-5xl lg:leading-tight">{title}</h1>
-        {intro && <p className="mt-5 max-w-[58ch] text-lg text-ink-soft">{intro}</p>}
-        {children && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">{children}</div>}
-      </div>
-      {image}
-    </Container>
+    <HeroSurface className="pb-32 pt-32 sm:pb-36 sm:pt-40">
+      <Container className={image ? 'grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16' : 'text-center'}>
+        <div>
+          {back && (
+            <Link
+              href={back.href}
+              className="mb-6 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-sm font-semibold transition-colors duration-300 hover:bg-white hover:text-ink"
+            >
+              <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden="true" />
+              {back.label}
+            </Link>
+          )}
+          <h1 className={`title-lg ${image ? '' : 'mx-auto max-w-[900px]'} lg:text-[3.4rem] lg:leading-[1.1]`}>{title}</h1>
+          {intro && <p className={`mt-5 max-w-[60ch] text-lg text-neutral-200 ${image ? '' : 'mx-auto'}`}>{intro}</p>}
+          {children && <div className={`mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 ${image ? '' : 'justify-center'}`}>{children}</div>}
+        </div>
+        {image}
+      </Container>
+    </HeroSurface>
   );
 }
 
@@ -122,24 +138,13 @@ export function SectionHeading({ title, text, link }: { title: string; text?: st
 export function JoinBand() {
   const { t } = useLanguage();
   return (
-    <Container className="pb-20 sm:pb-28">
-      <section className="relative overflow-hidden rounded-3xl bg-ink px-6 py-14 text-white sm:px-14 sm:py-20">
-        <img
-          src="/assets/editorial-planet.webp"
-          alt=""
-          width="1700"
-          height="850"
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-bottom opacity-80"
-        />
-        <div className="relative max-w-xl">
-          <h2 className="title-lg">{t('There is a place for you on the planet', 'لك مكان على الكوكب')}</h2>
-          <p className="mt-4 text-lg">
-            {t('The form is short. We reply on WhatsApp.', 'النموذج قصير، ونرد عليك عبر واتساب.')}
-          </p>
-          <div className="mt-8">
-            <ButtonLink href="/join/">{t('Join the planet', 'انضم إلى الكوكب')}</ButtonLink>
-          </div>
+    <Container className="pb-20 pt-4 sm:pb-28">
+      <section className="on-dark relative isolate overflow-hidden rounded-[32px] bg-ink px-6 py-14 text-center text-white shadow-2xl sm:px-14 sm:py-20">
+        <div aria-hidden="true" className="absolute -bottom-40 left-1/2 -z-10 h-80 w-[640px] max-w-full -translate-x-1/2 rounded-full bg-gold/40 blur-3xl" />
+        <h2 className="title-lg">{t('There is a place for you on the planet', 'لك مكان على الكوكب')}</h2>
+        <p className="mt-4 text-lg text-neutral-200">{t('The form is short. We reply on WhatsApp.', 'النموذج قصير، ونرد عليك عبر واتساب.')}</p>
+        <div className="mt-8">
+          <ButtonLink href="/join/">{t('Join the planet', 'انضم إلى الكوكب')}</ButtonLink>
         </div>
       </section>
     </Container>

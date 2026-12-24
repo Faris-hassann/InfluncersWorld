@@ -43,7 +43,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
             autoFocus
             aria-label={t('Close', 'إغلاق')}
             onClick={() => dialog.current?.close()}
-            className="grid h-11 w-11 place-items-center rounded-lg bg-mist hover:bg-line"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-mist hover:bg-ink hover:text-white"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -80,7 +80,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
                       aria-label={t(`Show photo ${index + 1}`, `عرض الصورة ${index + 1}`)}
                       aria-pressed={src === activeImage}
                       onClick={() => setActiveImage(src)}
-                      className={`h-16 w-16 overflow-hidden rounded-lg border-2 ${src === activeImage ? 'border-brand' : 'border-transparent'}`}
+                      className={`h-16 w-16 overflow-hidden rounded-lg border-2 ${src === activeImage ? 'border-gold' : 'border-transparent'}`}
                     >
                       <DirectImage src={src} alt="" driveSize={200} className="h-full w-full object-cover" />
                     </button>
@@ -88,6 +88,11 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
                 </div>
               )}
               <div className="mt-5 grid gap-3">
+                {item.listen && (
+                  <a href={item.listen} target="_blank" rel="noreferrer" className={buttonClass()}>
+                    {t('Listen to the episode', 'استمع إلى الحلقة')}
+                  </a>
+                )}
                 {isBook && (
                   <a
                     href={`mailto:info@influencersplanet.com?subject=${encodeURIComponent('Book request: ' + item.title)}`}

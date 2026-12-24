@@ -9,7 +9,7 @@ import { Link } from '../lib/navigation';
 
 function Bullets({ items }: { items: readonly string[] }) {
   return (
-    <ul className="list-disc space-y-2 ps-6 marker:text-brand">
+    <ul className="list-disc space-y-2 ps-6 marker:text-gold">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -97,7 +97,7 @@ export function TermsPage() {
           </section>
         ))}
 
-        <section id="declaration" className="space-y-5 rounded-2xl bg-mist p-6 sm:p-9">
+        <section id="declaration" className="space-y-5 rounded-3xl border border-line bg-mist p-6 sm:p-9">
           <h2 className="title-md">{t('Membership declaration and electronic consent', 'إقرار الموافقة على شروط الاشتراك والاستخدام')}</h2>
           <p>
             {t(
@@ -224,7 +224,7 @@ export function AgreementPage() {
           { id: 'signatures', label: t('Signatures', 'التوقيع') },
         ]}
       >
-        <p className="rounded-2xl bg-brand-pale p-6">
+        <p className="rounded-3xl border border-line bg-gold-pale p-6">
           {t(
             'Note: This is a proposed contractual template for professional collaboration. It should be reviewed by a qualified Egyptian legal professional before execution, particularly regarding intellectual property licensing, exclusivity, advertising disclosure, liability, termination, and payment obligations.',
             'ملحوظة: يُعد هذا النموذج مقترحًا استرشاديًا لعقد تعاون مهني، ويُنصح بمراجعته من قِبل متخصص قانوني مؤهل في القانون المصري قبل التوقيع عليه، لا سيما فيما يتعلق بترخيص حقوق الملكية الفكرية، والحصرية، والإفصاح عن الإعلانات المدفوعة، والمسؤولية القانونية، وإنهاء التعاقد، والالتزامات المالية وسداد المستحقات.'

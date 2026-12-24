@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckList, JoinSteps } from '../components/blocks';
 import { Field, Honeypot, PHONE_PATTERN, SendError, type SendState } from '../components/ContactForm';
 import { SocialLinks } from '../components/Footer';
-import { Bubble, Container, buttonClass } from '../components/ui';
+import { Container, PageHeader, buttonClass } from '../components/ui';
 import { joinRoles, type JoinRole } from '../content/join';
 import { trackEvent } from '../lib/analytics';
 import { api } from '../lib/api';
@@ -13,26 +13,25 @@ import { Link, useNavigate } from '../lib/navigation';
 export function JoinPage({ role }: { role: JoinRole }) {
   const { t, tx } = useLanguage();
   return (
-    <Container className="grid gap-14 pb-24 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
-      <div>
-        <h1 className="title-lg lg:text-5xl lg:leading-tight">{tx(role.title)}</h1>
-        <p className="mt-5 max-w-[58ch] text-lg text-ink-soft">{tx(role.intro)}</p>
+    <>
+      <PageHeader title={tx(role.title)} intro={tx(role.intro)} />
+      <Container className="grid items-start gap-8 pb-24 pt-10 lg:grid-cols-[1.9fr_1fr] lg:gap-10">
         <JoinForm role={role} />
-      </div>
-      <aside className="space-y-12">
-        <Bubble>
-          <img src={role.image} alt={tx(role.alt)} className="aspect-[3/2] w-full object-cover" />
-        </Bubble>
-        <div>
-          <h2 className="mb-5 text-xl">{t('What you get', 'ماذا ستحصل عليه')}</h2>
-          <CheckList items={role.benefits} />
-        </div>
-        <div>
-          <h2 className="mb-5 text-xl">{t('What happens next', 'ماذا يحدث بعد ذلك')}</h2>
-          <JoinSteps stacked />
-        </div>
-      </aside>
-    </Container>
+        <aside className="space-y-6">
+          <div className="on-dark overflow-hidden rounded-3xl bg-ink text-white">
+            <img src={role.image} alt={tx(role.alt)} className="aspect-[3/2] w-full object-cover" />
+            <div className="p-7">
+              <h2 className="mb-5 text-xl text-gold-light">{t('What you get', 'ماذا ستحصل عليه')}</h2>
+              <CheckList items={role.benefits} />
+            </div>
+          </div>
+          <div className="card !bg-mist p-7">
+            <h2 className="mb-5 text-xl">{t('What happens next', 'ماذا يحدث بعد ذلك')}</h2>
+            <JoinSteps stacked />
+          </div>
+        </aside>
+      </Container>
+    </>
   );
 }
 
@@ -74,15 +73,15 @@ function JoinForm({ role }: { role: JoinRole }) {
   );
 
   return (
-    <form onSubmit={submit} className="mt-10 grid gap-6 sm:grid-cols-2">
+    <form onSubmit={submit} className="card grid gap-6 !bg-mist p-6 sm:grid-cols-2 sm:p-10">
       <Honeypot />
       <fieldset className="sm:col-span-2">
-        <legend className="mb-3 font-medium">{t('I am joining as', 'أنضم بصفتي')}</legend>
+        <legend className="mb-3 font-semibold">{t('I am joining as', 'أنضم بصفتي')}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {joinRoles.map((option) => (
             <label
               key={option.id}
-              className="flex cursor-pointer items-center gap-3 rounded-lg border border-[#8b9098] px-4 py-3 has-[:checked]:border-ink has-[:checked]:bg-brand-pale has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+              className="flex cursor-pointer items-center gap-3 rounded-2xl border border-[#cfc5ae] bg-white px-4 py-3.5 font-semibold transition-colors duration-300 hover:border-gold has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold"
             >
               <input
                 type="radio"
@@ -90,7 +89,7 @@ function JoinForm({ role }: { role: JoinRole }) {
                 value={option.id}
                 checked={option.id === role.id}
                 onChange={() => navigate(option.href, undefined, { keepScroll: true })}
-                className="h-5 w-5 accent-ink outline-none"
+                className="h-5 w-5 accent-gold outline-none"
               />
               {tx(option.name)}
             </label>
@@ -125,7 +124,7 @@ function JoinForm({ role }: { role: JoinRole }) {
         </Field>
       </div>
       <label className="flex gap-3 sm:col-span-2">
-        <input type="checkbox" name="accepted" required className="mt-1 h-5 w-5 shrink-0 accent-ink" />
+        <input type="checkbox" name="accepted" required className="mt-1 h-5 w-5 shrink-0 accent-gold-ink" />
         <span>
           {t('I accept the ', 'أوافق على ')}
           {legal('/terms/', t('terms', 'الشروط والأحكام'))}
@@ -162,7 +161,7 @@ function Received() {
     panel.current?.scrollIntoView({ block: 'center' });
   }, []);
   return (
-    <div ref={panel} tabIndex={-1} role="status" className="mt-10 rounded-3xl bg-brand-pale p-8 outline-none sm:p-10">
+    <div ref={panel} tabIndex={-1} role="status" className="rounded-3xl border border-line bg-gold-pale p-8 outline-none sm:p-10">
       <h2 className="title-md">{t('We have your application', 'وصلنا طلبك')}</h2>
       <p className="mt-4 text-lg">
         {t(

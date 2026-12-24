@@ -12,37 +12,65 @@ const links = [
   { en: 'Contact', ar: 'تواصل معنا', href: '/contact/' },
 ];
 
-export function Logo() {
+/** The logo always sits on a white badge. */
+export function Logo({ withName = false }: { withName?: boolean }) {
   const { t } = useLanguage();
   return (
-    <span className="flex items-center gap-2.5">
-      <img src="/assets/watermark.webp" alt="" width="52" height="52" className="h-[52px] w-[52px] rounded-lg bg-white" />
-      <span className="font-semibold leading-tight">{t('Influencer Planet', 'كوكب المؤثرين')}</span>
+    <span className={`inline-flex items-center gap-2.5 rounded-full bg-white ring-1 ring-black/5 ${withName ? 'py-1.5 pe-5 ps-2 shadow-sm' : 'p-1'}`}>
+      <img src="/assets/crest.jpg" alt="" width="40" height="40" className="h-10 w-10 rounded-full object-contain" />
+      {withName && <span className="font-display text-[15px] font-semibold text-ink">{t('Influencer Planet', 'كوكب المؤثرين')}</span>}
     </span>
   );
 }
 
-function LanguageSwitch() {
-  const { language, setLanguage } = useLanguage();
-  const other = language === 'en' ? 'ar' : 'en';
+function LanguageSwitch({ light }: { light: boolean }) {
+  const { language, setLanguage, t } = useLanguage();
   return (
-    <button
-      type="button"
-      lang={other}
-      onClick={() => setLanguage(other)}
-      className="min-h-[44px] rounded-lg px-3 font-medium hover:bg-mist"
-    >
-      {other === 'ar' ? 'العربية' : 'English'}
-    </button>
+    <div role="group" aria-label={t('Website language', 'لغة الموقع')} className={`flex rounded-full border p-0.5 ${light ? 'border-line bg-mist' : 'border-white/20 bg-white/10'}`}>
+      {(['en', 'ar'] as const).map((code) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-label={code === 'en' ? 'English' : 'العربية'}
+          aria-pressed={language === code}
+          onClick={() => setLanguage(code)}
+          className={`min-h-[38px] rounded-full px-3 text-xs font-bold transition-colors duration-300 ${
+            language === code ? 'bg-gold-metallic text-ink' : light ? 'text-ink-soft hover:text-ink' : 'text-neutral-200 hover:text-white'
+          }`}
+        >
+          {code === 'en' ? 'EN' : 'العربية'}
+        </button>
+      ))}
+    </div>
   );
 }
 
+/** Floating bar: dark over the page header, white once the page is scrolled. */
 export function Header({ pathname }: { pathname: string }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [light, setLight] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setLight(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, [open]);
 
   const isCurrent = (href: string) => {
     const path = href.replace(/\/$/, '');
@@ -51,55 +79,62 @@ export function Header({ pathname }: { pathname: string }) {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-line bg-white"
+      ref={header}
+      className={`pointer-events-none sticky top-0 z-40 h-20 px-3 pt-3 sm:px-6 ${light ? '' : 'on-dark'}`}
       onKeyDown={(event) => {
         if (event.key !== 'Escape' || !open) return;
         setOpen(false);
         toggle.current?.focus();
       }}
     >
-      <div className="mx-auto flex h-[76px] max-w-page items-center gap-4 px-5 sm:px-8">
-        <Link href="/" aria-label={t('Influencer Planet, home page', 'كوكب المؤثرين، الصفحة الرئيسية')} className="me-auto">
+      <div
+        className={`pointer-events-auto mx-auto flex max-w-[1260px] items-center justify-between gap-2 rounded-full border px-2.5 py-1.5 backdrop-blur-xl transition-colors duration-300 sm:gap-3 sm:px-3 ${
+          light ? 'border-line bg-white/95 shadow-[0_12px_36px_rgba(26,26,26,0.08)]' : 'border-white/15 bg-ink/80 text-white shadow-[0_12px_36px_rgba(0,0,0,0.28)]'
+        }`}
+      >
+        <Link href="/" aria-label={t('Influencer Planet, home page', 'كوكب المؤثرين، الصفحة الرئيسية')} className="shrink-0 rounded-full">
           <Logo />
         </Link>
-        <nav aria-label={t('Main', 'القائمة الرئيسية')} className="hidden items-center lg:flex">
+        <nav aria-label={t('Main', 'القائمة الرئيسية')} className="hidden items-center gap-0.5 lg:flex">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={isCurrent(link.href) ? 'page' : undefined}
-              className="whitespace-nowrap px-3 py-2 text-[15px] font-medium decoration-brand decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+              className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 ${
+                light
+                  ? 'hover:bg-neutral-100 aria-[current=page]:bg-ink aria-[current=page]:text-white'
+                  : 'text-neutral-200 hover:bg-white/10 hover:text-white aria-[current=page]:bg-white/15 aria-[current=page]:text-gold-light'
+              }`}
             >
               {t(link.en, link.ar)}
             </Link>
           ))}
         </nav>
-        <div className="hidden sm:block">
-          <LanguageSwitch />
+        <div className="flex items-center gap-2">
+          <LanguageSwitch light={light} />
+          <Link href="/join/" className="bg-gold-metallic inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full px-4 text-sm font-bold text-ink shadow-gold sm:px-5">
+            <span className="sm:hidden">{t('Join', 'انضم')}</span>
+            <span className="hidden sm:inline">{t('Join the planet', 'انضم إلى الكوكب')}</span>
+          </Link>
+          <button
+            ref={toggle}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t('Close menu', 'إغلاق القائمة') : t('Open menu', 'فتح القائمة')}
+            onClick={() => setOpen(!open)}
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border lg:hidden ${light ? 'border-line bg-white' : 'border-white/20 bg-white/10'}`}
+          >
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
         </div>
-        <Link
-          href="/join/"
-          className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg bg-brand px-4 text-[15px] font-semibold hover:bg-brand-dark sm:px-5"
-        >
-          {t('Join', 'انضم إلينا')}
-        </Link>
-        <button
-          ref={toggle}
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? t('Close menu', 'إغلاق القائمة') : t('Open menu', 'فتح القائمة')}
-          onClick={() => setOpen(!open)}
-          className="-me-2 grid h-11 w-11 shrink-0 place-items-center rounded-lg hover:bg-mist lg:hidden"
-        >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
       </div>
       <nav
         id="mobile-menu"
         hidden={!open}
         aria-label={t('Mobile', 'قائمة الجوال')}
-        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-line px-5 pb-6 pt-2 lg:hidden"
+        className="pointer-events-auto absolute inset-x-3 top-full mt-1 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-line bg-white p-3 text-ink shadow-2xl sm:inset-x-6 lg:hidden"
       >
         {links.map((link) => (
           <Link
@@ -107,14 +142,11 @@ export function Header({ pathname }: { pathname: string }) {
             href={link.href}
             onClick={() => setOpen(false)}
             aria-current={isCurrent(link.href) ? 'page' : undefined}
-            className="block border-b border-line py-4 text-lg font-medium"
+            className="block rounded-xl px-4 py-3 text-base font-semibold hover:bg-gold-pale aria-[current=page]:bg-ink aria-[current=page]:text-white"
           >
             {t(link.en, link.ar)}
           </Link>
         ))}
-        <div className="-mx-3 pt-3 sm:hidden">
-          <LanguageSwitch />
-        </div>
       </nav>
     </header>
   );

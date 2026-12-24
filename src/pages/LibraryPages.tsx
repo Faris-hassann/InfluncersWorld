@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ItemGrid, ItemLink, ItemRows, useItemText } from '../components/Items';
 import { SocialLinks } from '../components/Footer';
-import { Bubble, ButtonLink, Container, ExternalLink, JoinBand, PageHeader, Section, SectionHeading, buttonClass } from '../components/ui';
+import { PhotoFrame, ButtonLink, Container, ExternalLink, JoinBand, PageHeader, Section, SectionHeading, buttonClass } from '../components/ui';
 import type { Text } from '../content/text';
 import { htmlToPlainText } from '../lib/api';
 import { arabicDigits, dateLabel, textParagraphs, useLibrary, videoUrl, type ReadingItem } from '../lib/editions';
@@ -83,7 +83,7 @@ export function LibraryPage({ kind }: { kind: LibraryKind }) {
       type="button"
       aria-pressed={topic === id}
       onClick={() => setTopic(id)}
-      className="min-h-[44px] rounded-lg border border-[#8b9098] px-4 py-2 text-[15px] hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+      className="min-h-[44px] rounded-full border border-[#cfc5ae] bg-white px-4 py-2 text-sm font-semibold transition-colors duration-300 hover:border-gold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
     >
       {label} ({count(total)})
     </button>
@@ -98,7 +98,7 @@ export function LibraryPage({ kind }: { kind: LibraryKind }) {
         <label className="relative block max-w-xl">
           <span className="sr-only">{tx(copy.search)}</span>
           <Search size={20} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
-          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tx(copy.search)} className="field !ps-12" />
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tx(copy.search)} className="field !rounded-full !ps-12" />
         </label>
         {topics.length > 1 && (
           <div role="group" aria-label={t('Filter by topic', 'تصفية حسب الموضوع')} className="mt-5 flex flex-wrap gap-2">
@@ -166,9 +166,9 @@ export function DetailPage({ detail }: { detail: ContentDetail | undefined }) {
           title={title}
         />
         <Container>
-          <p className="mt-5 text-ink-soft">
+          <p className="mx-auto max-w-prose text-center text-ink-soft">
             {isArticle && (
-              <Link href="/founder/" className="text-link text-ink">
+              <Link href="/founder/" className="text-link">
                 {t('Dr. Germien Amer', 'د. جرمين عامر')}
               </Link>
             )}
@@ -177,7 +177,7 @@ export function DetailPage({ detail }: { detail: ContentDetail | undefined }) {
             {topic && <span className="block">{isArabic ? topic.nameAr : topic.nameEn}</span>}
           </p>
           {cover && (
-            <DirectImage src={cover} alt="" loading="eager" className="mt-10 max-h-[560px] w-full rounded-2xl bg-mist object-cover" />
+            <DirectImage src={cover} alt="" loading="eager" className="mt-10 max-h-[560px] w-full rounded-3xl bg-mist object-cover" />
           )}
           <div
             lang={showArabic ? 'ar' : 'en'}
@@ -232,8 +232,8 @@ export function BookCovers({ items }: { items: ReadingItem[] }) {
         return (
           <li key={book.id}>
             <ItemLink item={book} className="group block w-full">
-              <img src={book.image} alt="" loading="lazy" className="aspect-[5/7] w-full rounded-lg bg-mist object-contain" />
-              <span className="mt-4 block font-semibold leading-snug decoration-brand decoration-2 underline-offset-4 group-hover:underline">{text.title(book)}</span>
+              <img src={book.image} alt="" loading="lazy" className="aspect-[5/7] w-full rounded-2xl bg-mist object-contain" />
+              <span className="mt-4 block font-display font-semibold leading-snug group-hover:text-gold-ink">{text.title(book)}</span>
               <span className="mt-1 block text-sm text-ink-soft">{year >= 2027 ? t(`Due in ${label}`, `يصدر في ${label}`) : label}</span>
             </ItemLink>
           </li>
@@ -268,7 +268,7 @@ export function BooksPage() {
 
 export function PodcastPage() {
   const { t } = useLanguage();
-  const { podcast } = useLibrary();
+  const { podcast, podcastsLoading } = useLibrary();
   return (
     <>
       <PageHeader
@@ -278,9 +278,9 @@ export function PodcastPage() {
           'قدّمت د. جرمين عامر موسمين على راديو بيزنس القاهرة، تناولت فيهما كيف يُبنى التأثير، وكيف يحقق صنّاع المحتوى الدخل منه، وكيف يُنظَّم في مصر والعالم العربي.'
         )}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img src="/assets/aboutusMobile1.webp" alt={t('A presenter speaking into a studio microphone', 'مقدّم يتحدث في ميكروفون الاستوديو')} className="aspect-[3/2] w-full object-cover" />
-          </Bubble>
+          </PhotoFrame>
         }
       >
         <ExternalLink href={YOUTUBE} className={buttonClass()}>
@@ -288,10 +288,10 @@ export function PodcastPage() {
         </ExternalLink>
         <ExternalLink href={RADIO}>{t('Visit Cairo Business Radio', 'زُر راديو بيزنس القاهرة')}</ExternalLink>
       </PageHeader>
-      {podcast.length > 0 ? (
+      {podcast.length > 0 || podcastsLoading ? (
         <Section>
           <SectionHeading title={t('Episodes', 'الحلقات')} />
-          <ItemGrid items={podcast} />
+          {podcastsLoading ? <p role="status">{t('Loading…', 'جارٍ التحميل…')}</p> : <ItemGrid items={podcast} />}
         </Section>
       ) : (
         <div className="h-20" />
@@ -356,9 +356,9 @@ export function ResearchPage() {
         </Link>
       </PageHeader>
       <Section>
-        <ul>
+        <ul className="space-y-5">
           {references.map((item) => (
-            <li key={item.href} className="grid gap-4 border-t border-line py-10 md:grid-cols-2 md:gap-14">
+            <li key={item.href} className="card grid gap-4 p-7 sm:p-10 md:grid-cols-2 md:gap-14">
               <h2 className="text-2xl leading-snug">{tx(item.title)}</h2>
               <div>
                 <p className="text-ink-soft">{tx(item.about)}</p>
@@ -396,9 +396,9 @@ export function MediaCenterPage() {
           'الأخبار والفعاليات والبودكاست في مكان واحد، مع قناة تواصل مباشرة للصحفيين.'
         )}
         image={
-          <Bubble>
+          <PhotoFrame>
             <img src="/assets/germien-amer-book-signing.webp" alt={t('Dr. Germien Amer at a book signing', 'د. جرمين عامر في حفل توقيع كتاب')} className="aspect-[3/2] w-full object-cover object-top" />
-          </Bubble>
+          </PhotoFrame>
         }
       >
         <a href="mailto:contact@influencersplanet.com" className={buttonClass()}>
@@ -420,7 +420,7 @@ export function MediaCenterPage() {
         <h2 className="title-lg">{t('For journalists', 'للصحفيين')}</h2>
         <p className="mt-4 max-w-prose text-lg text-ink-soft">
           {t('For interviews, statements, speaking invitations or media partnerships, email ', 'لطلب حوار أو تصريح أو مشاركة أو شراكة إعلامية، راسلنا على ')}
-          <a href="mailto:contact@influencersplanet.com" className="text-link text-ink">
+          <a href="mailto:contact@influencersplanet.com" className="text-link">
             contact@influencersplanet.com
           </a>
         </p>
