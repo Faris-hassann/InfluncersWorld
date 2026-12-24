@@ -22,7 +22,7 @@ export function NotFoundPage({
 
   return (
     <section className="relative -mt-20 overflow-hidden bg-white">
-      <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20 sm:pb-24">
+      <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-20 sm:pb-24">
         <div className="relative z-10 mx-auto max-w-[820px] px-4 sm:px-6 text-center">
           <p className="inline-flex items-center rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light backdrop-blur-md">
             404

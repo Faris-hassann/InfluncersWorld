@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight, Award, BookOpen, Mic2, Newspaper, Sparkles, TrendingUp, Wifi } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, Mic2, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
 import { SpeechBubbleMark } from './BrandMark';
 import { useLanguage } from '../lib/language';
 
@@ -8,12 +8,15 @@ const featuredAcross = [
   { en: 'Scopus Indexed Research', ar: 'أبحاث مفهرسة في سكوبس' },
 ];
 
+// One woman, one mixed group, one man. The group is in the centre because it is
+// the only phone shown on small screens.
 const heroPhones = [
   {
-    href: '/influencers/',
+    href: '/educational-hub/',
     image: '/assets/services/2.webp',
-    altEn: 'Learn to Influence — Training and Talent Discovery at Influencers Planet',
-    altAr: 'تعلّم التأثير — التدريب واكتشاف المواهب في كوكب المؤثرين',
+    position: 'object-center',
+    altEn: 'A female content creator recording with a ring light',
+    altAr: 'صانعة محتوى تسجل أمام الكاميرا',
     badgeEn: 'Educational Hub',
     badgeAr: 'المركز التعليمي',
     titleEn: 'Learn to Influence',
@@ -24,31 +27,33 @@ const heroPhones = [
     center: false,
   },
   {
-    href: '/#books',
-    image: '/assets/services/3.webp',
-    altEn: 'Build Your Stardom — Personal Branding and Visibility at Influencers Planet',
-    altAr: 'ابنِ نجوميتك — بناء العلامة الشخصية والظهور الإعلامي',
+    href: '/community-hub/',
+    image: '/assets/services/5.webp',
+    position: 'object-[61%_center]',
+    altEn: 'Two women and a man speaking on an Influencers Planet panel in front of an audience',
+    altAr: 'سيدتان ورجل يتحدثون في جلسة نقاشية لكوكب المؤثرين أمام الجمهور',
+    badgeEn: 'Community Hub',
+    badgeAr: 'مركز المجتمع',
+    titleEn: 'Grow Together',
+    titleAr: 'مجتمع يصنع التأثير',
+    subtitleEn: 'Events, Opportunities & Networking',
+    subtitleAr: 'فعاليات وفرص وتشبيك مهني',
+    icon: Users,
+    center: true,
+  },
+  {
+    href: '/stardom-hub/',
+    image: '/assets/mobile2.webp',
+    position: 'object-center',
+    altEn: 'A male content creator in his studio',
+    altAr: 'صانع محتوى داخل الاستوديو',
     badgeEn: 'Stardom Hub',
     badgeAr: 'مركز النجومية',
     titleEn: 'Build Your Stardom',
     titleAr: 'بناء العلامة الشخصية',
     subtitleEn: 'Personal Branding & Visibility',
     subtitleAr: 'تعزيز الحضور الرقمي والإعلامي',
-    icon: Newspaper,
-    center: true,
-  },
-  {
-    href: '/for-brands/',
-    image: '/assets/services/4.webp',
-    altEn: 'Expert Consultancy — Personal Guidance and Professional Support',
-    altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني',
-    badgeEn: 'Consultation Hub',
-    badgeAr: 'مركز الاستشارات',
-    titleEn: 'Expert Consultancy',
-    titleAr: 'استشارات وتوجيه مهني',
-    subtitleEn: 'Creators, Brands & Agencies',
-    subtitleAr: 'للمؤثرين والعلامات التجارية',
-    icon: Award,
+    icon: Star,
     center: false,
   },
 ] as const;
@@ -65,7 +70,7 @@ export function Hero({
   return (
     <section id="top" className="relative -mt-20 overflow-hidden bg-white">
       {/* Marqo-inspired Dark-to-White Atmospheric Canvas in Brand Charcoal & Metallic Gold */}
-      <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
+      <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-0">
         {/* Subtle planet horizon texture */}
         <div
           aria-hidden="true"
@@ -274,7 +279,7 @@ export function Hero({
                         decoding="async"
                         {...{ fetchpriority: phone.center ? 'high' : 'low' }}
                         className={`h-full w-full object-cover ${
-                          phone.image.includes('portrait') ? 'object-top' : 'object-center'
+                          phone.position
                         } transition-transform duration-500 group-hover:scale-105`}
                       />
 

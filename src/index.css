@@ -40,6 +40,13 @@ body:has(dialog[open]) {
   scroll-margin-top: 104px;
 }
 
+/* The desktop header has a second row (hubs). */
+@media (min-width: 1280px) {
+  [id] {
+    scroll-margin-top: 140px;
+  }
+}
+
 [lang='ar'] {
   font-family: 'Cairo', Tahoma, Arial, sans-serif;
 }

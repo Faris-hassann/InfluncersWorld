@@ -14,8 +14,10 @@ import { Footer } from './components/Footer';
 import { ForBrandsPage } from './components/ForBrandsPage';
 import { FounderPage } from './components/FounderPage';
 import { Hero } from './components/Hero';
+import { HubPage, type HubPageId } from './components/HubPage';
 import { InfluencersPage } from './components/InfluencersPage';
 import { JoinPage } from './components/JoinPage';
+import { MediaCenterPage } from './components/MediaCenterPage';
 import { Navbar } from './components/Navbar';
 import { NotFoundPage } from './components/NotFoundPage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
@@ -23,6 +25,8 @@ import { ReadingDialog } from './components/ReadingDialog';
 import { ResearchPage } from './components/ResearchPage';
 import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
+import { WhyPage } from './components/WhyPage';
+import { joinRoles } from './content/join';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
 import { trackPageView } from './lib/analytics';
@@ -34,6 +38,13 @@ const collectionRoutes: Record<string, CollectionKind> = {
   '/news': 'news',
   '/podcasts': 'podcasts',
   '/events': 'events',
+};
+
+const hubRoutes: Record<string, HubPageId> = {
+  '/knowledge-hub': 'knowledge-hub',
+  '/educational-hub': 'educational-hub',
+  '/stardom-hub': 'stardom-hub',
+  '/community-hub': 'community-hub',
 };
 
 function AppShell({
@@ -88,7 +99,10 @@ function AppShell({
   const isAbout = normalizedPath === '/about';
   const isInfluencers = normalizedPath === '/influencers';
   const isForBrands = normalizedPath === '/for-brands';
-  const isJoin = normalizedPath === '/join';
+  const joinRole = joinRoles.find((role) => role.href === `${normalizedPath}/`);
+  const hubId = hubRoutes[normalizedPath];
+  const isWhy = normalizedPath === '/why-influencer-planet';
+  const isMediaCenter = normalizedPath === '/media-center';
   const isResearch = normalizedPath === '/research';
   const isPrivacy = normalizedPath === '/privacy-policy';
   const isCodeOfConduct = normalizedPath === '/code-of-conduct';
@@ -161,8 +175,14 @@ function AppShell({
           <InfluencersPage onNavigate={handleNavigate} />
         ) : isForBrands ? (
           <ForBrandsPage onNavigate={handleNavigate} />
-        ) : isJoin ? (
-          <JoinPage onNavigate={handleNavigate} />
+        ) : joinRole ? (
+          <JoinPage key={joinRole.id} roleId={joinRole.id} onNavigate={handleNavigate} />
+        ) : hubId ? (
+          <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
+        ) : isWhy ? (
+          <WhyPage onNavigate={handleNavigate} />
+        ) : isMediaCenter ? (
+          <MediaCenterPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
         ) : isResearch ? (
           <ResearchPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
         ) : isPrivacy ? (

@@ -47,7 +47,7 @@ export function PrivacyPolicyPage({
   return (
     <div className="bg-white">
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20 sm:pb-24">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-20 sm:pb-24">
           <div className="relative z-10 mx-auto max-w-[840px] px-4 sm:px-6 text-center">
             <div className="flex justify-center">
               <a

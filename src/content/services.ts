@@ -91,7 +91,7 @@ export const planetHubs: readonly HubItem[] = [
     fallbackImage: '/assets/services/2.jpeg',
     altEn: 'Learn to Influence — Training and Talent Discovery at Influencers Planet',
     altAr: 'تعلّم التأثير — التدريب واكتشاف المواهب في كوكب المؤثرين',
-    href: '/join/',
+    href: '/educational-hub/',
   },
   {
     id: 'knowledge-hub',
@@ -109,7 +109,7 @@ export const planetHubs: readonly HubItem[] = [
     fallbackImage: '/assets/services/1.jpeg',
     altEn: 'Influencers Planet Knowledge Hub — Industry Insights, Panels and Continuous Learning',
     altAr: 'مركز المعرفة لكوكب المؤثرين — الرؤى المتخصصة والتعلم المستمر',
-    href: '/articles/',
+    href: '/knowledge-hub/',
   },
   {
     id: 'consultation-hub',
@@ -127,7 +127,7 @@ export const planetHubs: readonly HubItem[] = [
     fallbackImage: '/assets/services/4.jpeg',
     altEn: 'Expert Consultancy — Personal Guidance and Professional Support at Influencers Planet',
     altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني في كوكب المؤثرين',
-    href: '/for-brands/',
+    href: '/join/#consultation',
   },
   {
     id: 'stardom-hub',
@@ -141,11 +141,11 @@ export const planetHubs: readonly HubItem[] = [
       'Identifying promising talents and providing them with professional exposure, career development opportunities, media visibility, and access to relevant collaborations and partnerships that help transform their potential into meaningful and sustainable influence.',
     descriptionAr:
       'نعمل على اكتشاف المواهب الواعدة، ودعمها من خلال فرص الظهور الإعلامي، والتطوير المهني، وتعزيز الحضور الرقمي، وإتاحة فرص التعاون والشراكات المناسبة، بما يساعد على تحويل الموهبة والإمكانات إلى تأثير حقيقي ومستدام.',
-    image: '/assets/services/3.webp',
-    fallbackImage: '/assets/services/3.jpeg',
-    altEn: 'Build Your Stardom — Personal Branding and Visibility at Influencers Planet',
-    altAr: 'ابنِ نجوميتك — بناء العلامة الشخصية والظهور الإعلامي في كوكب المؤثرين',
-    href: '/join/',
+    image: '/assets/aboutusMobile1.webp',
+    fallbackImage: '/assets/aboutusMobile1.jpeg',
+    altEn: 'A male content creator recording an episode in his studio',
+    altAr: 'صانع محتوى يسجل حلقة داخل الاستوديو',
+    href: '/stardom-hub/',
   },
   {
     id: 'community-hub',
@@ -163,7 +163,7 @@ export const planetHubs: readonly HubItem[] = [
     fallbackImage: '/assets/services/5.jpeg',
     altEn: 'Influencer Community — Events, Opportunities and Networking at Influencers Planet',
     altAr: 'مجتمع المؤثرين — الفعاليات والفرص والتشبيك المهني في كوكب المؤثرين',
-    href: '/events/',
+    href: '/community-hub/',
   },
 ] as const;
 

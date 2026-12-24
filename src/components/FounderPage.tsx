@@ -140,7 +140,7 @@ export function FounderPage({
     <div className="bg-white">
       {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-0">
           {/* Subtle grid & planet horizon textures */}
           <div
             aria-hidden="true"
@@ -379,7 +379,7 @@ export function FounderPage({
       {/* Full Bilingual Biography with Subtle Grid Pattern */}
       <section id="founder-bio" className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6 grid gap-10 lg:grid-cols-12 items-start border-t border-[#eae4d7]">
         <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
-        <figure className="relative lg:col-span-5 lg:sticky lg:top-28 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
+        <figure className="relative lg:col-span-5 lg:sticky lg:top-28 xl:top-36 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
           <img
             src="/assets/germien-amer-leaders-award.webp"
             alt={t('Dr. Germien Amer accepting an award on stage', 'د. جرمين عامر تتسلم جائزة على المنصة')}

@@ -7,16 +7,22 @@ import { useLanguage } from '../lib/language';
 const colExplore = [
   { en: 'Home', ar: 'الرئيسية', href: '/' },
   { en: 'About Us', ar: 'من نحن', href: '/about/' },
+  { en: 'Why Influencer Planet', ar: 'لماذا كوكب المؤثرين', href: '/why-influencer-planet/' },
   { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
   { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
-  { en: 'Join as an Influencer', ar: 'انضم كمؤثر', href: '/join/' },
+  { en: 'Join the Planet', ar: 'انضم إلى الكوكب', href: '/join/' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
   { en: 'Contact Us', ar: 'تواصل معنا', href: '/#contact' },
   { en: 'Privacy Policy', ar: 'سياسة الخصوصية', href: '/privacy-policy/' },
 ];
 
 const colContent = [
-  { en: 'Knowledge Hub (Articles)', ar: 'مركز المعرفة (المقالات)', href: '/articles/' },
+  { en: 'Media Center', ar: 'المركز الإعلامي', href: '/media-center/' },
+  { en: 'Knowledge Hub', ar: 'مركز المعرفة', href: '/knowledge-hub/' },
+  { en: 'Educational Hub', ar: 'المركز التعليمي', href: '/educational-hub/' },
+  { en: 'Stardom Hub', ar: 'مركز النجومية', href: '/stardom-hub/' },
+  { en: 'Community Hub', ar: 'مركز المجتمع', href: '/community-hub/' },
+  { en: 'Articles', ar: 'المقالات', href: '/articles/' },
   { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
   { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
   { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },

@@ -23,6 +23,10 @@ The site targets two languages, so each page has an English URL and an Arabic UR
 |---|---|---|---|
 | `/` | Influencer Planet / كوكب المؤثرين | influencer media platform, منصة إعلام المؤثرين, creator economy | Navigational + informational |
 | `/about/` | influencer media platform / منصة إعلامية للمؤثرين | vision, mission, objectives | Informational |
+| `/why-influencer-planet/` | why Influencer Planet / لماذا كوكب المؤثرين | professional influence, responsible influence | Informational |
+| `/knowledge-hub/`, `/educational-hub/`, `/stardom-hub/`, `/community-hub/` | influencer training, personal branding, creator community / تدريب المؤثرين | hub names | Informational + commercial |
+| `/media-center/` | Influencer Planet media center / المركز الإعلامي لكوكب المؤثرين | news, podcast, events | Navigational |
+| `/join/` and its three sibling pages | join as an influencer, research contributor, brand, instructor / انضم إلى كوكب المؤثرين | membership application | Transactional |
 | `/founder/` | Germien Amer / جرمين عامر | Germien Amer books, د. جرمين عامر كتب, United Bank communications | Navigational (brand/person) |
 | `/code-of-conduct/` | influencer code of conduct / ميثاق شرف المؤثرين | influencer ethics, creator ethics charter, الإفصاح عن المحتوى المدفوع | Informational |
 | `/collaboration-agreement/` | influencer agency contract / عقد الإنفلونسر مع الوكالة الإعلانية | influencer contract template, عقد تعاون مؤثر | Commercial / transactional (template seekers) |

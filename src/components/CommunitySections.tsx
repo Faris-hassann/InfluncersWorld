@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { ArrowRight, Globe2, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { consultationTypes, joinRoles, noConsultation } from '../content/join';
 import { api } from '../lib/api';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../lib/language';
@@ -49,7 +50,10 @@ function InquiryForm({
     const read = (name: string) => String(data.get(name) ?? '').trim();
     const interests = data.getAll('interests').join(', ');
     const description = join
-      ? 'Join Influencer Hub request' + (interests ? '\nInterests: ' + interests : '')
+      ? 'Join Influencer Hub request' +
+        `\nConsultation Type Requested: ${read('consultationType')}` +
+        (interests ? '\nInterests: ' + interests : '') +
+        '\nAccepted: Membership Terms & Conditions and Collaboration Agreement.'
       : `[Purpose: ${read('purpose')}]\n${read('message')}`;
 
     setState('sending');
@@ -139,6 +143,20 @@ function InquiryForm({
           />
         </label>
       </div>
+
+      {join && (
+        <label className="mt-4 grid gap-1.5 text-xs font-bold">
+          {t('Which type of consultation do you want?', 'ما نوعية الاستشارة التي تريدها؟')}
+          <select name="consultationType" required defaultValue="" className={inputClass}>
+            <option value="" disabled className="text-charcoal">{t('Please choose…', 'اختر…')}</option>
+            {[...consultationTypes, noConsultation].map((option) => (
+              <option key={option.en} value={option.en} className="text-charcoal">
+                {t(option.en, option.ar)}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
 
       {join ? (
         <fieldset className="mt-5">
@@ -302,7 +320,7 @@ export function CommunitySections({
   onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const [joinExpanded, setJoinExpanded] = useState(false);
-  const { t } = useLanguage();
+  const { t, lh } = useLanguage();
 
   return (
     <>
@@ -365,6 +383,21 @@ export function CommunitySections({
               >
                 {joinExpanded ? t('Show less', 'عرض أقل') : t('View more', 'عرض المزيد')}
               </button>
+              <p className="mt-7 text-sm font-bold">{t('Not an influencer? You can also:', 'لست مؤثراً؟ يمكنك أيضاً:')}</p>
+              <ul className="mt-3 space-y-2">
+                {joinRoles.slice(1).map((role) => (
+                  <li key={role.id}>
+                    <a
+                      href={lh(role.href)}
+                      onClick={(e) => onNavigate?.(role.href, e)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-gold-light hover:text-white"
+                    >
+                      <ArrowRight size={14} className="shrink-0 rtl:rotate-180" />
+                      {t(role.titleEn, role.titleAr)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="lg:col-span-7">
               <InquiryForm join onNavigate={onNavigate} />

@@ -116,7 +116,7 @@ export function AboutPage({
     <div className="bg-white">
       {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-0">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-0">
           {/* Subtle grid & planet horizon textures */}
           <div
             aria-hidden="true"

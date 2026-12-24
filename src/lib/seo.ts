@@ -128,6 +128,141 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     changefreq: 'monthly',
     priority: 0.9,
   },
+  '/join/research-contributor': {
+    path: '/join/research-contributor/',
+    pageType: 'WebPage',
+    titleEn: 'Join as a Research Contributor | Influencer Planet',
+    titleAr: 'انضم كمساهم بحثي | كوكب المؤثرين',
+    descriptionEn:
+      'Apply to contribute research papers, reports, case studies and analysis on the digital influence industry and the creator economy to Influencer Planet.',
+    descriptionAr:
+      'قدّم طلبك للمساهمة بأوراق بحثية وتقارير ودراسات حالة وتحليلات حول صناعة التأثير الرقمي واقتصاد صناع المحتوى في كوكب المؤثرين.',
+    crumbEn: 'Join as a Research Contributor',
+    crumbAr: 'انضم كمساهم بحثي',
+    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    changefreq: 'monthly',
+    priority: 0.7,
+  },
+  '/join/brand-institution': {
+    path: '/join/brand-institution/',
+    pageType: 'WebPage',
+    titleEn: 'Join as a Brand or Institution | Influencer Planet',
+    titleAr: 'انضم كعلامة تجارية أو مؤسسة | كوكب المؤثرين',
+    descriptionEn:
+      'Membership application for brands, agencies, universities and institutions that want to work with credible creators, experts and media professionals.',
+    descriptionAr:
+      'طلب عضوية للعلامات التجارية والوكالات والجامعات والمؤسسات الراغبة في التعاون مع صناع محتوى موثوقين وخبراء وإعلاميين.',
+    crumbEn: 'Join as a Brand or Institution',
+    crumbAr: 'انضم كعلامة تجارية أو مؤسسة',
+    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/join/instructor-consultant': {
+    path: '/join/instructor-consultant/',
+    pageType: 'WebPage',
+    titleEn: 'Join as an Instructor or Consultant | Influencer Planet',
+    titleAr: 'انضم كمدرب أو استشاري | كوكب المؤثرين',
+    descriptionEn:
+      'Apply to train content creators or offer specialized consultations through Influencer Planet’s hubs. Share your specialization, experience and topics.',
+    descriptionAr:
+      'قدّم طلبك لتدريب صناع المحتوى أو تقديم استشارات متخصصة عبر مراكز كوكب المؤثرين، وشاركنا تخصصك وخبراتك وموضوعاتك.',
+    crumbEn: 'Join as an Instructor or Consultant',
+    crumbAr: 'انضم كمدرب أو استشاري',
+    image: { url: '/assets/aboutusMobile1.jpeg', width: 640, height: 357 },
+    changefreq: 'monthly',
+    priority: 0.7,
+  },
+  '/why-influencer-planet': {
+    path: '/why-influencer-planet/',
+    pageType: 'AboutPage',
+    titleEn: 'Why Influencer Planet? | Influence as a Profession',
+    titleAr: 'لماذا كوكب المؤثرين؟ | التأثير مهنة احترافية',
+    descriptionEn:
+      'What makes Influencer Planet different: a focus on knowledge, credibility, professional skills and responsible influence rather than follower counts.',
+    descriptionAr:
+      'ما الذي يميز كوكب المؤثرين: الاهتمام بالمعرفة والمصداقية والمهارات المهنية والتأثير المسؤول، وليس مجرد أعداد المتابعين.',
+    crumbEn: 'Why Influencer Planet',
+    crumbAr: 'لماذا كوكب المؤثرين',
+    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/media-center': {
+    path: '/media-center/',
+    pageType: 'CollectionPage',
+    titleEn: 'Media Center | News, Podcast & Events | Influencer Planet',
+    titleAr: 'المركز الإعلامي | الأخبار والبودكاست والفعاليات | كوكب المؤثرين',
+    descriptionEn:
+      'The Influencer Planet media center: latest news, podcast episodes, event coverage and a direct contact for journalists and media organizations.',
+    descriptionAr:
+      'المركز الإعلامي لكوكب المؤثرين: أحدث الأخبار وحلقات البودكاست وتغطية الفعاليات وقناة تواصل مباشرة للصحفيين والمؤسسات الإعلامية.',
+    crumbEn: 'Media Center',
+    crumbAr: 'المركز الإعلامي',
+    image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/knowledge-hub': {
+    path: '/knowledge-hub/',
+    pageType: 'CollectionPage',
+    titleEn: 'Knowledge Hub | Articles, Research & Books | Influencer Planet',
+    titleAr: 'مركز المعرفة | مقالات وأبحاث وكتب | كوكب المؤثرين',
+    descriptionEn:
+      'Industry insights and continuous learning for influencers: articles, research, books and podcast episodes from the Influencer Planet Knowledge Hub.',
+    descriptionAr:
+      'رؤى متخصصة وتعلم مستمر للمؤثرين: مقالات وأبحاث وكتب وحلقات بودكاست من مركز المعرفة لكوكب المؤثرين.',
+    crumbEn: 'Knowledge Hub',
+    crumbAr: 'مركز المعرفة',
+    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/educational-hub': {
+    path: '/educational-hub/',
+    pageType: 'WebPage',
+    titleEn: 'Educational Hub | Influencer Training | Influencer Planet',
+    titleAr: 'المركز التعليمي | تدريب المؤثرين | كوكب المؤثرين',
+    descriptionEn:
+      'Training programs, practical skills and professional guidance for aspiring and emerging influencers at the Influencer Planet Educational Hub.',
+    descriptionAr:
+      'برامج تدريبية ومهارات عملية وتوجيه مهني للمواهب الطموحة والمؤثرين الناشئين في المركز التعليمي لكوكب المؤثرين.',
+    crumbEn: 'Educational Hub',
+    crumbAr: 'المركز التعليمي',
+    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/stardom-hub': {
+    path: '/stardom-hub/',
+    pageType: 'WebPage',
+    titleEn: 'Stardom Hub | Personal Branding & Visibility | Influencer Planet',
+    titleAr: 'مركز النجومية | العلامة الشخصية والظهور الإعلامي | كوكب المؤثرين',
+    descriptionEn:
+      'Personal branding, media visibility and career development for promising creators at the Influencer Planet Stardom Hub.',
+    descriptionAr:
+      'بناء العلامة الشخصية والظهور الإعلامي والتطوير المهني للمواهب الواعدة في مركز النجومية لكوكب المؤثرين.',
+    crumbEn: 'Stardom Hub',
+    crumbAr: 'مركز النجومية',
+    image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  '/community-hub': {
+    path: '/community-hub/',
+    pageType: 'WebPage',
+    titleEn: 'Community Hub | Events & Networking | Influencer Planet',
+    titleAr: 'مركز المجتمع | الفعاليات والتشبيك المهني | كوكب المؤثرين',
+    descriptionEn:
+      'A professional community connecting influencers with experts, media professionals and brands through events, networking and shared initiatives.',
+    descriptionAr:
+      'مجتمع مهني يجمع المؤثرين بالخبراء والإعلاميين والعلامات التجارية من خلال الفعاليات والتشبيك المهني والمبادرات المشتركة.',
+    crumbEn: 'Community Hub',
+    crumbAr: 'مركز المجتمع',
+    image: { url: '/assets/services/5.jpeg', width: 498, height: 550 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
   '/research': {
     path: '/research/',
     pageType: 'CollectionPage',

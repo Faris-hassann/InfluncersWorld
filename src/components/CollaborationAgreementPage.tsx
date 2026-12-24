@@ -172,7 +172,7 @@ export function CollaborationAgreementPage({
     <div className="bg-white">
       {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
       <section className="relative -mt-20 overflow-hidden bg-white">
-        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 xl:pt-40 pb-20">
           <div
             aria-hidden="true"
             className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-40"
