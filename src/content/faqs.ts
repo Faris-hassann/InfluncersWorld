@@ -1,5 +1,7 @@
 // Shared by the visible FAQ section and the FAQPage structured data (src/lib/seo.ts).
-export const faqs = [
+export type Faq = { qEn: string; qAr: string; aEn: string; aAr: string };
+
+export const faqs: readonly Faq[] = [
   {
     qEn: 'Who is Dr. Germien Amer?',
     qAr: 'من هي د. جرمين عامر؟',
@@ -54,4 +56,4 @@ export const faqs = [
     aEn: 'Influencer Planet is committed to respecting members’ privacy and protecting their personal information and intellectual contributions. Data collection, sharing, and processing are governed by the platform’s Privacy Policy and applicable data protection laws.',
     aAr: 'يلتزم كوكب المؤثرين باحترام خصوصية الأعضاء وحماية بياناتهم الشخصية وإسهاماتهم الفكرية. ويخضع جمع البيانات ومشاركتها ومعالجتها لسياسة الخصوصية الخاصة بالمنصة وقوانين حماية البيانات المعمول بها.',
   },
-] as const;
+];

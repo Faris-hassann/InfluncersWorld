@@ -86,12 +86,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/influencers': {
     path: '/influencers/',
     pageType: 'WebPage',
-    titleEn: 'For Influencers | 5 Hubs & Professional Services | Influencer Planet',
-    titleAr: 'للمؤثرين | المراكز الخمسة والخدمات المهنية | كوكب المؤثرين',
+    titleEn: 'Influencer Membership | Benefits, Eligibility & 5 Hubs | Influencer Planet',
+    titleAr: 'عضوية المؤثرين | المزايا وشروط الانضمام | كوكب المؤثرين',
     descriptionEn:
-      'Explore Influencer Planet’s 5 Hubs and 6 professional services: Educational Hub, Knowledge Hub, Consultation Hub, Stardom Hub, and Community Hub.',
+      'Join Influencer Planet with no minimum follower count. See who can join, member benefits, the five hubs, how approval works, and what is free or paid.',
     descriptionAr:
-      'اكتشف المراكز الخمسة والخدمات الست لكوكب المؤثرين: المركز التعليمي ومركز المعرفة ومركز الاستشارات ومركز النجومية ومجتمع كوكب المؤثرين.',
+      'انضم إلى كوكب المؤثرين دون حد أدنى لعدد المتابعين. تعرّف على شروط الانضمام ومزايا العضوية والمراكز الخمسة وخطوات الموافقة وما هو مجاني أو مدفوع.',
     crumbEn: 'Influencers',
     crumbAr: 'المؤثرون',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },

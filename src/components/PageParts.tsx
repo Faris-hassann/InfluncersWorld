@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react';
-import { ArrowRight, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ChevronRight, type LucideIcon } from 'lucide-react';
+import type { Faq } from '../content/faqs';
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type ReadingItem } from '../lib/editions';
 import { FitImage } from '../lib/images';
@@ -70,6 +71,29 @@ export function PillLink({
       {children}
       <ArrowRight size={15} className="rtl:rotate-180" />
     </a>
+  );
+}
+
+export function FaqList({ items }: { items: readonly Faq[] }) {
+  const { t } = useLanguage();
+  return (
+    <div className="space-y-3">
+      {items.map((item) => (
+        <details
+          key={item.qEn}
+          className="group rounded-2xl border border-[#eae4d7] bg-[#faf9f6] px-6 py-4 open:border-gold/50 open:bg-white transition-colors"
+        >
+          <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-sm sm:text-base font-semibold text-charcoal">
+            <span>{t(item.qEn, item.qAr)}</span>
+            <ChevronRight
+              size={16}
+              className="shrink-0 text-neutral-500 transition-transform rtl:rotate-180 group-open:rotate-90 rtl:group-open:rotate-90 group-open:text-gold-dark"
+            />
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600">{t(item.aEn, item.aAr)}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 

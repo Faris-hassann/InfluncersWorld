@@ -16,6 +16,7 @@ import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 import { faqs } from '../content/faqs';
+import { FaqList } from './PageParts';
 
 export function EditorialSections({
   editions,
@@ -425,24 +426,8 @@ export function EditorialSections({
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-3">
-            {faqs.map((item) => (
-              <details
-                key={item.qEn}
-                className="group rounded-2xl border border-[#eae4d7] bg-[#faf9f6] px-6 py-4 open:border-gold/50 open:bg-white transition-colors"
-              >
-                <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-display text-sm sm:text-base font-semibold text-charcoal">
-                  <span>{t(item.qEn, item.qAr)}</span>
-                  <ChevronRight
-                    size={16}
-                    className="shrink-0 text-neutral-500 transition-transform group-open:rotate-90 group-open:text-gold-dark"
-                  />
-                </summary>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                  {t(item.aEn, item.aAr)}
-                </p>
-              </details>
-            ))}
+          <div className="lg:col-span-7">
+            <FaqList items={faqs} />
           </div>
         </div>
       </section>
