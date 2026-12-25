@@ -13,6 +13,7 @@ export const hubHeadlines: Partial<Record<HubId, Text>> = {
     ar: 'حوّل تأثيرك إلى استثمار مهني استراتيجي.',
   },
   'stardom-hub': { en: 'Discover Your Talent. Build Your Personal Brand.', ar: 'اكتشف موهبتك.. وابنِ علامتك الشخصية' },
+  'community-hub': { en: 'Connect. Collaborate. Create Impact.', ar: 'تواصل وتعاون معنا.. واصنع تأثيرًا' },
 };
 
 /**
