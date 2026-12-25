@@ -24,7 +24,7 @@ export type HubPageId = 'knowledge-hub' | 'educational-hub' | 'stardom-hub' | 'c
 
 const articles: LinkCard = { href: '/articles/', icon: BookOpen, titleEn: 'Articles', titleAr: 'المقالات', textEn: 'Columns and analysis on digital influence and media ethics.', textAr: 'مقالات وتحليلات حول التأثير الرقمي وأخلاقيات الإعلام.' };
 const conduct: LinkCard = { href: '/code-of-conduct/', icon: ShieldCheck, titleEn: 'Code of Conduct', titleAr: 'ميثاق الشرف', textEn: 'The professional and ethical standards for creators.', textAr: 'المعايير المهنية والأخلاقية للمؤثرين وصناع المحتوى.' };
-const consultation: LinkCard = { href: '/join/#consultation', icon: MessagesSquare, titleEn: 'Request a Consultation', titleAr: 'اطلب استشارة', textEn: 'Choose the type of consultation you need in your application.', textAr: 'اختر نوع الاستشارة التي تحتاجها ضمن طلب العضوية.' };
+const consultation: LinkCard = { href: '/#contact', icon: MessagesSquare, titleEn: 'Request a Consultation', titleAr: 'اطلب استشارة', textEn: 'Choose “Influencer consultation” in the contact form and tell us what you need.', textAr: 'اختر «استشارة للمؤثرين» في نموذج التواصل واكتب ما تحتاجه.' };
 
 const hubPages: Record<HubPageId, { icon: LucideIcon; links: readonly LinkCard[]; ctaHref: string; ctaEn: string; ctaAr: string }> = {
   'knowledge-hub': {
@@ -57,7 +57,7 @@ const hubPages: Record<HubPageId, { icon: LucideIcon; links: readonly LinkCard[]
     ctaEn: 'Join as an Influencer',
     ctaAr: 'انضم كمؤثر',
     links: [
-      { href: '/join/', icon: Sparkles, titleEn: 'Start Your Journey', titleAr: 'ابدأ رحلتك', textEn: 'Tell us about your content and audience.', textAr: 'عرّفنا على محتواك وجمهورك.' },
+      { href: '/join/', icon: Sparkles, titleEn: 'Start Your Journey', titleAr: 'ابدأ رحلتك', textEn: 'Join with your name, phone number and email.', textAr: 'انضم باسمك ورقم هاتفك وبريدك الإلكتروني.' },
       consultation,
       { href: '/media-center/', icon: Newspaper, titleEn: 'Media Center', titleAr: 'المركز الإعلامي', textEn: 'News, podcast episodes, and event coverage.', textAr: 'الأخبار وحلقات البودكاست وتغطية الفعاليات.' },
       { href: '/for-brands/', icon: Briefcase, titleEn: 'Brand Partnerships', titleAr: 'شراكات العلامات التجارية', textEn: 'How brands and agencies work with us.', textAr: 'كيف تتعاون معنا العلامات التجارية والوكالات.' },

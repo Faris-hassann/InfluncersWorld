@@ -123,7 +123,7 @@ export const planetHubs: readonly HubItem[] = [
     fallbackImage: '/assets/services/4.jpeg',
     altEn: 'Expert Consultancy — Personal Guidance and Professional Support at Influencers Planet',
     altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني في كوكب المؤثرين',
-    href: '/join/#consultation',
+    href: '/#contact',
   },
   {
     id: 'stardom-hub',

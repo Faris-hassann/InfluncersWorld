@@ -46,27 +46,6 @@ export type JoinRole = {
   needsCollaborationAgreement: boolean;
 };
 
-const contentCategories: readonly Option[] = [
-  { en: 'Lifestyle & Culture', ar: 'أسلوب الحياة والثقافة' },
-  { en: 'Business, Finance & Economy', ar: 'الأعمال والمال والاقتصاد' },
-  { en: 'Technology, AI & Cybersecurity', ar: 'التكنولوجيا والذكاء الاصطناعي والأمن السيبراني' },
-  { en: 'Education & Knowledge', ar: 'التعليم والمعرفة' },
-  { en: 'Media, Journalism & Podcasting', ar: 'الإعلام والصحافة والبودكاست' },
-  { en: 'Fashion, Beauty & Design', ar: 'الموضة والجمال والتصميم' },
-  { en: 'Health, Wellness & Sports', ar: 'الصحة واللياقة والرياضة' },
-  { en: 'Social Impact & Sustainability', ar: 'الأثر الاجتماعي والاستدامة' },
-  { en: 'Entertainment & Creative Arts', ar: 'الترفيه والفنون الإبداعية' },
-  { en: 'Other Specialization', ar: 'تخصص آخر' },
-];
-
-const followerTiers: readonly Option[] = [
-  { en: 'Emerging Creator (Under 10K)', ar: 'صانع محتوى ناشئ (أقل من ١٠ آلاف)' },
-  { en: 'Nano / Micro Influencer (10K – 100K)', ar: 'مؤثر نانو / مايكرو (١٠ آلاف – ١٠٠ ألف)' },
-  { en: 'Mid-Tier Influencer (100K – 500K)', ar: 'مؤثر متوسط (١٠٠ ألف – ٥٠٠ ألف)' },
-  { en: 'Macro Influencer (500K – 1M)', ar: 'مؤثر كبير (٥٠٠ ألف – مليون)' },
-  { en: 'Mega Influencer (1M+)', ar: 'مؤثر ضخم (أكثر من مليون)' },
-];
-
 /** Types of consultation an applicant can request (or, for consultants, offer). */
 export const consultationTypes: readonly Option[] = [
   { en: 'Career & Professional Development', ar: 'التطوير والمسار المهني' },
@@ -100,9 +79,9 @@ export const joinRoles: readonly JoinRole[] = [
     shortEn: 'For content creators at every level',
     shortAr: 'لصناع المحتوى والمؤثرين بمختلف مستوياتهم',
     introEn:
-      'Apply directly in minutes to join our verified network of content creators, access professional training, consultancy, and ethical brand collaboration opportunities.',
+      'Leave your name, phone number and email. Our team will contact you to complete your membership and introduce you to training, consultancy and brand opportunities.',
     introAr:
-      'قدّم طلبك مباشرة خلال دقائق للانضمام إلى شبكتنا المهنية من المؤثرين وصناع المحتوى، والاستفادة من التدريب والاستشارات وفرص التعاون الاحترافي.',
+      'اترك اسمك ورقم هاتفك وبريدك الإلكتروني، وسيتواصل معك فريقنا لاستكمال عضويتك وتعريفك بفرص التدريب والاستشارات والتعاون مع العلامات التجارية.',
     image: '/assets/services/2.webp',
     imageAltEn: 'Learn to Influence — Training and Talent Discovery',
     imageAltAr: 'تعلّم التأثير — التدريب واكتشاف المواهب',
@@ -112,60 +91,14 @@ export const joinRoles: readonly JoinRole[] = [
       { en: 'Ethical brand partnerships & industry events', ar: 'شراكات أخلاقية مع العلامات التجارية وفعاليات الصناعة' },
     ],
     checklist: [
-      { en: 'Active social media account(s) that can be verified.', ar: 'حساب نشط واحد على الأقل يمكن التحقق منه.' },
-      { en: 'Your main content category and audience overview.', ar: 'تحديد مجال المحتوى والجمهور المستهدف.' },
-      { en: 'Optional 60–90 second introduction video link or file.', ar: 'رابط أو ملف اختياري لفيديو تعريفي (٦٠–٩٠ ثانية).' },
+      { en: 'Your first name, last name, phone number and email are all you need now.', ar: 'كل ما تحتاجه الآن هو الاسم الأول واسم العائلة ورقم الهاتف والبريد الإلكتروني.' },
+      { en: 'There is no minimum follower requirement.', ar: 'لا يوجد حد أدنى لعدد المتابعين.' },
+      { en: 'We ask for your account links later, when we review your application.', ar: 'سنطلب روابط حساباتك لاحقاً عند مراجعة طلبك.' },
     ],
-    sectionEn: 'Social Profiles & Audience',
-    sectionAr: 'حسابات التواصل والجمهور',
-    fields: [
-      {
-        name: 'creatorName',
-        summary: 'Public / Creator Name',
-        en: 'Public / Creator handle or name (optional)',
-        ar: 'الاسم الإعلامي أو اسم الشهرة (اختياري)',
-        placeholderEn: 'e.g. @sarahcreates',
-        placeholderAr: 'مثال: @sarahcreates',
-        maxLength: 120,
-        wide: true,
-      },
-      {
-        name: 'primarySocial',
-        summary: 'Primary Social Profile',
-        en: 'Primary social profile link',
-        ar: 'رابط الحساب الرئيسي على مواقع التواصل',
-        type: 'url',
-        placeholderEn: 'https://www.instagram.com/yourhandle',
-        placeholderAr: 'https://www.instagram.com/yourhandle',
-        required: true,
-        maxLength: 500,
-        wide: true,
-      },
-      {
-        name: 'additionalSocials',
-        summary: 'Additional Profiles',
-        en: 'Additional social profile links (TikTok, YouTube, LinkedIn, X)',
-        ar: 'روابط حسابات إضافية (تيك توك، يوتيوب، لينكدإن، إكس)',
-        type: 'textarea',
-        placeholderEn: 'Paste one link per line…',
-        placeholderAr: 'أضف رابطاً في كل سطر…',
-        maxLength: 1500,
-        wide: true,
-      },
-      { name: 'contentCategory', summary: 'Content Category', en: 'Content category', ar: 'مجال المحتوى', type: 'select', options: contentCategories, required: true },
-      { name: 'followerTier', summary: 'Audience Tier', en: 'Audience size / tier', ar: 'حجم الجمهور / الفئة', type: 'select', options: followerTiers, required: true },
-      {
-        name: 'audienceInfo',
-        summary: 'Audience Region & Demographics',
-        en: 'Relevant audience information (region, age group, language)',
-        ar: 'معلومات الجمهور (الدول، الفئة العمرية، اللغة)',
-        placeholderEn: 'e.g. Egypt & GCC, ages 18–34, Arabic & English speaking',
-        placeholderAr: 'مثال: مصر والخليج، الفئة العمرية ١٨–٣٤، محتوى عربي وإنجليزي',
-        required: true,
-        maxLength: 300,
-        wide: true,
-      },
-    ],
+    // Influencers only leave their contact details; the team collects the rest during review.
+    sectionEn: '',
+    sectionAr: '',
+    fields: [],
     needsCollaborationAgreement: true,
   },
   {

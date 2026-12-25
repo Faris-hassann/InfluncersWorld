@@ -8,8 +8,6 @@ import {
   GraduationCap,
   ShieldCheck,
   Sparkles,
-  Upload,
-  Video,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -75,7 +73,6 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
   const role = joinRoles.find((item) => item.id === roleId)!;
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
-  const [videoFileName, setVideoFileName] = useState('');
 
   const isInfluencer = roleId === 'influencer';
   const isInstructor = roleId === 'instructor';
@@ -100,7 +97,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
       return;
     }
 
-    if (!data.get('acceptTerms') || !data.get('acceptCodeOfConduct')) {
+    if (!isInfluencer && (!data.get('acceptTerms') || !data.get('acceptCodeOfConduct'))) {
       setError(
         t(
           'Please accept both the Membership Terms & Conditions and the Code of Conduct to submit your application.',
@@ -118,9 +115,6 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
       ...role.fields.map((field) => line(field.summary, read(field.name))),
       line(isInstructor ? 'Consultation Type Offered' : 'Consultation Type Requested', read('consultationType')),
       line('Consultation Details', read('consultationDetails')),
-      line('Intro Video Link', read('introVideoUrl')),
-      line('Intro Video Selected File', videoFileName),
-      line('Creator Bio / Notes', read('bio')),
       `Accepted: Membership Terms & Conditions, Code of Conduct${role.needsCollaborationAgreement ? ', and Collaboration Agreement' : ''}.`,
     ].filter(Boolean);
 
@@ -138,11 +132,9 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     if (result.ok) {
       trackEvent('generate_lead', {
         form: role.analyticsForm,
-        consultation: read('consultationType'),
-        ...(isInfluencer ? { category: read('contentCategory'), tier: read('followerTier') } : {}),
+        ...(isInfluencer ? {} : { consultation: read('consultationType') }),
       });
       form.reset();
-      setVideoFileName('');
       setState('sent');
     } else {
       setError(
@@ -282,7 +274,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                 </div>
 
                 <div>
-                  <h2 className={headingClass}>{numbered('Personal & Contact Details', 'البيانات الشخصية وبيانات التواصل')}</h2>
+                  <h2 className={headingClass}>{isInfluencer ? t('Your Contact Details', 'بيانات التواصل') : numbered('Personal & Contact Details', 'البيانات الشخصية وبيانات التواصل')}</h2>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <label className={labelClass}>
                       {t('First name *', 'الاسم الأول *')}
@@ -312,6 +304,8 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                   </div>
                 </div>
 
+                {!isInfluencer && (
+                <>
                 <div className="border-t border-[#eae4d7] pt-6">
                   <h2 className={headingClass}>{numbered(role.sectionEn, role.sectionAr)}</h2>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -320,51 +314,6 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                     ))}
                   </div>
                 </div>
-
-                {isInfluencer && (
-                  <div className="border-t border-[#eae4d7] pt-6">
-                    <h2 className={headingClass}>{numbered('Optional Introduction Video & Bio', 'فيديو تعريفي اختياري ونبذة عنك')}</h2>
-                    <div className="mt-4 grid gap-4">
-                      <label className={labelClass}>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Video size={14} className="text-gold-dark" />
-                          {t('Introduction video link (60–90 seconds, optional — YouTube, Drive, or Reel)', 'رابط فيديو تعريفي (٦٠–٩٠ ثانية، اختياري — يوتيوب أو درايف أو ريل)')}
-                        </span>
-                        <input name="introVideoUrl" type="url" placeholder="https://..." className={inputClass} />
-                      </label>
-
-                      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-[#d5cbb5] bg-white px-4 py-3 text-xs text-neutral-600 hover:border-gold">
-                        <span className="inline-flex items-center gap-2 font-semibold text-charcoal">
-                          <Upload size={15} className="text-gold-dark" />
-                          {videoFileName
-                            ? `${t('Selected:', 'تم اختيار:')} ${videoFileName}`
-                            : t('Or attach an introduction video file (optional, MP4/MOV)', 'أو أرفق ملف فيديو تعريفي (اختياري، MP4/MOV)')}
-                        </span>
-                        <input
-                          type="file"
-                          accept="video/*"
-                          className="sr-only"
-                          onChange={(e) => setVideoFileName(e.target.files?.[0]?.name || '')}
-                        />
-                        <span className="rounded-full bg-[#faf6eb] px-3 py-1 font-bold text-gold-ink">{t('Choose file', 'اختر ملفاً')}</span>
-                      </label>
-
-                      <label className={labelClass}>
-                        {t('Short creator bio & goals (optional)', 'نبذة مختصرة عنك وأهدافك (اختياري)')}
-                        <textarea
-                          name="bio"
-                          rows={3}
-                          maxLength={2000}
-                          placeholder={t(
-                            'Tell us about your content journey and what you hope to achieve with Influencer Planet…',
-                            'حدثنا باختصار عن رحلتك في صناعة المحتوى وما تتطلع لتحقيقه مع كوكب المؤثرين…'
-                          )}
-                          className={inputClass}
-                        />
-                      </label>
-                    </div>
-                  </div>
-                )}
 
                 <div id="consultation" className="border-t border-[#eae4d7] pt-6">
                   <h2 className={headingClass}>{numbered('Type of Consultation', 'نوعية الاستشارة')}</h2>
@@ -397,9 +346,6 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                   <h2 className={headingClass}>{numbered('Membership Terms & Conditions', 'شروط وأحكام العضوية')}</h2>
                   <ul className="list-disc space-y-1.5 ps-5 text-sm leading-relaxed text-neutral-700">
                     <li>{t('The information in your application must be accurate, complete, and up to date.', 'يجب أن تكون بيانات الطلب صحيحة وكاملة ومحدثة.')}</li>
-                    {isInfluencer && (
-                      <li>{t('Applicants must be 18 or older, or apply through a parent or legal guardian.', 'أن يكون عمر المتقدم ١٨ عاماً أو أكثر، أو أن يتم التسجيل من خلال ولي الأمر أو الممثل القانوني.')}</li>
-                    )}
                     <li>{t('Applications are reviewed before membership is approved.', 'تخضع الطلبات للمراجعة قبل الموافقة على العضوية.')}</li>
                     <li>{t('Members must follow the Professional and Ethical Code of Conduct.', 'يلتزم الأعضاء بميثاق السلوك المهني والأخلاقي للمنصة.')}</li>
                   </ul>
@@ -432,6 +378,20 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                     </span>
                   </label>
                 </div>
+
+                </>
+                )}
+
+                {isInfluencer && (
+                  <p className="text-sm leading-relaxed text-neutral-600">
+                    {t('By submitting, you confirm that you are 18 or older (or applying through a parent or guardian) and agree to the ', 'بإرسال الطلب، تؤكد أن عمرك ١٨ عاماً أو أكثر (أو أنك تقدم من خلال ولي الأمر) وتوافق على ')}
+                    <LegalLink href="/terms/">{t('Terms & Conditions', 'الشروط والأحكام')}</LegalLink>
+                    {t(', the ', ' و')}
+                    <LegalLink href="/collaboration-agreement/">{t('Collaboration Agreement', 'مقترح عقد التعاون')}</LegalLink>
+                    {t(' and the ', ' و')}
+                    <LegalLink href="/code-of-conduct/">{t('Code of Conduct', 'ميثاق الشرف')}</LegalLink>.
+                  </p>
+                )}
 
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button

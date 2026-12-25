@@ -1,19 +1,14 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
-import { ArrowRight, Globe2, Mail, MapPin, ShieldCheck } from 'lucide-react';
-import { consultationTypes, joinRoles, noConsultation } from '../content/join';
+import { ArrowRight, Globe2, Mail, MapPin } from 'lucide-react';
+import { joinRoles } from '../content/join';
 import { api } from '../lib/api';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../lib/language';
 
-const topics = [
-  { en: 'Articles and analysis', ar: 'المقالات والتحليلات' },
-  { en: 'Podcasts and events', ar: 'البودكاست والفعاليات' },
-  { en: 'Books and excerpts', ar: 'الكتب والمقتطفات' },
-];
-
 const purposes = [
   { en: 'Speaking invitation', ar: 'دعوة للتحدث' },
   { en: 'Media inquiry', ar: 'استفسار إعلامي' },
+  { en: 'Influencer consultation', ar: 'استشارة للمؤثرين' },
   { en: 'Communication consulting', ar: 'استشارات اتصال' },
   { en: 'Workshop or training', ar: 'ورشة عمل أو تدريب' },
   { en: 'Books and publishing', ar: 'الكتب والنشر' },
@@ -29,7 +24,17 @@ function InquiryForm({
 }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
-  const { isArabic, t, lh } = useLanguage();
+  const { t, lh } = useLanguage();
+
+  const legalLink = (href: string, label: string) => (
+    <a
+      href={lh(href)}
+      onClick={(e) => onNavigate?.(href, e)}
+      className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
+    >
+      {label}
+    </a>
+  );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -37,23 +42,9 @@ function InquiryForm({
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    if (join && !data.get('acceptTerms')) {
-      setError(
-        t(
-          'Please agree to the Terms & Conditions and Collaboration Agreement before joining.',
-          'يرجى الموافقة على شروط وقواعد الانضمام ومقترح عقد التعاون قبل إرسال الطلب.'
-        )
-      );
-      setState('error');
-      return;
-    }
     const read = (name: string) => String(data.get(name) ?? '').trim();
-    const interests = data.getAll('interests').join(', ');
     const description = join
-      ? 'Join Influencer Hub request' +
-        `\nConsultation Type Requested: ${read('consultationType')}` +
-        (interests ? '\nInterests: ' + interests : '') +
-        '\nAccepted: Membership Terms & Conditions and Collaboration Agreement.'
+      ? 'Join Influencer Hub request\nAccepted: Membership Terms & Conditions, Code of Conduct, and Collaboration Agreement.'
       : `[Purpose: ${read('purpose')}]\n${read('message')}`;
 
     setState('sending');
@@ -144,38 +135,7 @@ function InquiryForm({
         </label>
       </div>
 
-      {join && (
-        <label className="mt-4 grid gap-1.5 text-xs font-bold">
-          {t('Which type of consultation do you want?', 'ما نوعية الاستشارة التي تريدها؟')}
-          <select name="consultationType" required defaultValue="" className={inputClass}>
-            <option value="" disabled className="text-charcoal">{t('Please choose…', 'اختر…')}</option>
-            {[...consultationTypes, noConsultation].map((option) => (
-              <option key={option.en} value={option.en} className="text-charcoal">
-                {t(option.en, option.ar)}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-
-      {join ? (
-        <fieldset className="mt-5">
-          <legend className="text-xs font-bold text-gold-light">
-            {t('What would you like to hear about?', 'ما الموضوعات التي تهمك؟')}
-          </legend>
-          <div className="mt-2.5 flex flex-wrap gap-3">
-            {topics.map((topic) => (
-              <label
-                key={topic.en}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-neutral-200 transition-colors duration-300 hover:border-gold-light/50"
-              >
-                <input type="checkbox" name="interests" value={topic.en} className="accent-gold" />
-                {t(topic.en, topic.ar)}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ) : (
+      {!join && (
         <div className="mt-4 space-y-4">
           <label className="grid gap-1.5 text-xs font-bold">
             {t('Purpose of inquiry', 'غرض التواصل')}
@@ -205,70 +165,14 @@ function InquiryForm({
       )}
 
       {join && (
-        <label className="mt-5 flex items-start gap-3 rounded-2xl border border-gold-light/25 bg-white/5 p-4 text-xs leading-relaxed text-neutral-200 cursor-pointer transition-colors hover:border-gold-light/50 hover:bg-white/10">
-          <input
-            type="checkbox"
-            name="acceptTerms"
-            required
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-charcoal accent-[#e8b948] cursor-pointer"
-          />
-          <span className="flex-1">
-            {isArabic ? (
-              <>
-                أقر بالاطلاع والموافقة على{' '}
-                <a
-                  href={lh('/terms/')}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onNavigate?.('/terms/', e);
-                  }}
-                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
-                >
-                  شروط وقواعد الانضمام والاستخدام
-                </a>{' '}
-                و{' '}
-                <a
-                  href={lh('/collaboration-agreement/')}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onNavigate?.('/collaboration-agreement/', e);
-                  }}
-                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
-                >
-                  مقترح عقد التعاون بين الإنفلونسر والوكالة الإعلانية
-                </a>
-                . <span className="text-gold-light font-bold">*</span>
-              </>
-            ) : (
-              <>
-                I agree to the{' '}
-                <a
-                  href={lh('/terms/')}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onNavigate?.('/terms/', e);
-                  }}
-                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
-                >
-                  Terms &amp; Conditions of Membership and Use
-                </a>{' '}
-                and the{' '}
-                <a
-                  href={lh('/collaboration-agreement/')}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onNavigate?.('/collaboration-agreement/', e);
-                  }}
-                  className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
-                >
-                  Collaboration Agreement
-                </a>
-                . <span className="text-gold-light font-bold">*</span>
-              </>
-            )}
-          </span>
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-gold-light/80" aria-hidden="true" />
-        </label>
+        <p className="mt-5 text-xs leading-relaxed text-neutral-300">
+          {t('By joining, you confirm that you are 18 or older (or applying through a parent or guardian) and agree to the ', 'بالانضمام، تؤكد أن عمرك ١٨ عاماً أو أكثر (أو أنك تقدم من خلال ولي الأمر) وتوافق على ')}
+          {legalLink('/terms/', t('Terms & Conditions', 'الشروط والأحكام'))}
+          {t(', the ', ' و')}
+          {legalLink('/collaboration-agreement/', t('Collaboration Agreement', 'مقترح عقد التعاون'))}
+          {t(' and the ', ' و')}
+          {legalLink('/code-of-conduct/', t('Code of Conduct', 'ميثاق الشرف'))}.
+        </p>
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-4">

@@ -6,7 +6,7 @@ import { useLanguage } from '../lib/language';
 const hubStrip = [
   { icon: GraduationCap, en: 'Educational Hub', ar: 'المركز التعليمي', noteEn: 'Training & talent', noteAr: 'تدريب وتنمية مواهب', href: '/educational-hub/' },
   { icon: BookOpen, en: 'Knowledge Hub', ar: 'مركز المعرفة', noteEn: 'Articles, research & books', noteAr: 'مقالات وأبحاث وكتب', href: '/knowledge-hub/' },
-  { icon: MessagesSquare, en: 'Consultation Hub', ar: 'مركز الاستشارات', noteEn: 'Professional guidance', noteAr: 'إرشاد مهني متخصص', href: '/join/#consultation' },
+  { icon: MessagesSquare, en: 'Consultation Hub', ar: 'مركز الاستشارات', noteEn: 'Professional guidance', noteAr: 'إرشاد مهني متخصص', href: '/#contact' },
   { icon: Star, en: 'Stardom Hub', ar: 'مركز النجومية', noteEn: 'Personal brand & visibility', noteAr: 'علامة شخصية وظهور إعلامي', href: '/stardom-hub/' },
   { icon: Users, en: 'Community Hub', ar: 'مركز المجتمع', noteEn: 'Events & networking', noteAr: 'فعاليات وتشبيك مهني', href: '/community-hub/' },
 ];
