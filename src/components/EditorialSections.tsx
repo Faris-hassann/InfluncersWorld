@@ -130,20 +130,17 @@ export function EditorialSections({
       {/* NEWS SECTION */}
       <section id="news" className="bg-white py-20 sm:py-28 border-t border-[#eae4d7]">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-                <Newspaper size={13} />
-                {t('News & Announcements', 'الأخبار والبيانات')}
-              </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
-                {t('Latest Dispatches & Press.', 'أحدث الأخبار والتغطيات الصحفية.')}
+              <h2 className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-4 py-1.5 text-sm font-bold uppercase tracking-widest text-gold-ink">
+                <Newspaper size={15} />
+                {t('Media Center', 'المركز الإعلامي')}
               </h2>
             </div>
             <a
               href={lh('/news/')}
               onClick={(e) => onNavigate('/news/', e)}
-              className="btn-hover self-start inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
+              className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
             >
               {t(`View all news (${editions.news.length})`, `عرض كل الأخبار (${editions.news.length})`)}
               <ArrowRight size={14} />
