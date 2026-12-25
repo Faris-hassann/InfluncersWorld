@@ -53,10 +53,10 @@ const collectionMeta: Record<
     icon: Newspaper,
   },
   podcasts: {
-    badgeEn: 'Podcast · Cairo Business Radio',
-    badgeAr: 'البودكاست · راديو بيزنس القاهرة',
-    titleEn: '#Influencer_Planet Podcast Episodes.',
-    titleAr: 'حلقات بودكاست #كوكب_المؤثرين.',
+    badgeEn: '#Influencer_Planet Podcast · Cairo Business Radio',
+    badgeAr: 'بودكاست #كوكب_المؤثرين · راديو بيزنس القاهرة',
+    titleEn: 'Conversations That Decode the Power of Influence.',
+    titleAr: 'حوارات تكشف أسرار صناعة التأثير',
     subtitleEn:
       'Two seasons hosted by Dr. Germien Amer on Cairo Business Radio unpacking digital credibility, creator ethics, and the creator economy.',
     subtitleAr:

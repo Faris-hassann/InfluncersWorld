@@ -238,10 +238,10 @@ export function EditorialSections({
             <div className="lg:col-span-6">
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-light">
                 <Mic2 size={13} />
-                {t('Podcast · Cairo Business Radio', 'البودكاست · راديو بيزنس القاهرة')}
+                {t('#Influencer_Planet Podcast', 'بودكاست #كوكب_المؤثرين')}
               </p>
               <h2 className="mt-4 font-display text-2xl min-[400px]:text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-                {t('#Influencer_Planet On Air.', 'بودكاست #كوكب_المؤثرين على الهواء.')}
+                {t('Conversations That Decode the Power of Influence.', 'حوارات تكشف أسرار صناعة التأثير')}
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">
                 {t(
