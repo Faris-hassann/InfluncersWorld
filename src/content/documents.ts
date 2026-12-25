@@ -1,5 +1,89 @@
-// Press release for the eighth book. Shown only when the API returns no news.
+// Supplied editorial source copy, extracted from the eight Word documents.
 export const documents = {
+  "profileEn": [
+    "Dr. Germien Amer",
+    "Writer & Media Professional | Corporate Communication Expert | researcher in Digital Media and Influence Communication",
+    "Talent is a divine gift, yet transforming it into meaningful impact requires knowledge, experience, dedication, and a clear vision. Guided by this belief, the professional journey of Dr. Germien Amer has been shaped by a deep conviction that: “Media is a noble profession that enlightens minds and transforms lives”.  She firmly believes in the power of communication to shape public awareness, influence opinion trends, and contribute to the development of societies and human behavior.",
+    "Throughout her career, Dr. Germien Amer has worked under the motto “Nothing is impossible”, prioritizing continuous learning, academic advancement, and the application of cutting-edge strategies in corporate communication, green media, and digital transformation.",
+    "Academic and Educational Background",
+    "Dr. Germien Amer was raised in a distinguished media family. Her father, Hassan Amer, is regarded as one of the Egypt’s pioneers in economic journalism and the founder of the digital economic journalism.  He played a fundamental role in shaping her professional and intellectual identity.",
+    "She holds a Doctor in Mass Communication from Lincolin University, Malaya and Master’s degree in Media and Mass Communication from Liverpool John Moores University (UK) and is a graduate of The American University in Cairo, where she earned a Bachelor’s degree in Journalism, Mass Communication, and Political Science.",
+    "She has also obtained:",
+    "A Diploma in Women’s Leadership from the Afro-Asian Union in Cairo (2020), followed by honorary membership.  She holds a Diploma in Digital Transformation Strategies and Organizational Foundations for Institutional Digital Culture from Guglielmo Marconi University (Italy).",
+    "Professional Memberships",
+    "Member of the General Union of Egyptian Writers (2025) and Member of the Arab Media Professionals Union (2023).",
+    "These memberships reflect her professional and academic contributions to media relations, mass communication, and internal communication, particularly their direct impact on institutional success, human capital efficiency, and maximizing returns on strategic communication efforts.",
+    "Professional Experience",
+    "Amer is currently Head of Corporate Communication at The United Bank (Egypt) and the founder of Influencer-Planet - Media Initiative.",
+    "Her professional experience includes senior roles and collaborations with leading regional and international institutions, such as: Orascom Telecom, Gulf News – United Arab Emirates, Commercial International Bank (CIB), Dream Park and ART Network",
+    "She has also been part of media and communication teams for several development projects in cooperation with USAID and Canadian Aid, affiliated with Egypt’s Ministries of Trade & Industry and Finance.",
+    "Writing and Thought Leadership",
+    "Renowned for her engaging analytical style, she has published influential opinion columns and series, including: Famine’s Scope - Mandatory Path – Essential Precautions and Influencer Planet",
+    "Her writings focus on; Media literacy - Women’s empowerment - Green media and sustainability communication - Artificial intelligence - Cybercrime and digital security - Influence communication and digital power dynamics.",
+    "Books and Publications",
+    "Over four consecutive years, she has authored seven books, all of which were showcased at major regional and international book fairs. Key titles include:",
+    "The Power of Influencer on Social Media in the Digital Revolution (2023) – Arabic & English.",
+    "50 Metaversal Shots (2024), including a Braille edition for people with disabilities in collaboration with Al-Akhbar Braille Foundation.",
+    "Influencer Planet (2025) – Arabic & English.",
+    "Tale of Influencer Planets (2026).",
+    "Cyber-crime’s Theatre (2026).",
+    "Podcasts and Initiatives",
+    "She hosted the #Influencer_Planet Podcast on Cairo Business Radio (CBR) for two consecutive seasons and launched a series of educational blogs under the same name as part of a purpose-driven content initiative aimed at raising public awareness of influencer media dynamics.",
+    "Dr. Germien Amer is also recognized as the first media professional in the region to launch an ethical and professional code of conduct for influencers segmented by age.",
+    "Awards and Recognition",
+    "She has received numerous awards, including:",
+    "“Inspirers of Change” Award – Leaders Platform 2024",
+    "Named among the Top 50 Most Influential Women by The Fifty Forum (2018)",
+    "Recognized as one of 30 Egyptian Success Stories by the Egyptian Women’s Forum (2019)",
+    "For eight consecutive years, she has been selected by Bankers Lounge Academy as one of the leading corporate communication executives in Egypt’s banking sector.",
+    "Additionally, the Corporate Communication Department at The United Bank received the “Best Communication Channels” rating for three consecutive years (2020–2021–2023) by Business News Annual Index—a testament to a sustained professional journey driven by strategic leadership and institutional belief in the power of media."
+  ],
+  "profileAr": [
+    "عن د. جرمين عامر",
+    "د. جرمين عامر كاتبة وإعلامية وباحثة متخصصة في إعلام المؤثرين وصناعة المحتوي والإتصال الجماهيري الرقمي.",
+    "تمتلك أكثر من 25+ عام من الخبرة في مجال الإعلام والاتصالات المؤسسية، تجمع خلالها بين الممارسة المهنية والبحث الأكاديمي وصناعة المحتوى، خصصت لدراسة استراتيجيات التي اعاد بها المؤثرون وصناع المحتوى تشكيل مفاهيم الاتصال الجماهيري والثقة والمعرفة وسلوك الجمهور.",
+    "اسست عام 2024 منصة كوكب المؤثرين   Influencer Planet -  - اول منصة معرفية وإعلامية متخصصة في صناعة التاثير ألّفت خلالها ثمانية كتب، ونشرت العديد من المقالات والأبحاث المتخصصة، وقدمت سلسلة بلوجات عن محتوى رقمي وثقافة المؤثرين، والذكاء الاصطناعي، والأمن السيبراني، ومستقبل صناعة التأثير.",
+    "استطاعت من خلال المنصة إلى بناء منظومة تستند الي المصداقية والمسؤولية الأخلاقية لصناعة التأثير الرقمي، بما يشمل وضع أطر مهنية وأخلاقية للمؤثرين وصناع المحتوى، وحماية الأطفال المؤثرين.",
+    "من دراسة عالم التأثير.. الي توثّق تحوّلاته ومستقبله."
+  ],
+  "missionAr": [
+    "رسالتنا",
+    "نحن علي كوكب المؤثرين،",
+    "نؤمن .. بأن التأثير الحقيقي يقاس بما يتركه من أثر مسئول ومستدام علي الجماهير.",
+    "نسعى .. إلى فهم التحولات التي يشهدها عالم المؤثرين، ونرصد الاتجاهات الجديدة في إتصالات المؤثرين وإقتصاد صُنّاع المحتوى، وتحويل المعرفة والأبحاث إلى رؤى وأفكار يمكن أن يستفيد منها المؤثرون وصُنّاع المحتوى، والمهنيون، والعلامات التجارية، والإعلام، والباحثون، والجمهور.",
+    "نؤمن .. بأن المصداقية والإحتراف والأخلاقيات والمسؤولية هي أسس بناء النفوذ الحقيقي والمستدام.",
+    "نتابع .. كيف يعيد الذكاء الاصطناعي والتكنولوجيا الحديثة والتحول الرقمي تشكيل مستقبل الإتصال والتأثير، وما يرافق ذلك من فرص وتحديات جديدة.",
+    "نسلط .. الضوء على قضايا الأمان الرقمي، والأمن السيبراني، والخصوصية، والمعلومات المضللة، إلى جانب المسؤولية الإجتماعية والأخلاقية التي تقع على عاتق المؤثرين وصُنّاع المحتوى تجاه جماهيرهم.",
+    "نطمع إلي بناء فهم أعمق لعالم التأثير من خلال الجمع بين البحث والممارسة المهنية والإعلام والتكنولوجيا والتجارب الواقعية،",
+    "نستهدف .. المساهمة الفعالة في صناعة بيئة رقمية أكثر وعي ومسؤولية وإنسانية."
+  ],
+  "missionEn": [
+    "Our Mission",
+    "Influence is no longer just about who has the largest number of audiences. It is about who can create meaningful impact.",
+    "At Influencer Planet, we explore, research, and communicate the rapidly evolving world of digital influence , where creators, audiences, platforms, algorithms, technology, and culture intersect.",
+    "Our mission is to move the conversation beyond Who is influential? To How can influence create meaningful, credible, and responsible impact?!",
+    "We seek to understand the changing dynamics of the influencer ecosystem, research emerging trends in influencers communications and the creator economy, and transform knowledge into insights that matter to creators, professionals, brands, media, researchers, and audiences.",
+    "We promote professionalism, credibility, ethics, and responsibility in digital influence, while exploring how artificial intelligence, emerging technologies, and digital transformation are reshaping the future of communication and influence.",
+    "We also raise awareness of the challenges that accompany digital influence, from digital safety, cybersecurity, privacy, and misinformation to the social responsibilities of creators and influencers.",
+    "By connecting research with professional practice, media, technology, and real-world experiences, Influencer Planet aims to build a deeper understanding of the influencer ecosystem and contribute to a more responsible and meaningful digital environment."
+  ],
+  "overviewAr": [
+    "كوكب المؤثرين ..",
+    "اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.",
+    "انطلقت فكرتها في يناير 2023، بهدف تسليط الضوء على ظاهرة اعلام المؤثرين باعتبارها احد ابرز التحولات في منظومة الإعلام والاتصال الجماهيري في العصر الرقمي.",
+    "تسعى المنصة إلى تأسيس مساحة معرفية، ومهنية متخصصة لفهم صناعة التأثير الرقمي، ورصد تطوراتها، وتحليل ابعادها الإعلامية، والاجتماعية، والاقتصادية، والتكنولوجية، من خلال تقديم محتوى إعلامي، وتحليلي، وبحثي يجمع بين المعرفة والابتكار والمسؤولية المهنية.",
+    "وتتناول المنصة مختلف قضايا عالم المؤثرين وصناع المحتوى، بما يشمل استراتيجيات التأثير، واقتصاد صناعة المحتوى، وأخلاقيات المهنة، والذكاء الاصطناعي والمؤثرين الافتراضيين، والأمن السيبراني، والتربية الإعلامية الرقمية، وتأثير المنصات الاجتماعية في تشكيل الوعي والرأي العام.",
+    "كما تعمل منصة كوكب المؤثرين على تعزيز ثقافة المحتوى الهادف، وترسيخ الممارسات المهنية والأخلاقية، وفتح آفاق للحوار والتعاون بين المؤثرين والمؤسسات الإعلامية والأكاديمية والاقتصادية، بما يسهم في تطوير صناعة تأثير أكثر وعيا ومصداقية واستدامة."
+  ],
+  "overviewEn": [
+    "Influencer Planet",
+    "A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry",
+    "Influencer Planet was Founded in January 2023, aiming to explore one of the most significant transformations in modern media and mass communication: the rise of digital influencers as powerful players in shaping awareness, opinions, and public discourse.",
+    "Influencer Planet aims to build a professional and knowledge-driven space for understanding, analyzing, and advancing the digital influence industry through insightful media content, research, analysis, and innovative perspectives.",
+    "The platform covers a wide range of topics related to influencers and content creators, including influence strategies, the creator economy, professional ethics, artificial intelligence and virtual influencers, cybersecurity, digital media literacy, and the growing impact of social media platforms on society and public opinion.",
+    "Beyond content publishing, Influencer Planet seeks to promote meaningful content, encourage responsible and ethical digital practices, and foster dialogue and collaboration among influencers, media professionals, academic institutions, and businesses.",
+    "Through its knowledge-driven approach, the platform aspires to contribute to the development of a more credible, responsible, innovative, and sustainable digital influence industry."
+  ],
   "newsEn": [
     "Germien Amer is to signs her Eighth Book, “Influential Power Creator on Influencer Planet”",
     "The writer and communication expert",
@@ -33,5 +117,41 @@ export const documents = {
     "وتوضح چرمين عامر أن \"كوكب المؤثرين\" لم يعد مجرد عالم إفتراضي، وإنما أصبح منظومة متكاملة ذات أبعاد إقتصادية وإجتماعية وأخلاقية، تتقاطع إستراتيجيا مع التشريعات والممارسات المهنية والتكنولوجية.",
     "فصناعة النفوذ لم تعد مسؤولية المؤثر وحده أو العلامة التجارية، وإنما يقف وراءه منظومة متكاملة من المهن والخبرات والأدوات التي تشارك في بناء الصورة، وإدارة السمعة، وتكوين الثقة، وتحويل التأثير إلى قيمة إقتصادية وإتصالية.",
     "وأوضحت أن الكتاب الجديد يمثل تطور إستراتيجي لمشروع \"كوكب المؤثرين\"، الذي إمتد ليشمل حتي الأن 7 كتب، وأكثر من 100 مقال، و4 أبحاث متخصصة منشورة في إصدارات علمية دولية، وأكثر من 120 تدوينة توعوية علي منصات التواصل الاجتماعي، إلى جانب 5 مبادرات تتضمن المحتوى الهادف، وميثاق شرف مهني وأخلاقي ومجتمعي للمؤثرين."
+  ],
+  "visionEn": [
+    "Our Vision",
+    "To become a leading knowledge and thought-leadership platform for Influencer Communications, shaping more conscious, credible, ethical, and innovative influencers ecosystem.",
+    "Influencer Planet aims to understand and document the evolving world of digital influence, where creators, audiences, brands, institutions, and technology meet, for future responsible contribution in the digital era."
+  ],
+  "visionAr": [
+    "رؤيتنا",
+    "أن نصبح المنصة الرائدة للمعرفة والريادة الفكرية في مجال إعلام المؤثرين والإتصال الجماهيري، بما يساهم في تشكيل منظومة أكثر وعي ومصداقية وأخلاقية وإبتكارية للمؤثرين.",
+    "وذلك من خلال فهم وتوثيق معايير للتأثير الرقمي، عند إلتقاء صُنّاع المحتوى والجمهور والعلامات التجارية والمؤسسات والتكنولوجيا، بما يدعم الإسهامات الرقمية المستقبلية المسئولة."
+  ],
+  "objectivesEn": [
+    "Objectives",
+    "Influencer Planet – Understanding Influence. Empowering Creators. Shaping the Future of Digital Media.",
+    "The Influencer Planet Platform was established to contribute to the development and advancement of Influencer Media as an emerging field that is reshaping the media industry, mass communication, and the digital economy.",
+    "The platform seeks to achieve a set of strategic objectives:",
+    "1. Establishing a Specialized Platform: To monitor, analyze, and document the phenomenon of influencers and the digital influence industry, while providing knowledge-based and research-oriented content that keeps pace with developments in this evolving field.",
+    "2. Advancing Professionalism and Industry Standards: To contribute to enhancing the capabilities of influencers and content creators by developing their media, communication, and technological skills, while promoting professional and ethical responsibility to build a more accountable digital environment.",
+    "3. Promoting Trust and Credibility: To foster a culture of transparency and credibility in digital content, while raising awareness of the risks associated with misinformation, paid advertising, and irresponsible digital practices.",
+    "4. Building Bridges for Communication and Collaboration: To provide a collaborative space connecting influencers with media organizations, businesses, and academic institutions, while creating opportunities for partnerships and joint initiatives.",
+    "5. Supporting the Content Creation Economy: To highlight investment and business opportunities within the influencer economy and strengthen collaboration between content creators and brands.",
+    "6. Anticipating the Future of Digital Media: To monitor and explore the impact of artificial intelligence, virtual influencers, and emerging technologies on the future of media and communication.",
+    "7. Enhancing Digital and Social Awareness: To support meaningful and purposeful content, promote critical thinking and digital media literacy, and empower audiences to engage with digital content and influencers in an informed and responsible manner."
+  ],
+  "objectivesAr": [
+    "أهداف",
+    "منصة كوكب المؤثرين .. نفهم التأثير، ونُمكّن صُنّاع المحتوى، ونُشكّل مستقبل الإعلام الرقمي.",
+    "تأسست منصة كوكب المؤثرين بهدف المساهمة في تأسيس وتطوير مجال إعلام المؤثرين (Influencer Media)، باعتباره أحد المجالات الحديثة التي تعيد تشكيل صناعة الإعلام والاتصال الجماهيري والاقتصاد الرقمي.",
+    "وتسعى المنصة إلى تحقيق مجموعة من الأهداف الاستراتيجية :",
+    "1. تأسيس منصة : متخصصة في رصد وتحليل وتوثيق ظاهرة المؤثرين وصناعة التأثير الرقمي، وتوفير محتوى معرفي، وبحثي يواكب تطورات هذا المجال.",
+    "2. تطوير المهنة والاحترافية: وذلك من خلال المساهمة في رفع كفاءة المؤثرين وصناع المحتوى، وتعزيز مهاراتهم الإعلامية، والاتصالية، والتكنولوجية، وترسيخ مفاهيم المسؤولية المهنية والأخلاقية لبناء بيئة رقمية مسئولة.",
+    "3. تعزيز الثقة والمصداقية: نشر ثقافة الشفافية، والمصداقية في المحتوى الرقمي، والتوعية بمخاطر نشر المعلومات المضللة والإعلانات المدفوعة، والممارسات الرقمية غير المسؤولة.",
+    "4. بناء جسور التواصل والتعاون: توفير مساحة للتواصل بين المؤثرين والمؤسسات الإعلامية والتجارية والأكاديمية، وفتح آفاق للشراكات والمبادرات المشتركة.",
+    "5. دعم اقتصاد صناعة المحتوى: تسليط الضوء على الفرص الاستثمارية والتجارية في مجال اقتصاد المؤثرين، وتعزيز التعاون بين صناع المحتوى والعلامات التجارية.",
+    "6. استشراف مستقبل الإعلام الرقمي: متابعة تأثير الذكاء الاصطناعي والمؤثرين الافتراضيين والتقنيات الناشئة على مستقبل الإعلام والاتصال.",
+    "7. تعزيز الوعي المجتمعي الرقمي: دعم المحتوى الهادف، وتنمية مهارات التفكير النقدي والتربية الإعلامية الرقمية، وتمكين الجمهور من التعامل الواعي مع المحتوى والمؤثرين."
   ]
 } as const;

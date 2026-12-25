@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
-import type { Text } from '../content/text';
 import { localizeHref } from './seo';
 
 export type Language = 'en' | 'ar';
@@ -8,9 +7,8 @@ type LanguageContextValue = {
   language: Language;
   isArabic: boolean;
   setLanguage: (lang: Language) => void;
+  toggleLanguage: () => void;
   t: (en: string, ar: string) => string;
-  /** Picks the active language from a bilingual text object. */
-  tx: (text: Text) => string;
   /** Localizes an internal href for the active language ('/about/' -> '/ar/about/'). */
   lh: (href: string) => string;
 };
@@ -19,8 +17,8 @@ const LanguageContext = createContext<LanguageContextValue>({
   language: 'en',
   isArabic: false,
   setLanguage: () => {},
+  toggleLanguage: () => {},
   t: (en) => en,
-  tx: (text) => text.en,
   lh: (href) => href,
 });
 
@@ -61,8 +59,8 @@ export function LanguageProvider({
         language,
         isArabic: language === 'ar',
         setLanguage,
+        toggleLanguage: () => setLanguage(language === 'en' ? 'ar' : 'en'),
         t,
-        tx: (text) => text[language],
         lh: (href: string) => localizeHref(href, language),
       }}
     >

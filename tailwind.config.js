@@ -4,23 +4,29 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Cairo follows each Latin face, so Arabic letters always use Cairo.
-        sans: ['"Plus Jakarta Sans Variable"', '"Cairo Variable"', 'Tahoma', 'Arial', 'sans-serif'],
-        display: ['Poppins', '"Cairo Variable"', 'Tahoma', 'Arial', 'sans-serif'],
+        display: ['"Poppins"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Poppins"', 'sans-serif'],
         script: ['"Great Vibes"', 'cursive'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        arabic: ['"Cairo"', 'Tahoma', 'Arial', 'sans-serif'],
       },
       colors: {
-        ink: { DEFAULT: '#1a1a1a', soft: '#5c564e' },
-        // `ink` is the only gold dark enough for small text on white.
-        gold: { light: '#e8b948', DEFAULT: '#d49a2a', dark: '#9e6b14', ink: '#8a5c12', pale: '#faf6eb' },
-        mist: '#faf9f6',
-        line: '#e5decb',
+        charcoal: '#1A1A1A',
+        ink: '#1A1A1A',
+        gold: {
+          light: '#E8B948',
+          DEFAULT: '#D49A2A',
+          dark: '#9E6B14',
+          ink: '#8A5C12',
+        },
+        mist: '#FAF9F6',
       },
       boxShadow: {
-        card: '0 4px 24px -4px rgba(26, 26, 26, 0.06)',
-        gold: '0 12px 40px -10px rgba(212, 154, 42, 0.45)',
+        glass: '0 8px 32px rgba(26, 26, 26, 0.12)',
+        'gold-glow': '0 12px 40px -10px rgba(212, 154, 42, 0.45)',
+        bento: '0 4px 24px -4px rgba(26, 26, 26, 0.06)',
+        'os-window': '0 24px 70px -12px rgba(26, 26, 26, 0.28)',
       },
-      maxWidth: { page: '1240px', prose: '68ch' },
     },
   },
   plugins: [],

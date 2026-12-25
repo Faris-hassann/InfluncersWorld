@@ -1,4 +1,8 @@
-export type SubBlock = {
+import type { MouseEvent } from 'react';
+import { ArrowLeft, ArrowRight, CheckSquare, FileText, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../lib/language';
+
+type SubBlock = {
   headingEn?: string;
   headingAr?: string;
   introEn?: string;
@@ -9,7 +13,7 @@ export type SubBlock = {
   outroAr?: readonly string[];
 };
 
-export type TermsSection = {
+type TermsSection = {
   id: string;
   titleEn: string;
   titleAr: string;
@@ -26,7 +30,7 @@ export type TermsSection = {
   closingAr?: readonly string[];
 };
 
-export const termsSections: readonly TermsSection[] = [
+const termsSections: readonly TermsSection[] = [
   {
     id: 'section-1',
     titleEn: 'Section One: Influencer and Content Creator Membership Requirements',
@@ -55,8 +59,8 @@ export const termsSections: readonly TermsSection[] = [
       {
         headingEn: '2. Profile Submission',
         headingAr: '2. تقديم الملف التعريفي',
-        introEn: 'After applying, applicants may be asked to complete a professional profile containing:',
-        introAr: 'قد يُطلب من المتقدم بعد إرسال الطلب استكمال ملف تعريفي مهني يتضمن:',
+        introEn: 'Applicants must submit a professional profile containing:',
+        introAr: 'يلتزم المتقدم بتقديم ملف تعريفي مهني يتضمن:',
         bulletsEn: [
           'Full legal name and public or professional name, if applicable.',
           'A suitable personal or professional photograph.',
@@ -64,6 +68,7 @@ export const termsSections: readonly TermsSection[] = [
           'Links to social media accounts.',
           'Current follower numbers and available engagement metrics.',
           'Main content categories and areas of interest.',
+          'A personal introduction video lasting between 60 and 90 seconds.',
         ],
         bulletsAr: [
           'الاسم الحقيقي والاسم المستخدم إعلامياً، إن وجد.',
@@ -72,11 +77,36 @@ export const termsSections: readonly TermsSection[] = [
           'روابط حساباته على منصات التواصل الاجتماعي.',
           'عدد المتابعين ومؤشرات التفاعل المتاحة وقت التسجيل.',
           'المجالات والموضوعات التي يتناولها المحتوى.',
+          'فيديو تعريفي شخصي تتراوح مدته بين 60 و90 ثانية.',
         ],
       },
       {
-        headingEn: '3. Verification',
-        headingAr: '3. التحقق من البيانات',
+        headingEn: '3. Personal Introduction Video',
+        headingAr: '3. الفيديو التعريفي الشخصي',
+        introEn: 'The introduction video is an essential part of the membership application and should present:',
+        introAr: 'يُعد الفيديو التعريفي جزءاً أساسياً من طلب الانضمام، ويجب أن يوضح:',
+        bulletsEn: [
+          'The applicant’s identity and personality.',
+          'Their specialization and type of content.',
+          'The message, purpose, or value they aim to deliver to their audience.',
+          'Their reasons for joining Influencer Planet.',
+        ],
+        bulletsAr: [
+          'هوية المؤثر وشخصيته.',
+          'مجال تخصصه وطبيعة المحتوى الذي يقدمه.',
+          'الرسالة أو القيمة التي يسعى إلى تقديمها لجمهوره.',
+          'أسباب رغبته في الانضمام إلى كوكب المؤثرين.',
+        ],
+        outroEn: [
+          'The video must be original, authentic, and representative of the applicant’s real identity. It must not contain materials that infringe intellectual property rights or the rights of others.',
+        ],
+        outroAr: [
+          'ويشترط أن يكون الفيديو أصلياً، وأن يعكس شخصية المتقدم الحقيقية، وألا يتضمن مواد منتهكة لحقوق الملكية الفكرية أو حقوق الآخرين.',
+        ],
+      },
+      {
+        headingEn: '4. Verification',
+        headingAr: '4. التحقق من البيانات',
         outroEn: [
           'Influencer Planet reserves the right to review submitted information, social media accounts, links, and engagement metrics, and to request additional documentation or information when necessary.',
           'Submitting an application does not automatically guarantee membership approval.',
@@ -89,8 +119,8 @@ export const termsSections: readonly TermsSection[] = [
         ],
       },
       {
-        headingEn: '4. Influencer Classification',
-        headingAr: '4. تصنيف المؤثرين',
+        headingEn: '5. Influencer Classification',
+        headingAr: '5. تصنيف المؤثرين',
         introEn: 'Influencer Planet may classify members according to various criteria, including:',
         introAr: 'يجوز للمنصة تصنيف المؤثرين وفقاً لمجموعة من المعايير، تشمل:',
         bulletsEn: [
@@ -113,7 +143,7 @@ export const termsSections: readonly TermsSection[] = [
         ],
         outroEn: [
           'Classification aims to facilitate influencer discovery and connect members with relevant professional and commercial opportunities. It does not guarantee content quality, campaign success, or an absolute ranking of professional value.',
-          'Influencer Planet does not impose a mandatory minimum follower count for membership acceptance. The platform welcomes influencers at all levels, including Nano, Micro, Macro, and Mega influencers.',
+          'Influencer Planet does not impose a mandatory minimum follower count for membership acceptance. The platform welcomes influencer at all levels, including Nano, Micro, Macro, and Mega Influencer.',
         ],
         outroAr: [
           'ويهدف التصنيف إلى تسهيل اكتشاف المؤثرين وربطهم بالفرص المهنية والتجارية المناسبة، ولا يعني التصنيف ضماناً لجودة المحتوى أو نجاح الحملات الإعلانية أو ترتيباً مطلقاً للقيمة المهنية للمؤثر.',
@@ -171,7 +201,7 @@ export const termsSections: readonly TermsSection[] = [
         bulletsEn: [
           'Not use third-party photographs, videos, music, text, or other copyrighted materials without appropriate authorization or legal grounds.',
           'Respect the rights of authors, creators, and trademark owners.',
-          'Not impersonate other influencers or use their identities without appropriate consent.',
+          'Not impersonate other influencer or use their identities without appropriate consent.',
           'Avoid copying or republishing content in ways that infringe the original owner’s rights.',
           'Obtain necessary permissions when using protected content, images, or voices.',
         ],
@@ -208,7 +238,7 @@ export const termsSections: readonly TermsSection[] = [
           'Not use AI to impersonate real individuals or reproduce their voices or images without appropriate consent or legal authorization.',
           'Not create or distribute misleading content attributing fabricated statements or positions to real individuals.',
           'Respect image rights, voice rights, and digital identity rights.',
-          'Clearly identify virtual personalities and AI-generated influencers where appropriate.',
+          'Clearly identify virtual personalities and AI-generated influencer where appropriate.',
           'Disclose the use of AI when such disclosure is material to the audience’s understanding of the content or the identity of its presenter.',
         ],
         bulletsAr: [
@@ -243,7 +273,7 @@ export const termsSections: readonly TermsSection[] = [
     id: 'section-3',
     titleEn: 'Section Three: Brand and Business Membership and Usage Rules',
     titleAr: 'القسم الثالث: شروط وقواعد انضمام العلامات التجارية والمؤسسات',
-    introEn: 'Influencer Planet provides a professional environment for responsible collaboration between influencers, content creators, brands, and institutions.',
+    introEn: 'Influencer Planet provides a professional environment for responsible collaboration between influencer, content creators, brands, and institutions.',
     introAr: 'كوكب المؤثرين مساحة للتواصل والتعاون المهني المسؤول بين المؤثرين وصناع المحتوى والعلامات التجارية والمؤسسات.',
     blocks: [
       {
@@ -372,10 +402,10 @@ export const termsSections: readonly TermsSection[] = [
         headingAr: '3. حقوق العلامات التجارية والمؤسسات',
         bulletsEn: [
           'Create a business profile in accordance with platform requirements.',
-          'Search for influencers and content creators using available classifications.',
+          'Search for influencer and content creators using available classifications.',
           'Submit collaboration and campaign requests.',
           'Access publicly displayed professional profile information.',
-          'Request contact with influencers through the platform’s available communication mechanisms.',
+          'Request contact with influencer through the platform’s available communication mechanisms.',
         ],
         bulletsAr: [
           'إنشاء ملف تعريفي وفقاً لشروط المنصة.',
@@ -415,7 +445,7 @@ export const termsSections: readonly TermsSection[] = [
         introAr: 'تتم مراجعة طلبات الانضمام وفقاً لآلية تنظيمية تتضمن:',
         bulletsEn: [
           '1. Receiving the application and required information.',
-          '2. Reviewing the professional profile.',
+          '2. Reviewing the professional profile and introduction video.',
           '3. Verifying submitted social media accounts and links.',
           '4. Assessing content compatibility with the platform’s Code of Conduct.',
           '5. Requesting additional information when necessary.',
@@ -423,7 +453,7 @@ export const termsSections: readonly TermsSection[] = [
         ],
         bulletsAr: [
           '1. استلام طلب التسجيل والبيانات المطلوبة.',
-          '2. مراجعة الملف التعريفي.',
+          '2. مراجعة الملف التعريفي والفيديو التعريفي.',
           '3. التحقق من الروابط والحسابات المقدمة.',
           '4. مراجعة طبيعة المحتوى ومدى توافقه مع ميثاق المنصة.',
           '5. طلب معلومات إضافية عند الحاجة.',
@@ -509,21 +539,21 @@ export const termsSections: readonly TermsSection[] = [
           'Identifying the data collected and the purposes for which it is used.',
           'Collecting only the data necessary for the stated purposes.',
           'Not sharing personal data with third parties except where legally justified and with the necessary permissions.',
-          'Establishing access controls for member profiles.',
+          'Establishing access controls for member profiles and introduction videos.',
           'Providing mechanisms to request data corrections or deletion in accordance with applicable law.',
           'Clarifying data retention periods and security procedures.',
           'Implementing appropriate technical and organizational safeguards.',
-          'Not using members’ photographs in promotional campaigns without appropriate consent.',
+          'Not using members’ introduction videos or photographs in promotional campaigns without appropriate consent.',
         ],
         bulletsAr: [
           'تحديد البيانات التي يتم جمعها وأغراض استخدامها.',
           'جمع البيانات اللازمة فقط للأغراض المعلنة.',
           'عدم مشاركة البيانات الشخصية مع أطراف خارجية إلا وفقاً للأساس القانوني والموافقات اللازمة.',
-          'تحديد صلاحيات الوصول إلى بيانات الأعضاء.',
+          'تحديد صلاحيات الوصول إلى بيانات الأعضاء والفيديوهات التعريفية.',
           'إتاحة آلية لتصحيح البيانات أو طلب حذفها وفقاً للقانون.',
           'توضيح مدة الاحتفاظ بالبيانات وآلية تأمينها.',
           'اتخاذ التدابير الفنية والتنظيمية المناسبة لحماية البيانات.',
-          'عدم استخدام صور الأعضاء في حملات دعائية للمنصة دون موافقة مناسبة.',
+          'عدم استخدام الفيديوهات التعريفية أو صور الأعضاء في حملات دعائية للمنصة دون موافقة مناسبة.',
         ],
         outroEn: ['Personal data processing is governed by the platform’s separate Privacy Policy and applicable laws.'],
         outroAr: ['وتخضع معالجة البيانات الشخصية لسياسة الخصوصية المستقلة للمنصة والقوانين واجبة التطبيق.'],
@@ -554,7 +584,7 @@ export const termsSections: readonly TermsSection[] = [
           'Influencer retain ownership of their original content unless a separate agreement provides otherwise.',
           'Membership does not transfer ownership of influencer content to the platform.',
           'The platform may not reuse member content for promotional or commercial purposes beyond the authorized scope without appropriate consent.',
-          'Membership does not grant influencers the right to officially represent Influencer Planet without written authorization.',
+          'Membership does not grant influencer the right to officially represent Influencer Planet without written authorization.',
         ],
         bulletsAr: [
           'يحتفظ المؤثر بحقوق الملكية الفكرية لمحتواه الأصلي، ما لم يوجد اتفاق مستقل ينص على خلاف ذلك.',
@@ -569,7 +599,7 @@ export const termsSections: readonly TermsSection[] = [
     id: 'section-9',
     titleEn: 'Section Nine: Membership Fees and Subscription Policy',
     titleAr: 'القسم التاسع: الرسوم والاشتراكات',
-    introEn: 'Influencer Planet aims to provide a flexible membership model that encourages participation from influencers at all levels. The following model is proposed for the initial launch phase:',
+    introEn: 'Influencer Planet aims to provide a flexible membership model that encourages participation from influencer at all levels. The following model is proposed for the initial launch phase:',
     introAr: 'تسعى كوكب المؤثرين إلى توفير نموذج عضوية مرن يدعم مشاركة المؤثرين بمختلف مستوياتهم. ويُقترح في مرحلة الإطلاق اعتماد النموذج التالي:',
     blocks: [],
     table: {
@@ -603,7 +633,7 @@ export const termsSections: readonly TermsSection[] = [
     titleAr: 'القسم العاشر: حدود مسؤولية المنصة',
     blocks: [
       {
-        introEn: 'Influencer Planet operates as a platform designed to showcase influencers and content creators and facilitate professional communication and collaboration, within the scope of services expressly provided by the platform. Accordingly:',
+        introEn: 'Influencer Planet operates as a platform designed to showcase influencer and content creators and facilitate professional communication and collaboration, within the scope of services expressly provided by the platform. Accordingly:',
         introAr: 'تعمل كوكب المؤثرين كمنصة للتعريف بالمؤثرين وصناع المحتوى وتيسير فرص التواصل والتعاون المهني، وذلك في حدود الخدمات التي تعلن المنصة عن تقديمها. وبناءً عليه:',
         bulletsEn: [
           'The platform does not guarantee marketing results, sales, or specific engagement rates.',
@@ -681,3 +711,317 @@ export const termsSections: readonly TermsSection[] = [
     ],
   },
 ];
+
+export function TermsPage({
+  onNavigate,
+}: {
+  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const { isArabic, t, lh } = useLanguage();
+
+  return (
+    <div className="bg-white">
+      {/* Hero-Matched Dark-to-White Atmospheric Canvas */}
+      <section className="relative -mt-20 overflow-hidden bg-white">
+        <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20">
+          <div
+            aria-hidden="true"
+            className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-40"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[640px] opacity-25 mix-blend-screen"
+            style={{
+              backgroundImage: "url('/assets/editorial-planet.webp')",
+              backgroundPosition: 'center 70%',
+              backgroundSize: 'cover',
+              maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',
+              WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',
+            }}
+          />
+
+          <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
+            <div className="hidden lg:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
+                <span>{t('Governance', 'الحوكمة')}</span>
+                <FileText size={14} />
+              </div>
+              <p className="mt-2 font-display text-3xl font-bold tracking-tight">
+                {t('12 Sections', '١٢ قسماً')}
+              </p>
+              <p className="mt-1 text-xs text-neutral-300">
+                {t('Membership, ethics & rights', 'العضوية والأخلاقيات والحقوق')}
+              </p>
+            </div>
+
+            <div className="hidden lg:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
+                <span>{t('Core Principle', 'المبدأ الأساسي')}</span>
+                <ShieldCheck size={14} />
+              </div>
+              <p className="mt-2 font-display text-2xl font-bold tracking-tight">
+                {t('Responsibility', 'المسؤولية')}
+              </p>
+              <p className="mt-1 text-xs text-neutral-300">
+                {t('Influence is not just fame', 'التأثير مسؤولية وليس مجرد شهرة')}
+              </p>
+            </div>
+
+            <div className="pointer-events-auto relative z-10 mx-auto max-w-[860px] text-center">
+              <a
+                href={lh('/')}
+                onClick={(e) => onNavigate('/', e)}
+                className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
+              >
+                <ArrowLeft size={13} />
+                {t('Back to Home', 'العودة للرئيسية')}
+              </a>
+
+              <h1 className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:leading-[1.06]">
+                {t('Terms & Conditions of Membership and Use', 'شروط وقواعد الانضمام والاستخدام')}
+              </h1>
+
+              <p className="mx-auto mt-5 max-w-[58ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
+                {t(
+                  'Influence Is a Responsibility, Not Just Fame!',
+                  'التأثير مسؤولية.. وليس مجرد شهرة!'
+                )}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={lh('/#join')}
+                  onClick={(e) => onNavigate('/#join', e)}
+                  className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
+                >
+                  <span>{t('Join Influencer Hub', 'انضم إلى Influencer Hub')}</span>
+                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+                <a
+                  href={lh('/code-of-conduct/')}
+                  onClick={(e) => onNavigate('/code-of-conduct/', e)}
+                  className="btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
+                >
+                  {t('Code of Conduct', 'ميثاق الشرف')}
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[140px]"
+            style={{
+              backgroundImage: 'linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%)',
+            }}
+          />
+        </div>
+      </section>
+
+      {/* Welcome & Overview */}
+      <section className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6">
+        <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-[#faf9f6] p-8 sm:p-12 shadow-bento">
+          <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-45" />
+          <div className="relative space-y-4 text-base leading-relaxed text-neutral-700">
+            <h2 className="font-display text-2xl font-semibold text-charcoal">
+              {t('Welcome to Influencer Planet.', 'مرحباً بك في كوكب المؤثرين.')}
+            </h2>
+            <p>
+              {t(
+                'Joining Influencer Planet is more than simply creating a new account. It means becoming part of a professional community committed to responsible influence, meaningful content, credibility, audience respect, and strengthening professional connections between influencer, content creators, brands, and institutions.',
+                'الانضمام إلى كوكب المؤثرين ليس مجرد تسجيل حساب جديد، بل هو انضمام إلى مجتمع مهني متخصص يؤمن بالتأثير المسؤول، والمحتوى الهادف، والمصداقية، واحترام الجمهور، وتعزيز التواصل المهني بين المؤثرين وصناع المحتوى والعلامات التجارية والمؤسسات.'
+              )}
+            </p>
+            <p>
+              {t(
+                'This document establishes the membership requirements and platform usage rules, defining the rights and responsibilities of all parties to protect the credibility, integrity, and sustainability of the Influencer Planet community.',
+                'تهدف هذه الوثيقة إلى تنظيم شروط العضوية وقواعد استخدام المنصة، وتحديد حقوق والتزامات جميع الأطراف، بما يحافظ على مصداقية مجتمع كوكب المؤثرين واستدامته.'
+              )}
+            </p>
+            <div className="pt-2 grid gap-3 sm:grid-cols-3">
+              {[
+                {
+                  en: '1. Influencer & Creator Membership Requirements',
+                  ar: '1. شروط انضمام المؤثرين وصناع المحتوى',
+                },
+                {
+                  en: '2. Professional & Ethical Code of Conduct',
+                  ar: '2. ميثاق السلوك المهني والأخلاقي',
+                },
+                {
+                  en: '3. Brand & Business Membership Rules',
+                  ar: '3. شروط استخدام العلامات التجارية والمؤسسات للمنصة',
+                },
+              ].map((part) => (
+                <div
+                  key={part.en}
+                  className="rounded-2xl border border-[#eae4d7] bg-white p-4 text-xs font-semibold text-charcoal"
+                >
+                  {t(part.en, part.ar)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12 Sections */}
+      <section className="mx-auto max-w-[1240px] px-4 pt-4 pb-12 sm:px-6 space-y-8">
+        {termsSections.map((section) => (
+          <article
+            key={section.id}
+            className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-white p-8 sm:p-10 shadow-bento"
+          >
+            <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-25" />
+            <div className="relative">
+              <h2 className="font-display text-2xl font-semibold text-charcoal">
+                {t(section.titleEn, section.titleAr)}
+              </h2>
+              {(section.introEn || section.introAr) && (
+                <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+                  {t(section.introEn ?? '', section.introAr ?? '')}
+                </p>
+              )}
+
+              <div className="mt-6 space-y-6">
+                {section.blocks.map((block, bIdx) => (
+                  <div
+                    key={bIdx}
+                    className="rounded-2xl border border-[#eae4d7] bg-[#faf9f6] p-5 sm:p-6"
+                  >
+                    {(block.headingEn || block.headingAr) && (
+                      <h3 className="font-display text-lg font-semibold text-charcoal">
+                        {t(block.headingEn ?? '', block.headingAr ?? '')}
+                      </h3>
+                    )}
+                    {(block.introEn || block.introAr) && (
+                      <p className="mt-2 text-sm text-neutral-700">
+                        {t(block.introEn ?? '', block.introAr ?? '')}
+                      </p>
+                    )}
+                    {(block.bulletsEn || block.bulletsAr) && (
+                      <ul className="mt-3 space-y-1.5 ps-5 list-disc text-sm leading-relaxed text-neutral-700">
+                        {(isArabic ? block.bulletsAr ?? [] : block.bulletsEn ?? []).map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+                    {(block.outroEn || block.outroAr) && (
+                      <div className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-700">
+                        {(isArabic ? block.outroAr ?? [] : block.outroEn ?? []).map((p, idx) => (
+                          <p key={idx}>{p}</p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {section.table && (
+                <div className="mt-6 overflow-x-auto rounded-2xl border border-[#eae4d7]">
+                  <table className="w-full text-start text-sm">
+                    <thead className="bg-charcoal text-white">
+                      <tr>
+                        <th className="px-4 py-3 font-semibold text-start">
+                          {t(section.table.headersEn[0], section.table.headersAr[0])}
+                        </th>
+                        <th className="px-4 py-3 font-semibold text-start">
+                          {t(section.table.headersEn[1], section.table.headersAr[1])}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#eae4d7] bg-[#faf9f6]">
+                      {(isArabic ? section.table.rowsAr : section.table.rowsEn).map((row, rIdx) => (
+                        <tr key={rIdx}>
+                          <td className="px-4 py-3 font-medium text-charcoal">{row[0]}</td>
+                          <td className="px-4 py-3 text-neutral-700">{row[1]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {(section.closingEn || section.closingAr) && (
+                <div className="mt-5 space-y-2 text-sm leading-relaxed text-neutral-700">
+                  {(isArabic ? section.closingAr ?? [] : section.closingEn ?? []).map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {/* Membership Declaration & Commitment */}
+      <section className="mx-auto max-w-[1240px] px-4 pt-4 pb-20 sm:px-6 space-y-8">
+        <div className="rounded-[32px] border border-[#eae4d7] bg-[#faf6eb] p-8 sm:p-10 shadow-bento">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-charcoal text-gold-light">
+              <CheckSquare size={18} />
+            </span>
+            <h2 className="font-display text-2xl font-semibold text-charcoal">
+              {t('Membership Declaration and Electronic Consent', 'إقرار الموافقة على شروط الاشتراك والاستخدام')}
+            </h2>
+          </div>
+          <div className="mt-4 space-y-2 text-sm leading-relaxed text-neutral-700">
+            <p>
+              {t(
+                'I confirm that I have read and understood Influencer Planet’s Membership and Usage Terms and agree to comply with them and with the platform’s Professional and Ethical Code of Conduct.',
+                'أقر بأنني اطلعت على شروط وقواعد الانضمام إلى كوكب المؤثرين، وأوافق على الالتزام بها وبميثاق السلوك المهني والأخلاقي، وأتعهد بصحة البيانات والمعلومات التي أقدمها.'
+              )}
+            </p>
+            <p>
+              {t(
+                'I undertake that all information and details I provide are accurate and truthful. I acknowledge that membership does not constitute professional accreditation, a guarantee of commercial or marketing results, or authorization to officially represent Influencer Planet without written permission.',
+                'وأقر بأن قبولي عضواً في المنصة لا يمثل شهادة اعتماد مهني أو ضماناً لنتائج تجارية أو تسويقية، ولا يمنحني حق تمثيل المنصة دون تفويض رسمي.'
+              )}
+            </p>
+          </div>
+          <ul className="mt-5 space-y-2 text-sm font-medium text-charcoal">
+            <li>
+              ☐{' '}
+              {t(
+                'I agree to the Membership and Usage Terms & Conditions.',
+                'أوافق على شروط وقواعد الاشتراك والاستخدام.'
+              )}
+            </li>
+            <li>
+              ☐{' '}
+              {t(
+                'I agree to comply with the Professional and Ethical Code of Conduct.',
+                'أتعهد بالالتزام بميثاق السلوك المهني والأخلاقي.'
+              )}
+            </li>
+            <li>
+              ☐{' '}
+              {t(
+                'I acknowledge the Privacy Policy and consent to the processing of my personal data for the purposes described therein.',
+                'أقر بالاطلاع على سياسة الخصوصية والموافقة على معالجة بياناتي للأغراض الموضحة بها.'
+              )}
+            </li>
+          </ul>
+        </div>
+
+        <div className="rounded-[32px] bg-charcoal p-8 sm:p-12 text-center text-white shadow-bento">
+          <p className="text-xs font-bold uppercase tracking-widest text-gold-light">
+            {t('The Influencer Planet Commitment', 'رسالة كوكب المؤثرين')}
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-semibold sm:text-4xl">
+            {t('Influence Is a Responsibility, Not Just Fame!', 'التأثير مسؤولية.. وليس مجرد شهرة!')}
+          </h2>
+          <p className="mx-auto mt-4 max-w-[62ch] text-sm leading-relaxed text-neutral-300 sm:text-base">
+            {t(
+              'At Influencer Planet, we believe that the power of influence is measured not merely by the number of followers, but by credibility, content quality, the value of the message, and the positive impact we create in society. Together, we create a more conscious, credible, and responsible influence.',
+              'نؤمن في كوكب المؤثرين بأن قوة التأثير لا تُقاس فقط بعدد المتابعين، وإنما بمدى المصداقية، وجودة المحتوى، وقيمة الرسالة، والأثر الذي نتركه في المجتمع. معاً.. نصنع تأثيراً أكثر وعياً ومصداقية ومسؤولية.'
+            )}
+          </p>
+          <p className="mt-4 font-display text-base font-semibold text-gold-light">
+            {t('Welcome to Influencer Planet.', 'مرحباً بك في كوكب المؤثرين.')}
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

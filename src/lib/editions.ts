@@ -1,10 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   api,
   htmlToPlainText,
   type Article,
   type ArticleCategory,
   type Award,
+  type Book,
   type News,
   type Podcast,
 } from './api';
@@ -23,8 +24,6 @@ export type ReadingItem = {
   images?: string[];
   date?: string;
   video?: string | null;
-  /** Podcast episodes: the page where the episode can be played. */
-  listen?: string;
   category?: string | null;
   categoryAr?: string | null;
   topicId?: ArticleTopicId;
@@ -58,6 +57,33 @@ export const fallbackNewsAnnouncement: ReadingItem = {
   date: '2026-10-06',
   kind: 'News',
 };
+
+export const fallbackPodcasts: ReadingItem[] = [
+  {
+    title: 'The #Influencer_Planet Podcast — Seasons 1 & 2',
+    titleAr: 'بودكاست كوكب المؤثرين — الموسمان الأول والثاني',
+    description:
+      'Hosted by Dr. Germien Amer across two seasons on Cairo Business Radio (CBR), examining how influence is built and monetised, digital credibility, creator ethics, and the future of the creator economy.',
+    descriptionAr:
+      'قدمت د. جرمين عامر موسمين متتاليين على راديو بيزنس القاهرة (CBR)، تناول فيهما صناعة التأثير واقتصاد صناع المحتوى والمصداقية الرقمية وأخلاقيات المؤثرين.',
+    image: '/assets/germien-amer-book-signing.webp',
+    date: '2025-11-01',
+    kind: 'Podcast',
+    video: 'https://www.youtube.com/@GermienAmer',
+  },
+  {
+    title: 'Who Protects the Child Influencer?',
+    titleAr: 'من يحمي الطفل المؤثر؟',
+    description:
+      'A signature conversation exploring privacy, informed consent, financial rights, and digital working conditions for children whose lives become public content.',
+    descriptionAr:
+      'حلقة خاصة تتناول الخصوصية والموافقة المستنيرة والحقوق المالية وحماية الأطفال المؤثرين في الفضاء الرقمي.',
+    image: '/assets/germien-amer-portrait.webp',
+    date: '2025-09-15',
+    kind: 'Podcast',
+    video: 'https://www.cairobusinessradio.com/',
+  },
+];
 
 export const fallbackEvents: ReadingItem[] = [
   {
@@ -96,18 +122,12 @@ export const fallbackRecognition: ReadingItem = {
   kind: 'Recognition',
 };
 
-const formatDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const ARABIC_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 
-export const arabicDigits = (value: number | string) => String(value).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
-
-/** Arabic dates are built by hand so the server and every browser render the same text. */
-export function dateLabel(date: string | undefined, language: 'en' | 'ar'): string {
+export function dateLabel(date?: string): string {
   if (!date) return '';
   const value = new Date(date);
-  if (Number.isNaN(value.getTime())) return '';
-  if (language === 'en') return formatDate.format(value);
-  return `${arabicDigits(value.getUTCDate())} ${ARABIC_MONTHS[value.getUTCMonth()]} ${arabicDigits(value.getUTCFullYear())}`;
+  return Number.isNaN(value.getTime()) ? '' : formatDate.format(value);
 }
 
 export function textParagraphs(description: string): string[] {
@@ -127,7 +147,7 @@ export function videoUrl(value?: string | null): string | null {
   }
 }
 
-function toItem(record: News | Podcast, kind: string, listen?: string): ReadingItem {
+function toItem(record: News | Podcast | Book, kind: string): ReadingItem {
   const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = record;
   return {
     id,
@@ -138,28 +158,9 @@ function toItem(record: News | Podcast, kind: string, listen?: string): ReadingI
     image: imageUrl,
     date: publishedOn,
     video: youtubeUrl,
-    listen,
     kind,
     href: kind === 'News' || kind === 'Event' ? detailPath('news', id, title) : undefined,
   };
-}
-
-/**
- * The dashboard only takes YouTube links in the video field, so an episode's player link
- * is a paragraph of its description. Here it becomes the "Listen" button instead.
- */
-const LISTEN_PARAGRAPH = /<p[^>]*><a[^>]*href="(https:\/\/pod\.co\/[^"]+)"[^>]*>[^<]*<\/a><\/p>/;
-
-function toEpisode(record: Podcast): ReadingItem {
-  return toItem(
-    {
-      ...record,
-      description: record.description.replace(LISTEN_PARAGRAPH, ''),
-      descriptionAr: record.descriptionAr?.replace(LISTEN_PARAGRAPH, ''),
-    },
-    'Podcast',
-    record.description.match(LISTEN_PARAGRAPH)?.[1]
-  );
 }
 
 function toArticle(record: Article): ReadingItem {
@@ -216,20 +217,21 @@ export function useEditions() {
       categories: snapshot?.categories ?? ([] as ArticleCategory[]),
       podcasts: [] as Podcast[],
       awards: [] as Award[],
+      books: [] as Book[],
       loading: !snapshot,
-      podcastsLoading: true,
     };
   });
 
   useEffect(() => {
     let active = true;
     const load = async () => {
-      const [news, articles, categories, podcasts, awards] = await Promise.all([
+      const [news, articles, categories, podcasts, awards, books] = await Promise.all([
         api.getNews(),
         api.getArticles(),
         api.getCategories(),
         api.getPodcasts(),
         api.getAwards(),
+        api.getBooks(),
       ]);
       if (active) {
         // Keep the prerendered snapshot if the live request fails (fetchCollection returns []).
@@ -239,8 +241,8 @@ export function useEditions() {
           categories: categories.length ? categories : prev.categories,
           podcasts,
           awards,
+          books,
           loading: false,
-          podcastsLoading: false,
         }));
       }
     };
@@ -264,28 +266,20 @@ export function useEditions() {
 
   return {
     loading: state.loading,
-    podcastsLoading: state.podcastsLoading,
+    rawArticles: state.articles,
+    categories: state.categories,
     books: staticBookItems,
+    dbBooks: state.books.length ? state.books.map((b) => toItem(b, 'Book')) : staticBookItems,
     news: newsItems,
     articles: state.articles.map(toArticle),
-    podcast: state.podcasts
-      .map(toEpisode)
-      // Two episodes share a day, so the later record comes first.
-      .sort((a, b) => b.date!.slice(0, 10).localeCompare(a.date!.slice(0, 10)) || b.id! - a.id!),
+    podcast: state.podcasts.length
+      ? state.podcasts.map((record) => toItem(record, 'Podcast'))
+      : fallbackPodcasts,
     awards: state.awards.length
       ? state.awards.map(toAward)
       : [fallbackRecognition],
-    events: [...fallbackEvents, ...eventCoverageFromNews].sort((a, b) => Date.parse(b.date!) - Date.parse(a.date!)),
+    events: [...fallbackEvents, ...eventCoverageFromNews],
   };
 }
 
 export type Editions = ReturnType<typeof useEditions>;
-
-/** Loaded once in App and shared with every page. */
-export const EditionsContext = createContext<Editions | null>(null);
-
-export function useLibrary(): Editions {
-  const editions = useContext(EditionsContext);
-  if (!editions) throw new Error('useLibrary must be used inside EditionsContext');
-  return editions;
-}
