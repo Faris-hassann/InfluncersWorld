@@ -183,7 +183,21 @@ async function submitInquiry(
   }
 }
 
+async function subscribe(email: string, language: 'en' | 'ar'): Promise<{ ok: boolean }> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/subscribers`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ email, language }),
+    });
+    return { ok: res.ok };
+  } catch {
+    return { ok: false };
+  }
+}
+
 export const api = {
+  subscribe,
   getBooks: () => fetchCollection<Book>('books', { sortBy: 'publishedOn', order: 'desc' }),
   getNews: () => fetchCollection<News>('news', { sortBy: 'publishedOn', order: 'desc' }),
   getArticles: (categoryId?: number) =>

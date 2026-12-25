@@ -8,6 +8,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
+import { founder } from '../content/founder';
 import { useLanguage } from '../lib/language';
 
 const studioBriefs = [
@@ -312,8 +313,9 @@ export function AboutBento({
                 <Sparkles size={11} /> {t('Founder Page', 'صفحة المؤسسة')}
               </span>
               <h3 className="mt-2 font-display text-xl font-bold">
-                {t('Dr. Germien Amer', 'د. جرمين عامر')}
+                {t(founder.name.en, founder.name.ar)}
               </h3>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-200">{t(founder.roles.en, founder.roles.ar)}</p>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light underline underline-offset-4">
                 {t('Open full biography & credentials', 'افتح السيرة الذاتية الكاملة')}
                 <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />

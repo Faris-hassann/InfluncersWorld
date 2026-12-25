@@ -11,14 +11,14 @@ export const faqs: readonly Faq[] = [
   {
     qEn: 'What is Influencer Planet (كوكب المؤثرين)?',
     qAr: 'ما هو كوكب المؤثرين (Influencer Planet)؟',
-    aEn: 'Influencer Planet is a bilingual knowledge and media platform founded by Dr. Germien Amer and dedicated to the influence industry. It spans eight books, over 100 articles, academic research, and the #Influencer_Planet podcast on Cairo Business Radio.',
-    aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم ثمانية كتب وأكثر من ١٠٠ مقال وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
+    aEn: 'Influencer Planet is a bilingual knowledge and media platform founded by Dr. Germien Amer and dedicated to the influence industry. It spans seven published books, an eighth on the way, over 100 articles, academic research, and the #Influencer_Planet podcast on Cairo Business Radio.',
+    aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم سبعة كتب منشورة وثامناً قيد الإصدار وأكثر من ١٠٠ مقال وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
   },
   {
     qEn: 'What books has Dr. Germien Amer written?',
     qAr: 'ما هي الكتب التي ألّفتها د. جرمين عامر؟',
-    aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Power of Influencer on Social Media (2023), 50 Metaversal Shots (2024, also in Braille), Influencer Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',
-    aAr: 'أصدرت سبعة كتب ووقّعت عقد كتابها الثامن «مهندسو التأثير الإعلامي على كوكب المؤثرين». ومن أبرز عناوينها: قوة المؤثرين عبر وسائل التواصل الاجتماعي (٢٠٢٣)، و٥٠ لقطة ميتافيرسية (٢٠٢٤ - متاح أيضاً بطريقة برايل)، وكوكب المؤثرين (٢٠٢٥)، وحكايات كوكب المؤثرين (٢٠٢٦)، ومسرح الجريمة السيبرانية (٢٠٢٦).',
+    aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Influence of Social Media Influencers on Youth in the Digital Revolution (2023), 50 Metaverse Snapshots (2024, also in Braille), Influencer Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',
+    aAr: 'أصدرت سبعة كتب ووقّعت عقد كتابها الثامن «صناع النفوذ الإعلامي على كوكب المؤثرين». ومن أبرز عناوينها: نفوذ مؤثري مواقع التواصل الاجتماعي في ظل الثورة الرقمية (٢٠٢٣)، و٥٠ لقطة ميتافيرسية (٢٠٢٤ - متاح أيضاً بطريقة برايل)، وكوكب المؤثرين (٢٠٢٥)، وحكايات كوكب المؤثرين (٢٠٢٦)، ومسرح الجريمة الإلكترونية (٢٠٢٦).',
   },
   {
     qEn: 'What is the code of conduct for influencers?',

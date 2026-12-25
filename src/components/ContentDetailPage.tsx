@@ -7,6 +7,7 @@ import { useLanguage } from '../lib/language';
 import { resolveArticleTopic } from '../lib/topics';
 import { DirectImage, FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
+import { FounderNote, ShareLinks } from './Shared';
 
 const kindLabels = {
   articles: { en: 'Articles', ar: 'المقالات', moreEn: 'More articles', moreAr: 'مقالات أخرى', allEn: 'All articles', allAr: 'كل المقالات' },
@@ -175,13 +176,10 @@ export function ContentDetailPage({
             <ArrowLeft size={14} className="rtl:rotate-180" />
             {t(labels.allEn, labels.allAr)}
           </a>
-          <a
-            href={lh('/founder/')}
-            onClick={(e) => onNavigate('/founder/', e)}
-            className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#dfd7c5] px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-[#faf8f3]"
-          >
-            {t('About the author', 'عن الكاتبة')}
-          </a>
+        </div>
+        <div className="mx-auto mt-6 max-w-[68ch] space-y-8">
+          <ShareLinks path={detail.path} title={title} />
+          <FounderNote heading={detail.kind === 'news' ? t('About the founder', 'عن المؤسسة') : t('About the author', 'عن الكاتبة')} onNavigate={onNavigate} />
         </div>
       </div>
 

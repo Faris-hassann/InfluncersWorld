@@ -8,9 +8,9 @@ import {
   Sparkles,
   Wifi,
 } from 'lucide-react';
-import BilingualCopy from './BilingualCopy';
+import { FounderBiography } from './FounderSections';
 import { founderSocials } from './SocialIcons';
-import { documents } from '../content/documents';
+import { founder } from '../content/founder';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
@@ -20,11 +20,11 @@ const founderPhones = [
     href: '/#books',
     image: '/assets/germien-amer-book-signing.webp',
     altEn: 'Dr. Germien Amer signing her eighth book agreement',
-    altAr: 'د. جرمين عامر توقع عقد كتابها الثامن',
+    altAr: 'د. چرمين عامر توقع عقد كتابها الثامن',
     badgeEn: 'Authorship',
     badgeAr: 'التأليف',
-    titleEn: '8 Specialized Books',
-    titleAr: '٨ كتب متخصصة',
+    titleEn: '7 Published Books',
+    titleAr: '٧ كتب منشورة',
     subtitleEn: 'Arabic, English & Braille',
     subtitleAr: 'بالعربية والإنجليزية وبرايل',
     icon: BookOpen,
@@ -35,11 +35,11 @@ const founderPhones = [
     href: '#founder-bio',
     image: '/assets/germien-amer-portrait.webp',
     altEn: 'Dr. Germien Amer portrait at Cairo International Book Fair',
-    altAr: 'د. جرمين عامر في معرض القاهرة الدولي للكتاب',
+    altAr: 'د. چرمين عامر في معرض القاهرة الدولي للكتاب',
     badgeEn: 'Founder',
     badgeAr: 'المؤسِّسة',
     titleEn: 'Dr. Germien Amer',
-    titleAr: 'د. جرمين عامر',
+    titleAr: 'د. چرمين عامر',
     subtitleEn: 'PhD Mass Communication · Writer',
     subtitleAr: 'دكتوراه في الإعلام · كاتبة وباحثة',
     icon: Sparkles,
@@ -50,7 +50,7 @@ const founderPhones = [
     href: '#founder-awards',
     image: '/assets/germien-amer-leaders-award.webp',
     altEn: 'Dr. Germien Amer receiving Leaders Platform award',
-    altAr: 'د. جرمين عامر تتسلم جائزة منصة القادة',
+    altAr: 'د. چرمين عامر تتسلم جائزة منصة القادة',
     badgeEn: 'Recognition',
     badgeAr: 'التكريمات',
     titleEn: 'Inspirers of Change',
@@ -63,45 +63,14 @@ const founderPhones = [
   },
 ] as const;
 
-const founderGallery = [
-  {
-    image: '/assets/books/book-8.webp',
-    tagEn: '2024 Edition',
-    tagAr: 'إصدار ٢٠٢٤',
-    titleEn: '50 Metaverse Snapshots',
-    titleAr: '٥٠ لقطة ميتافيرسية',
-  },
-  {
-    image: '/assets/books/book-7.webp',
-    tagEn: '2025 Edition',
-    tagAr: 'إصدار ٢٠٢٥',
-    titleEn: 'Influencer Planet (EN)',
-    titleAr: 'كوكب المؤثرين (إنجليزي)',
-  },
-  {
-    image: '/assets/books/book-2.webp',
-    tagEn: '2026 Edition',
-    tagAr: 'إصدار ٢٠٢٦',
-    titleEn: 'Tales of Influencer Planet',
-    titleAr: 'حكايات كوكب المؤثرين',
-  },
-  {
-    image: '/assets/books/book-1.webp',
-    tagEn: 'Forthcoming · 2027',
-    tagAr: 'إصدار مرتقب · ٢٠٢٧',
-    titleEn: 'The Architects of Media Influence',
-    titleAr: 'صناع النفوذ الإعلامي',
-  },
-];
-
 const milestones = [
   {
     icon: GraduationCap,
     label: { en: 'Academic', ar: 'الأكاديمي' },
     title: { en: 'PhD in Mass Communication', ar: 'دكتوراه في الإعلام والاتصال' },
     detail: {
-      en: 'Lincoln University College, MA (Liverpool John Moores), BA (AUC)',
-      ar: 'جامعة لينكولن كوليدج، ماجستير (ليفربول جون مورز)، بكالوريوس (الجامعة الأمريكية بالقاهرة)',
+      en: 'Lincoln University College, Malaysia',
+      ar: 'كلية لينكولن الجامعية، ماليزيا',
     },
   },
   {
@@ -116,10 +85,10 @@ const milestones = [
   {
     icon: BookOpen,
     label: { en: 'Authorship', ar: 'التأليف' },
-    title: { en: '8 Books & Specialized Columns', ar: '٨ كتب ومقالات متخصصة' },
+    title: { en: '7 published books', ar: '٧ كتب منشورة' },
     detail: {
-      en: 'Published across Arabic, English & Braille at Cairo International Book Fair (2023–2027)',
-      ar: 'منشورة بالعربية والإنجليزية وطريقة برايل في معرض القاهرة الدولي للكتاب (٢٠٢٣–٢٠٢٧)',
+      en: 'In Arabic and English, one also in Braille. The eighth is due in 2027',
+      ar: 'بالعربية والإنجليزية، أحدها بطريقة برايل، والثامن قيد الإصدار في ٢٠٢٧',
     },
   },
 ];
@@ -178,7 +147,7 @@ export function FounderPage({
                 <BookOpen size={14} />
               </div>
               <p className="mt-2 font-display text-3xl font-bold tracking-tight">
-                {t('8 Books', '٨ كتب')}
+                {t('7 Books', '٧ كتب')}
               </p>
               <p className="mt-1 text-xs text-neutral-300">
                 {t('Arabic, English & Braille editions', 'إصدارات بالعربية والإنجليزية وبرايل')}
@@ -190,7 +159,7 @@ export function FounderPage({
               <h1 className="font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[66px] lg:leading-[1.06]">
                 {isArabic ? (
                   <>
-                    <span className="text-gold-metallic px-1">د. جرمين عامر</span>
+                    <span className="text-gold-metallic px-1">د. چرمين عامر</span>
                   </>
                 ) : (
                   <>
@@ -202,11 +171,12 @@ export function FounderPage({
                 )}
               </h1>
 
-              <p className="mx-auto mt-5 max-w-[56ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
-                {t(
-                  'Writer, corporate communication executive, media professional, and researcher pioneering the study of digital influence and creator ethics in the Arab world.',
-                  'كاتبة، وخبيرة اتصال مؤسسي، وإعلامية، وباحثة رائدة في دراسة التأثير الرقمي وأخلاقيات صناع المحتوى في العالم العربي.'
-                )}
+              <p className="mx-auto mt-5 max-w-[62ch] text-base font-semibold leading-relaxed text-gold-light sm:text-lg">{t(founder.roles.en, founder.roles.ar)}</p>
+              <p className="mx-auto mt-4 max-w-[62ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
+                {t(founder.membership.en, founder.membership.ar)}
+              </p>
+              <p className="mx-auto mt-3 max-w-[62ch] text-sm leading-relaxed text-neutral-300 sm:text-base">
+                {t(founder.summary.en, founder.summary.ar)}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -215,7 +185,7 @@ export function FounderPage({
                   onClick={(e) => onNavigate('/#contact', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
-                  <span>{t('Invite Dr. Amer', 'دعوة د. جرمين عامر')}</span>
+                  <span>{t('Invite Dr. Amer', 'دعوة د. چرمين عامر')}</span>
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a
@@ -223,7 +193,7 @@ export function FounderPage({
                   onClick={(e) => onNavigate('/#books', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
                 >
-                  <span>{t('Explore Her 8 Books', 'استكشف كتبها الثمانية')}</span>
+                  <span>{t('Explore Her Books', 'استكشف كتبها')}</span>
                   <BookOpen size={16} />
                 </a>
               </div>
@@ -366,89 +336,7 @@ export function FounderPage({
         </div>
       </section>
 
-      {/* Full Bilingual Biography with Subtle Grid Pattern */}
-      <section id="founder-bio" className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6 grid gap-10 lg:grid-cols-12 items-start border-t border-[#eae4d7]">
-        <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
-        <figure className="relative lg:col-span-5 lg:sticky lg:top-28 overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-3 shadow-bento">
-          <img
-            src="/assets/germien-amer-leaders-award.webp"
-            alt={t('Dr. Germien Amer accepting an award on stage', 'د. جرمين عامر تتسلم جائزة على المنصة')}
-            loading="lazy"
-            decoding="async"
-            width="1280"
-            height="700"
-            className="w-full rounded-2xl object-cover"
-          />
-          <figcaption className="p-3 text-xs font-medium text-neutral-600">
-            {t(
-              'Dr. Germien Amer receiving the “Inspirers of Change” honour at the Leaders Platform awards.',
-              'د. جرمين عامر تتسلم تكريم «ملهمو التغيير» في احتفالية منصة القادة.'
-            )}
-          </figcaption>
-        </figure>
-
-        <div className="relative lg:col-span-7">
-          <BilingualCopy
-            english={documents.profileEn}
-            arabic={documents.profileAr}
-            englishTitle="Career & Biography"
-            arabicTitle="عن د. جرمين عامر"
-            skipEnglish={2}
-            skipArabic={1}
-          />
-        </div>
-      </section>
-
-      {/* Selected Publications Visual Strip */}
-      <section className="relative border-t border-[#eae4d7] bg-white py-12 overflow-hidden">
-        <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-45" />
-        <div className="relative mx-auto max-w-[1240px] px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
-                {t('Published Works', 'المؤلفات والإصدارات')}
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-semibold text-charcoal sm:text-3xl">
-                {t('Selected Books & Editions', 'مختارات من الكتب والإصدارات')}
-              </h2>
-            </div>
-            <a
-              href={lh('/#books')}
-              onClick={(e) => onNavigate('/#books', e)}
-              className="btn-hover inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-[#faf8f3] px-4 py-2 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
-            >
-              {t('View All 8 Books', 'عرض الكتب الثمانية')}
-              <ArrowRight size={13} />
-            </a>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {founderGallery.map((book) => (
-              <a
-                key={book.titleEn}
-                href={lh('/#books')}
-                onClick={(e) => onNavigate('/#books', e)}
-                className="group relative overflow-hidden rounded-3xl border border-[#eae4d7] bg-charcoal shadow-bento aspect-[4/3]"
-              >
-                <img
-                  src={book.image}
-                  alt={t(book.titleEn, book.titleAr)}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                  <span className="inline-block rounded-full bg-gold-metallic px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-charcoal">
-                    {t(book.tagEn, book.tagAr)}
-                  </span>
-                  <p className="mt-1.5 font-display text-sm font-semibold">
-                    {t(book.titleEn, book.titleAr)}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FounderBiography editions={editions} onNavigate={onNavigate} />
 
       {/* Live DB Awards & Honours */}
       <section id="founder-awards" className="relative bg-[#faf9f6] py-16 sm:py-24 border-t border-[#eae4d7] overflow-hidden">
@@ -460,7 +348,7 @@ export function FounderPage({
               {t('Honours & Recognition', 'الجوائز والتكريمات')}
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-charcoal sm:text-4xl">
-              {t('Awards & Professional Milestones.', 'الجوائز والمحطات المهنية.')}
+              {t('Awards and Honours', 'الجوائز والتكريمات')}
             </h2>
           </div>
 

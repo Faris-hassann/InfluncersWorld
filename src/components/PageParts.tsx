@@ -31,7 +31,7 @@ export function PageHero({
             <Icon size={13} />
             {badge}
           </p>
-          <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">{title}</h1>
+          <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl rtl:leading-[1.3] rtl:tracking-normal">{title}</h1>
           <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">{intro}</p>
           {children && <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{children}</div>}
         </div>

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { about } from '../content/about';
 import { useLanguage } from '../lib/language';
+import { FounderNote } from './Shared';
 
 const aboutPhones = [
   {
@@ -328,7 +329,7 @@ export function AboutPage({
       </section>
 
       {/* Objectives */}
-      <section className="mx-auto max-w-[1240px] px-4 pt-6 pb-20 sm:px-6">
+      <section className="mx-auto max-w-[1240px] px-4 pt-6 pb-10 sm:px-6">
         <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-[#faf9f6] p-8 shadow-bento sm:p-12">
           <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-50" />
           <div className="relative">
@@ -352,6 +353,10 @@ export function AboutPage({
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-[1240px] px-4 pb-20 sm:px-6">
+        <FounderNote heading={t('Meet the founder', 'تعرّف على المؤسسة')} onNavigate={onNavigate} />
+      </div>
     </div>
   );
 }
