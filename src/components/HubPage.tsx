@@ -21,7 +21,7 @@ import { planetHubs, platformServices } from '../content/services';
 import type { Editions, ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { HubApplyForm } from './HubApplyForm';
-import { ConsultationSections } from './HubSections';
+import { ConsultationSections, StardomSections } from './HubSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type LinkCard, type Navigate } from './PageParts';
 
 const articles: LinkCard = { href: '/articles/', icon: BookOpen, titleEn: 'Articles', titleAr: 'المقالات', textEn: 'Columns and analysis on digital influence and media ethics.', textAr: 'مقالات وتحليلات حول التأثير الرقمي وأخلاقيات الإعلام.' };
@@ -137,6 +137,7 @@ export function HubPage({
             }}
           />
         )}
+        {hubId === 'stardom-hub' && <StardomSections onNavigate={onNavigate} />}
 
         <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />
 
