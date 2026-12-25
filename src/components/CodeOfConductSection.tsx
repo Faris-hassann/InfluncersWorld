@@ -185,7 +185,7 @@ export function CodeOfConductSection({
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
               <Sparkles size={13} />
-              {t('Influencer Planet · Ethical Charter', 'كوكب المؤثرين · ميثاق الشرف')}
+              {t('Ethical & Responsible Influence', 'التأثير مسؤولية.. والمصداقية أساس النفوذ')}
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
               {t(
