@@ -188,16 +188,11 @@ export function Hero({
             <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[62px] lg:leading-[1.06]">
               {isArabic ? (
                 <>
-                  المنصة المعرفية والمهنية{' '}
-                  <span className="text-gold-metallic px-1">لصناعة المؤثرين</span>
+                  كوكب <span className="text-gold-metallic px-1">المؤثرين</span>
                 </>
               ) : (
                 <>
-                  The Knowledge &amp; Professional Platform for the{' '}
-                  <span className="font-script text-[1.18em] font-normal text-gold-metallic px-1">
-                    Influencer
-                  </span>{' '}
-                  Industry.
+                  <span className="text-gold-metallic px-1">INFLUENCER</span> PLANET
                 </>
               )}
             </h1>
