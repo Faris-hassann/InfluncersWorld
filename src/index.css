@@ -75,7 +75,7 @@ button:not(:disabled),
 }
 
 @media (hover: hover) {
-  button:not(:disabled):not(.book-spine-item):not(.dock-app-btn):hover,
+  button:not(:disabled):not(.dock-app-btn):hover,
   .btn-hover:hover {
     transform: translateY(-2px);
   }
@@ -167,54 +167,6 @@ button:not(:disabled):active,
 .editorial-dot-pattern {
   background-image: radial-gradient(rgba(212, 154, 42, 0.18) 1px, transparent 1px);
   background-size: 20px 20px;
-}
-
-/* Lume Stitches / Magazine Spine Shelf (Matches attached reference screenshot) */
-.spine-shelf-cabinet {
-  background: radial-gradient(ellipse at 50% 0%, #24211b 0%, #12110e 72%, #0c0b09 100%);
-}
-
-.spine-track-wrap {
-  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
-}
-
-.book-spine-item {
-  position: relative;
-  border-radius: 6px;
-  box-shadow:
-    inset 4px 0 10px rgba(255, 255, 255, 0.16),
-    inset -5px 0 12px rgba(0, 0, 0, 0.45),
-    0 14px 26px rgba(0, 0, 0, 0.55);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.book-spine-item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 22%,
-    rgba(0, 0, 0, 0.04) 68%,
-    rgba(0, 0, 0, 0.32) 100%
-  );
-  pointer-events: none;
-}
-
-.book-spine-item:hover {
-  transform: translateY(-10px) scale(1.025);
-  box-shadow:
-    inset 4px 0 12px rgba(255, 255, 255, 0.24),
-    inset -5px 0 12px rgba(0, 0, 0, 0.5),
-    0 20px 36px rgba(212, 154, 42, 0.22);
-}
-
-.writing-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
 }
 
 /* Dock Template macOS Workspace */

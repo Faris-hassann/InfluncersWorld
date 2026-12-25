@@ -122,7 +122,7 @@ export function AboutBento({
                 onClick={(e) => onNavigate('/#books', e)}
                 className="btn-hover inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-[#faf8f3]"
               >
-                {t('Browse 8 Books', 'تصفح ٨ كتب')}
+                {t('Browse Latest Books', 'تصفح أحدث الكتب')}
               </a>
             </div>
           </div>
