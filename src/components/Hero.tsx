@@ -219,11 +219,11 @@ export function Hero({
                 <ArrowRight size={16} className="rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
-                href={lh('/for-brands/')}
-                onClick={(e) => onNavigate('/for-brands/', e)}
+                href={lh('/join/research-contributor/')}
+                onClick={(e) => onNavigate('/join/research-contributor/', e)}
                 className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
               >
-                <span>{t('For Brands', 'للعلامات التجارية')}</span>
+                <span>{t('Join as a Contributor', 'انضم كمساهم')}</span>
                 <ArrowRight size={16} className="rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>
