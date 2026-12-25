@@ -145,7 +145,7 @@ export function Hero({
               {t('25+ Years in Media', '+٢٥ عاماً في الإعلام')}
             </p>
             <p className="mt-0.5 text-xs text-neutral-400">
-              {t('G100 · Leaders Platform 2024', 'G100 · منصة القادة ٢٠٢٤')}
+              {t('6+ Awards', '+٦ جوائز')}
             </p>
           </div>
 
