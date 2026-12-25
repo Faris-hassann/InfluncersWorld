@@ -163,7 +163,6 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
         badge={t('Membership · Join the Planet', 'العضوية · انضم إلى الكوكب')}
         title={t(role.titleEn, role.titleAr)}
         intro={t(role.introEn, role.introAr)}
-        onNavigate={onNavigate}
       />
 
       {/* Membership type */}

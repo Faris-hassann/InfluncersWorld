@@ -31,7 +31,6 @@ export function MediaCenterPage({
           'Everything published and broadcast by Influencer Planet in one place, with a direct contact for journalists and media organizations.',
           'كل ما ينشره ويبثه كوكب المؤثرين في مكان واحد، مع قناة تواصل مباشرة للصحفيين والمؤسسات الإعلامية.'
         )}
-        onNavigate={onNavigate}
       >
         <PillLink href="/media-center/#media-contact" onNavigate={onNavigate}>{t('Media Inquiries', 'الاستفسارات الإعلامية')}</PillLink>
       </PageHero>

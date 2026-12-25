@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, FileSignature, Scale, Users } from 'lucide-react';
+import { ArrowRight, FileSignature, Scale, Users } from 'lucide-react';
 import { useLanguage } from '../lib/language';
 
 const parties = [
@@ -217,16 +217,7 @@ export function CollaborationAgreementPage({
             </div>
 
             <div className="pointer-events-auto relative z-10 mx-auto max-w-[880px] text-center">
-              <a
-                href={lh('/')}
-                onClick={(e) => onNavigate('/', e)}
-                className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
-              >
-                <ArrowLeft size={13} />
-                {t('Back to Home', 'العودة للرئيسية')}
-              </a>
-
-              <h1 className="mt-6 font-display text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+              <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
                 {t(
                   'Proposed Influencer–Advertising Agency Collaboration Agreement',
                   'مقترح لعقد تعاون بين الإنفلونسر والوكالة الإعلانية'

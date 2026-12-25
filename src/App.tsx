@@ -186,7 +186,7 @@ function AppShell({
         ) : isResearch ? (
           <ResearchPage editions={editions} onRead={openItem} onNavigate={handleNavigate} />
         ) : isPrivacy ? (
-          <PrivacyPolicyPage onNavigate={handleNavigate} />
+          <PrivacyPolicyPage />
         ) : isCodeOfConduct ? (
           <CodeOfConductPage onNavigate={handleNavigate} />
         ) : isTerms ? (
@@ -204,7 +204,6 @@ function AppShell({
             kind={collectionKind}
             editions={editions}
             onRead={openItem}
-            onNavigate={handleNavigate}
           />
         ) : (
           <>

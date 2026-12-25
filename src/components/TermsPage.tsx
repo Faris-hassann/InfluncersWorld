@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, CheckSquare, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckSquare, FileText, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../lib/language';
 
 type SubBlock = {
@@ -768,16 +768,7 @@ export function TermsPage({
             </div>
 
             <div className="pointer-events-auto relative z-10 mx-auto max-w-[860px] text-center">
-              <a
-                href={lh('/')}
-                onClick={(e) => onNavigate('/', e)}
-                className="btn-hover inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-semibold text-neutral-200 shadow-lg backdrop-blur-md hover:border-gold-light hover:text-white"
-              >
-                <ArrowLeft size={13} />
-                {t('Back to Home', 'العودة للرئيسية')}
-              </a>
-
-              <h1 className="mt-6 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:leading-[1.06]">
+              <h1 className="font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:leading-[1.06]">
                 {t('Terms & Conditions of Membership and Use', 'شروط وقواعد الانضمام والاستخدام')}
               </h1>
 

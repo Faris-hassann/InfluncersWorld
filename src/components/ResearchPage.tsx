@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
@@ -59,18 +59,7 @@ export function ResearchPage({
       <section className="relative -mt-20 overflow-hidden bg-white">
         <div className="marqo-hero-surface relative pt-28 sm:pt-36 pb-20 sm:pb-24">
           <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6 text-center">
-            <div className="flex justify-center">
-              <a
-                href={lh('/')}
-                onClick={(e) => onNavigate('/', e)}
-                className="btn-hover inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold text-white backdrop-blur-md hover:bg-white hover:text-charcoal"
-              >
-                <ArrowLeft size={13} className="rtl:rotate-180" />
-                {t('Back to Home', 'العودة للرئيسية')}
-              </a>
-            </div>
-
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light backdrop-blur-md">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light backdrop-blur-md">
               <FileSpreadsheet size={13} />
               {t('Research & Reports · Knowledge Hub', 'الأبحاث والتقارير · مركز المعرفة')}
             </p>

@@ -100,7 +100,6 @@ export function HubPage({
         badge={t('Influencer Planet Hubs', 'مراكز كوكب المؤثرين')}
         title={t(hub.titleEn, hub.titleAr)}
         intro={t(hub.taglineEn, hub.taglineAr)}
-        onNavigate={onNavigate}
       >
         <PillLink href={page.ctaHref} onNavigate={onNavigate}>{t(page.ctaEn, page.ctaAr)}</PillLink>
       </PageHero>

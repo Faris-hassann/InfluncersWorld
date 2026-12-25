@@ -1,6 +1,5 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   CalendarDays,
   FileText,
@@ -81,14 +80,12 @@ export function CollectionPage({
   kind,
   editions,
   onRead,
-  onNavigate,
 }: {
   kind: CollectionKind;
   editions: Editions;
   onRead: (item: ReadingItem) => void;
-  onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t, lh } = useLanguage();
+  const { isArabic, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [query, setQuery] = useState('');
 
@@ -141,18 +138,7 @@ export function CollectionPage({
           />
 
           <div className="relative z-10 mx-auto max-w-[920px] px-4 sm:px-6 text-center">
-            <div className="flex justify-center">
-              <a
-                href={lh('/')}
-                onClick={(e) => onNavigate('/', e)}
-                className="btn-hover inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-bold text-white backdrop-blur-md hover:bg-white hover:text-charcoal"
-              >
-                <ArrowLeft size={13} />
-                {t('Back to Home', 'العودة للرئيسية')}
-              </a>
-            </div>
-
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light backdrop-blur-md">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold-light/30 bg-charcoal/75 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-gold-light backdrop-blur-md">
               <BadgeIcon size={13} />
               {t(meta.badgeEn, meta.badgeAr)}
             </p>

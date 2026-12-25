@@ -15,7 +15,6 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
         badge={t(brandTaglines.enPrimary, brandTaglines.arPrimary)}
         title={t('Why Influencer Planet?', 'لماذا كوكب المؤثرين؟')}
         intro={intro[0]}
-        onNavigate={onNavigate}
       >
         <PillLink href="/join/" onNavigate={onNavigate}>{t('Join the Planet', 'انضم إلى الكوكب')}</PillLink>
         <PillLink href="/about/" onNavigate={onNavigate} variant="glass">{t('About Us', 'من نحن')}</PillLink>
