@@ -30,6 +30,9 @@ export type JoinRole = {
   analyticsForm: string;
   titleEn: string;
   titleAr: string;
+  /** Page headline; without one the page uses the title. */
+  headlineEn?: string;
+  headlineAr?: string;
   shortEn: string;
   shortAr: string;
   introEn: string;
@@ -108,6 +111,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_research_contributor',
     titleEn: 'Join as a Research Contributor',
     titleAr: 'انضم كمساهم بحثي',
+    headlineEn: 'Your Knowledge Can Shape the Future of Digital Influence.',
+    headlineAr: 'معرفتك قادرة على تشكيل مستقبل صناعة التأثير الرقمي',
     shortEn: 'For researchers, academics & analysts',
     shortAr: 'للباحثين والأكاديميين والمحللين',
     introEn:
@@ -175,6 +180,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_brand_institution',
     titleEn: 'Join as a Brand or Institution',
     titleAr: 'انضم كعلامة تجارية أو مؤسسة',
+    headlineEn: 'Become a Strategic Partner in the Influencer Economy.',
+    headlineAr: 'كن شريكًا استراتيجيًا في اقتصاد صناعة التأثير',
     shortEn: 'For companies, agencies & organizations',
     shortAr: 'للشركات والوكالات والمؤسسات',
     introEn:
@@ -244,6 +251,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_instructor_consultant',
     titleEn: 'Join as an Instructor or Consultant',
     titleAr: 'انضم كمدرب أو استشاري',
+    headlineEn: 'Share Your Expertise. Empower the Next Generation of Influencers.',
+    headlineAr: 'شارك معرفتك وخبرتك.. لتمكين الجيل الجديد من المؤثرين',
     shortEn: 'For trainers, mentors & experts',
     shortAr: 'للمدربين والموجهين والخبراء',
     introEn:

@@ -161,8 +161,8 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     <div className="bg-white">
       <PageHero
         icon={Globe2}
-        badge={t('Membership · Join the Planet', 'العضوية · انضم إلى الكوكب')}
-        title={t(role.titleEn, role.titleAr)}
+        badge={role.headlineEn ? t(role.titleEn, role.titleAr) : t('Membership · Join the Planet', 'العضوية · انضم إلى الكوكب')}
+        title={t(role.headlineEn ?? role.titleEn, role.headlineAr ?? role.titleAr)}
         intro={t(role.introEn, role.introAr)}
       />
 
