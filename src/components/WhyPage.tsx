@@ -14,8 +14,18 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
       <PageHero
         icon={Sparkles}
         badge={t(brandTaglines.enPrimary, brandTaglines.arPrimary)}
-        title={t('Why Influencer Planet?', 'لماذا كوكب المؤثرين؟')}
-        intro={intro[0]}
+        title={
+          <>
+            <span className="mb-2 block text-gold-metallic">{t('Why Influencer Planet?', 'لماذا كوكب المؤثرين؟')}</span>
+            <span className="block sm:text-5xl">
+              {t('Because Influence Deserves More Than Followers.', 'لأن التأثير أكبر من مجرد عدد المتابعين.')}
+            </span>
+          </>
+        }
+        intro={t(
+          'We believe influence is a professional responsibility, not simply a measure of popularity. Influencer Planet brings together knowledge, professional development, ethical standards and industry connections to help shape a more credible and sustainable creator economy.',
+          'نؤمن بأن التأثير مسؤولية مهنية ومجتمعية، وليس مجرد أرقام على منصات التواصل الاجتماعي. لذلك نجمع المعرفة والتطوير المهني والمعايير الأخلاقية وفرص التعاون لبناء صناعة تأثير أكثر مصداقية واستدامة.'
+        )}
       >
         <PillLink href="/join/" onNavigate={onNavigate}>{t('Join the Planet', 'انضم إلى الكوكب')}</PillLink>
         <PillLink href="/about/" onNavigate={onNavigate} variant="glass">{t('About Us', 'من نحن')}</PillLink>

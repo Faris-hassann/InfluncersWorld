@@ -18,7 +18,7 @@ export function PageHero({
 }: {
   icon: LucideIcon;
   badge: string;
-  title: string;
+  title: ReactNode;
   intro: string;
   children?: ReactNode;
 }) {

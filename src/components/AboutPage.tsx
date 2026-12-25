@@ -29,7 +29,7 @@ const aboutPhones = [
     center: false,
   },
   {
-    href: '/#about-overview',
+    href: '/why-influencer-planet/',
     image: '/assets/aboutusMobile2.webp',
     altEn: 'Digital creator studio and influencer media ecosystem',
     altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',

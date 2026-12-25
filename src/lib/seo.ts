@@ -179,9 +179,9 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     titleEn: 'Why Influencer Planet? | Influence as a Profession',
     titleAr: 'لماذا كوكب المؤثرين؟ | التأثير مهنة احترافية',
     descriptionEn:
-      'What makes Influencer Planet different: a focus on knowledge, credibility, professional skills and responsible influence rather than follower counts.',
+      'Because influence deserves more than followers: Influencer Planet brings together knowledge, professional development, ethical standards and industry connections.',
     descriptionAr:
-      'ما الذي يميز كوكب المؤثرين: الاهتمام بالمعرفة والمصداقية والمهارات المهنية والتأثير المسؤول، وليس مجرد أعداد المتابعين.',
+      'لأن التأثير أكبر من مجرد عدد المتابعين: يجمع كوكب المؤثرين المعرفة والتطوير المهني والمعايير الأخلاقية وفرص التعاون لبناء صناعة تأثير أكثر مصداقية.',
     crumbEn: 'Why Influencer Planet',
     crumbAr: 'لماذا كوكب المؤثرين',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
