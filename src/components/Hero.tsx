@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight, Award, BookOpen, GraduationCap, MessagesSquare, Mic2, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, GraduationCap, MessagesSquare, PenLine, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
 import { SpeechBubbleMark } from './BrandMark';
 import { useLanguage } from '../lib/language';
 
@@ -124,15 +124,15 @@ export function Hero({
           </div>
 
           <div className="hidden xl:block absolute left-6 top-64 -rotate-3 animate-hero-float-delayed rounded-2xl border border-white/15 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
-            <div className="flex items-center gap-2 text-xs font-semibold text-gold-light">
-              <Mic2 size={14} />
-              <span>#Influencer_Planet</span>
+            <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
+              <span>{t('Expert Insights', 'رؤى متخصصة')}</span>
+              <PenLine size={14} />
             </div>
-            <p className="mt-1.5 text-sm font-semibold">
-              {t('2 Seasons · Cairo Business Radio', 'موسمان · راديو بيزنس القاهرة')}
+            <p className="mt-2 font-display text-3xl font-bold tracking-tight">
+              {t('140+ Blogs', '+١٤٠ مدونة')}
             </p>
-            <p className="mt-0.5 text-xs text-neutral-400">
-              {t('Digital trust & creator economy', 'الثقة الرقمية واقتصاد صناع المحتوى')}
+            <p className="mt-1 text-xs text-neutral-300">
+              {t('Digital trust & the creator economy', 'الثقة الرقمية واقتصاد صناع المحتوى')}
             </p>
           </div>
 
