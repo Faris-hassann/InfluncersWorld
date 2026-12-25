@@ -150,7 +150,7 @@ export function Hero({
           {/* Center Hero Copy */}
           <div className="pointer-events-auto relative z-10 mx-auto max-w-[820px] text-center">
             <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold-light/30 bg-charcoal/75 px-3 py-1.5 text-xs text-neutral-200 shadow-lg backdrop-blur-md">
-              <span className="flex -space-x-2">
+              <span className="hidden -space-x-2 sm:flex">
                 <img
                   src="/assets/germien-amer-portrait.webp"
                   alt=""
@@ -165,11 +165,11 @@ export function Hero({
               <span className="font-medium">
                 {isArabic ? (
                   <>
-                    <strong className="text-white">كوكب المؤثرين</strong> .. بوابتك للنجومية واحتراف التأثير
+                    <strong className="text-white">ندرك فلسفة التأثير</strong> .. نمكّن المؤثرين .. ونصنع المستقبل.
                   </>
                 ) : (
                   <>
-                    <strong className="text-white">Empowering Influencers.</strong> Elevating Influence.
+                    <strong className="text-white">Understanding Influence.</strong> Empowering Creators. Shaping the Future.
                   </>
                 )}
               </span>

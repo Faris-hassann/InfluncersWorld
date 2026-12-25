@@ -25,10 +25,10 @@ export interface ServiceItem {
 }
 
 export const brandTaglines = {
-  enPrimary: 'Empowering Influencers. Elevating Influence.',
+  enPrimary: 'Understanding Influence. Empowering Creators. Shaping the Future.',
   enSecondary: 'Where Influencers Grow, Knowledge Leads, and Influence Becomes a Profession.',
   enClosing: 'Discover Your Potential. Develop Your Skills. Build Your Influence. Shine Beyond Limits.',
-  arPrimary: 'كوكب المؤثرين .. بوابتك للنجومية واحتراف التأثير',
+  arPrimary: 'ندرك فلسفة التأثير .. نمكّن المؤثرين .. ونصنع المستقبل.',
   arClosing: 'اكتشف إمكاناتك.. طوّر مهاراتك.. ابنِ نفوذك.. كوكب المؤثرين .. بوابتك للنجومية واحتراف التأثير',
 } as const;
 
