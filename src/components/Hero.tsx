@@ -105,13 +105,12 @@ export function Hero({
           </div>
 
           <div className="hidden xl:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>{t('Knowledge Hub', 'مركز المعرفة')}</span>
-              <TrendingUp size={14} />
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-display text-3xl font-bold tracking-tight">
+                {t(`${articleCount} Articles`, `${articleCount} مقالاً`)}
+              </p>
+              <TrendingUp size={14} className="mt-1 shrink-0 text-gold-light" />
             </div>
-            <p className="mt-2 font-display text-3xl font-bold tracking-tight">
-              {t(`${articleCount} Articles`, `${articleCount} مقالاً`)}
-            </p>
             <div className="mt-2 flex items-end gap-1.5 h-7">
               {[42, 68, 54, 86, 72, 95, 88].map((h, i) => (
                 <span
