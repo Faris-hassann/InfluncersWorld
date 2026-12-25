@@ -20,6 +20,7 @@ const colContent = [
   { en: 'Media Center', ar: 'المركز الإعلامي', href: '/media-center/' },
   { en: 'Knowledge Hub', ar: 'مركز المعرفة', href: '/knowledge-hub/' },
   { en: 'Educational Hub', ar: 'المركز التعليمي', href: '/educational-hub/' },
+  { en: 'Consultation Hub', ar: 'مركز الاستشارات', href: '/consultation-hub/' },
   { en: 'Stardom Hub', ar: 'مركز النجومية', href: '/stardom-hub/' },
   { en: 'Community Hub', ar: 'مركز المجتمع', href: '/community-hub/' },
   { en: 'Articles', ar: 'المقالات', href: '/articles/' },

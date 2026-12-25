@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -15,23 +16,21 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react';
+import { hubForms, hubHeadlines, type HubId } from '../content/hubs';
 import { planetHubs, platformServices } from '../content/services';
 import type { Editions, ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
+import { HubApplyForm } from './HubApplyForm';
+import { ConsultationSections } from './HubSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type LinkCard, type Navigate } from './PageParts';
-
-export type HubPageId = 'knowledge-hub' | 'educational-hub' | 'stardom-hub' | 'community-hub';
 
 const articles: LinkCard = { href: '/articles/', icon: BookOpen, titleEn: 'Articles', titleAr: 'المقالات', textEn: 'Columns and analysis on digital influence and media ethics.', textAr: 'مقالات وتحليلات حول التأثير الرقمي وأخلاقيات الإعلام.' };
 const conduct: LinkCard = { href: '/code-of-conduct/', icon: ShieldCheck, titleEn: 'Code of Conduct', titleAr: 'ميثاق الشرف', textEn: 'The professional and ethical standards for creators.', textAr: 'المعايير المهنية والأخلاقية للمؤثرين وصناع المحتوى.' };
-const consultation: LinkCard = { href: '/#contact', icon: MessagesSquare, titleEn: 'Request a Consultation', titleAr: 'اطلب استشارة', textEn: 'Choose “Influencer consultation” in the contact form and tell us what you need.', textAr: 'اختر «استشارة للمؤثرين» في نموذج التواصل واكتب ما تحتاجه.' };
+const consultation: LinkCard = { href: '/consultation-hub/', icon: MessagesSquare, titleEn: 'Request a Consultation', titleAr: 'اطلب استشارة', textEn: 'Five services, from personal branding to digital reputation.', textAr: 'خمس خدمات، من العلامة الشخصية إلى السمعة الرقمية.' };
 
-const hubPages: Record<HubPageId, { icon: LucideIcon; links: readonly LinkCard[]; ctaHref: string; ctaEn: string; ctaAr: string }> = {
+const hubPages: Record<HubId, { icon: LucideIcon; links: readonly LinkCard[] }> = {
   'knowledge-hub': {
     icon: BookOpen,
-    ctaHref: '/join/research-contributor/',
-    ctaEn: 'Join as a Research Contributor',
-    ctaAr: 'انضم كمساهم بحثي',
     links: [
       articles,
       { href: '/research/', icon: FileSpreadsheet, titleEn: 'Research & Reports', titleAr: 'الأبحاث والتقارير', textEn: 'Studies, frameworks, and reference documents.', textAr: 'دراسات وأطر مهنية ووثائق مرجعية.' },
@@ -41,23 +40,26 @@ const hubPages: Record<HubPageId, { icon: LucideIcon; links: readonly LinkCard[]
   },
   'educational-hub': {
     icon: GraduationCap,
-    ctaHref: '/join/',
-    ctaEn: 'Join as an Influencer',
-    ctaAr: 'انضم كمؤثر',
     links: [
-      { href: '/join/', icon: Sparkles, titleEn: 'Apply for Training', titleAr: 'التقديم للتدريب', textEn: 'Submit your application to join as an influencer.', textAr: 'قدّم طلبك للانضمام كمؤثر.' },
+      { href: '/join/', icon: Sparkles, titleEn: 'Influencer Membership', titleAr: 'عضوية المؤثرين', textEn: 'Join the network of creators.', textAr: 'انضم إلى شبكة صناع المحتوى.' },
       { href: '/join/instructor-consultant/', icon: Users, titleEn: 'Teach With Us', titleAr: 'كن مدرباً معنا', textEn: 'Join as an instructor or consultant.', textAr: 'انضم كمدرب أو استشاري.' },
       articles,
       conduct,
     ],
   },
+  'consultation-hub': {
+    icon: MessagesSquare,
+    links: [
+      conduct,
+      { href: '/collaboration-agreement/', icon: Handshake, titleEn: 'Collaboration Agreement', titleAr: 'عقد التعاون', textEn: 'A model contract between creators and agencies.', textAr: 'نموذج عقد بين صناع المحتوى والوكالات.' },
+      { href: '/influencers/', icon: Sparkles, titleEn: 'Influencer Membership', titleAr: 'عضوية المؤثرين', textEn: 'Who can join and what members get.', textAr: 'من يمكنه الانضمام وما يحصل عليه الأعضاء.' },
+      { href: '/for-brands/', icon: Briefcase, titleEn: 'Consulting for Brands', titleAr: 'استشارات العلامات التجارية', textEn: 'Campaign and creator-selection support for companies.', textAr: 'دعم الشركات في الحملات واختيار المؤثرين.' },
+    ],
+  },
   'stardom-hub': {
     icon: Star,
-    ctaHref: '/join/',
-    ctaEn: 'Join as an Influencer',
-    ctaAr: 'انضم كمؤثر',
     links: [
-      { href: '/join/', icon: Sparkles, titleEn: 'Start Your Journey', titleAr: 'ابدأ رحلتك', textEn: 'Join with your name, phone number and email.', textAr: 'انضم باسمك ورقم هاتفك وبريدك الإلكتروني.' },
+      { href: '/educational-hub/', icon: GraduationCap, titleEn: 'Training', titleAr: 'التدريب', textEn: 'Build your skills in the Educational Hub.', textAr: 'طوّر مهاراتك في المركز التعليمي.' },
       consultation,
       { href: '/media-center/', icon: Newspaper, titleEn: 'Media Center', titleAr: 'المركز الإعلامي', textEn: 'News, podcast episodes, and event coverage.', textAr: 'الأخبار وحلقات البودكاست وتغطية الفعاليات.' },
       { href: '/for-brands/', icon: Briefcase, titleEn: 'Brand Partnerships', titleAr: 'شراكات العلامات التجارية', textEn: 'How brands and agencies work with us.', textAr: 'كيف تتعاون معنا العلامات التجارية والوكالات.' },
@@ -65,9 +67,6 @@ const hubPages: Record<HubPageId, { icon: LucideIcon; links: readonly LinkCard[]
   },
   'community-hub': {
     icon: Users,
-    ctaHref: '/join/',
-    ctaEn: 'Join the Community',
-    ctaAr: 'انضم إلى المجتمع',
     links: [
       { href: '/events/', icon: CalendarDays, titleEn: 'Events', titleAr: 'الفعاليات', textEn: 'Talks, panels, and book signings.', textAr: 'ندوات وجلسات نقاشية وحفلات توقيع.' },
       { href: '/news/', icon: Newspaper, titleEn: 'News', titleAr: 'الأخبار', textEn: 'The latest platform updates and announcements.', textAr: 'أحدث أخبار المنصة وإعلاناتها.' },
@@ -83,7 +82,7 @@ export function HubPage({
   onRead,
   onNavigate,
 }: {
-  hubId: HubPageId;
+  hubId: HubId;
   editions: Editions;
   onRead: (item: ReadingItem) => void;
   onNavigate: Navigate;
@@ -91,17 +90,20 @@ export function HubPage({
   const { t, lh } = useLanguage();
   const hub = planetHubs.find((item) => item.id === hubId)!;
   const page = hubPages[hubId];
+  const headline = hubHeadlines[hubId];
+  const form = hubForms[hubId];
+  const [category, setCategory] = useState('');
   const services = platformServices.filter((service) => service.hubId === hubId);
 
   return (
     <div className="bg-white">
       <PageHero
         icon={page.icon}
-        badge={t('Influencer Planet Hubs', 'مراكز كوكب المؤثرين')}
-        title={t(hub.titleEn, hub.titleAr)}
+        badge={headline ? t(hub.titleEn, hub.titleAr) : t('Influencer Planet Hubs', 'مراكز كوكب المؤثرين')}
+        title={headline ? t(headline.en, headline.ar) : t(hub.titleEn, hub.titleAr)}
         intro={t(hub.taglineEn, hub.taglineAr)}
       >
-        <PillLink href={page.ctaHref} onNavigate={onNavigate}>{t(page.ctaEn, page.ctaAr)}</PillLink>
+        <PillLink href={`${hub.href}#apply`} onNavigate={onNavigate}>{t(form.buttonEn, form.buttonAr)}</PillLink>
       </PageHero>
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
@@ -126,6 +128,17 @@ export function HubPage({
             </div>
           </div>
         </section>
+
+        {hubId === 'consultation-hub' && (
+          <ConsultationSections
+            onRequest={(value) => {
+              setCategory(value);
+              onNavigate(`${hub.href}#apply`);
+            }}
+          />
+        )}
+
+        <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />
 
         <section>
           <h2 className="mb-6 font-display text-2xl font-semibold text-charcoal sm:text-3xl">

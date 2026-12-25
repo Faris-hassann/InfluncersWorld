@@ -30,6 +30,14 @@ const roleIcons: Record<JoinRoleId, LucideIcon> = {
   instructor: GraduationCap,
 };
 
+/** Stored with the application; shown in the dashboard as "Applied through". */
+const roleSources: Record<JoinRoleId, string> = {
+  influencer: 'Influencer Membership',
+  research: 'Research Contributor',
+  brand: 'Brand or Institution',
+  instructor: 'Instructor or Consultant',
+};
+
 const inputClass =
   'w-full rounded-xl border border-[#dfd7c5] bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 outline-none focus:border-gold';
 const labelClass = 'grid content-start gap-1.5 text-xs font-bold text-charcoal';
@@ -122,6 +130,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     setError('');
 
     const result = await api.submitJoinPlanet({
+      source: roleSources[roleId],
       firstName: read('firstName'),
       lastName: read('lastName'),
       email: read('email'),

@@ -14,7 +14,7 @@ import { Footer } from './components/Footer';
 import { ForBrandsPage } from './components/ForBrandsPage';
 import { FounderPage } from './components/FounderPage';
 import { Hero } from './components/Hero';
-import { HubPage, type HubPageId } from './components/HubPage';
+import { HubPage } from './components/HubPage';
 import { InfluencersPage } from './components/InfluencersPage';
 import { JoinPage } from './components/JoinPage';
 import { MediaCenterPage } from './components/MediaCenterPage';
@@ -26,6 +26,7 @@ import { ResearchPage } from './components/ResearchPage';
 import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
 import { WhyPage } from './components/WhyPage';
+import { hubIds } from './content/hubs';
 import { joinRoles } from './content/join';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
@@ -38,13 +39,6 @@ const collectionRoutes: Record<string, CollectionKind> = {
   '/news': 'news',
   '/podcasts': 'podcasts',
   '/events': 'events',
-};
-
-const hubRoutes: Record<string, HubPageId> = {
-  '/knowledge-hub': 'knowledge-hub',
-  '/educational-hub': 'educational-hub',
-  '/stardom-hub': 'stardom-hub',
-  '/community-hub': 'community-hub',
 };
 
 function AppShell({
@@ -94,13 +88,18 @@ function AppShell({
     if (unprefixed !== currentDetail.path) navigate(localizeHref(currentDetail.path, language) + window.location.hash, true);
   }, [currentDetail, language, navigate]);
 
+  // The consultation section of the join page is now its own hub.
+  useEffect(() => {
+    if (normalizedPath === '/join' && hash === '#consultation') navigate(localizeHref('/consultation-hub/', language), true);
+  }, [normalizedPath, hash, language, navigate]);
+
   const isKnown = detailRoute ? currentDetail !== null : isKnownPath(normalizedPath);
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
   const isInfluencers = normalizedPath === '/influencers';
   const isForBrands = normalizedPath === '/for-brands';
   const joinRole = joinRoles.find((role) => role.href === `${normalizedPath}/`);
-  const hubId = hubRoutes[normalizedPath];
+  const hubId = hubIds.find((id) => normalizedPath === `/${id}`);
   const isWhy = normalizedPath === '/why-influencer-planet';
   const isMediaCenter = normalizedPath === '/media-center';
   const isResearch = normalizedPath === '/research';

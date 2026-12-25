@@ -33,10 +33,10 @@ export const brandTaglines = {
 } as const;
 
 export const platformIdentity = {
-  welcomeEn: 'Welcome to Influencers Planet',
+  welcomeEn: 'Welcome to Influencer Planet',
   welcomeAr: 'أهلاً بك على كوكب المؤثرين',
   introParagraphsEn: [
-    'Influencers Planet is a specialized media and professional development platform dedicated to empowering content creators and influencers to transform their talents into professional influence and sustainable success.',
+    'Influencer Planet is a specialized media and professional development platform dedicated to empowering content creators and influencers to transform their talents into professional influence and sustainable success.',
     'We believe that being an influencer is much more than gaining followers, creating content, or securing advertising deals. It is about building knowledge, developing professional skills, understanding the dynamics of the digital world, creating meaningful connections, and using influence responsibly.',
   ],
   introParagraphsAr: [
@@ -49,7 +49,7 @@ export const platformIdentity = {
     'Through professional training, educational content, specialized consultancy, industry insights, and development opportunities, we help aspiring and established influencers discover their potential, strengthen their professional capabilities, build their personal brands, and expand their influence.',
   investBodyAr:
     'ومن خلال التدريب المهني، والمحتوى التعليمي، والاستشارات المتخصصة، ومتابعة تطورات صناعة التأثير، وإتاحة فرص التطوير المهني؛ نشجع ونساعد الإنفلونسر الطموحين والمحترفين على اكتشاف إمكاناتهم، وتعزيز قدراتهم المهنية، وبناء علامات شخصية متميزة، وتوسيع نطاق تأثيرهم.',
-  differentHeadingEn: 'What Makes Influencers Planet Different?',
+  differentHeadingEn: 'What Makes Influencer Planet Different?',
   differentHeadingAr: 'ما الذي يميز منصة كوكب المؤثرين؟',
   differentPointsEn: [
     'We don’t simply promote influencers — we help develop their influence skills.',
@@ -62,7 +62,7 @@ export const platformIdentity = {
     'نهتم بالمعرفة، والمصداقية، والمهارات المهنية، والأثر الإيجابي المستدام في المجتمع.',
   ],
   promiseEn:
-    'At Influencers Planet, your journey does not end when you gain followers. It begins when you decide to grow.',
+    'At Influencer Planet, your journey does not end when you gain followers. It begins when you decide to grow.',
   promiseAr:
     'في كوكب المؤثرين، رحلتك لا تنتهي عندما تكتسب المزيد من المتابعين.. بل تبدأ عندما تقرر أن تتطور!',
 } as const;
@@ -75,7 +75,7 @@ export const planetHubs: readonly HubItem[] = [
     id: 'educational-hub',
     roman: 'I',
     arabicOrder: 'أولاً',
-    titleEn: 'Influencers Planet Educational Hub',
+    titleEn: 'Influencer Planet Educational Hub',
     titleAr: 'المركز التعليمي لكوكب المؤثرين',
     taglineEn: 'Your talent deserves the right training and a professional start.',
     taglineAr: 'لأن موهبتك تستحق التدريب الصحيح والانطلاقة المهنية السليمة.',
@@ -85,7 +85,7 @@ export const planetHubs: readonly HubItem[] = [
       'نمكن المواهب الطموحة والإنفلونسر الناشئين من خلال برامج تدريبية متخصصة، وتنمية المهارات العملية، والتوجيه المهني؛ لمساعدتهم على بناء علاماتهم الشخصية، وإنتاج محتوى مؤثر، وبدء مسيرة مهنية ناجحة في عالم التأثير الرقمي.',
     image: '/assets/services/2.webp',
     fallbackImage: '/assets/services/2.jpeg',
-    altEn: 'Learn to Influence — Training and Talent Discovery at Influencers Planet',
+    altEn: 'Learn to Influence — Training and Talent Discovery at Influencer Planet',
     altAr: 'تعلّم التأثير — التدريب واكتشاف المواهب في كوكب المؤثرين',
     href: '/educational-hub/',
   },
@@ -103,7 +103,7 @@ export const planetHubs: readonly HubItem[] = [
       'نوفر للإنفلونسر فرص التعلم المستمر، والمعرفة المتخصصة، والرؤى الحديثة حول صناعة التأثير، وكذا الموارد التعليمية التي تساعدهم على تطوير خبراتهم المهنية، ومواكبة الاتجاهات الرقمية، ومتابعة تطورات صناعة المحتوى والتأثير.',
     image: '/assets/services/1.webp',
     fallbackImage: '/assets/services/1.jpeg',
-    altEn: 'Influencers Planet Knowledge Hub — Industry Insights, Panels and Continuous Learning',
+    altEn: 'Influencer Planet Knowledge Hub — Industry Insights, Panels and Continuous Learning',
     altAr: 'مركز المعرفة لكوكب المؤثرين — الرؤى المتخصصة والتعلم المستمر',
     href: '/knowledge-hub/',
   },
@@ -121,9 +121,9 @@ export const planetHubs: readonly HubItem[] = [
       'نقدم استشارات مهنية متخصصة وحلولاً تتناسب مع مختلف احتياجات الإنفلونسر، بهدف مساعدتهم على اتخاذ قرارات سليمة، وتطوير علامتهم الشخصية، وتحسين استراتيجيات المحتوى، وفهم طبيعة الشراكات التجارية، والتعامل باحترافية مع الجوانب القانونية والأخلاقية والمهنية للتسويق عبر المؤثرين.',
     image: '/assets/services/4.webp',
     fallbackImage: '/assets/services/4.jpeg',
-    altEn: 'Expert Consultancy — Personal Guidance and Professional Support at Influencers Planet',
+    altEn: 'Expert Consultancy — Personal Guidance and Professional Support at Influencer Planet',
     altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني في كوكب المؤثرين',
-    href: '/#contact',
+    href: '/consultation-hub/',
   },
   {
     id: 'stardom-hub',
@@ -147,7 +147,7 @@ export const planetHubs: readonly HubItem[] = [
     id: 'community-hub',
     roman: 'V',
     arabicOrder: 'خامساً',
-    titleEn: 'Influencers Planet Community Hub',
+    titleEn: 'Influencer Planet Community Hub',
     titleAr: 'مجتمع كوكب المؤثرين',
     taglineEn: 'Connect, collaborate, and grow together.',
     taglineAr: 'تواصل.. تشارك.. وتطور مع مجتمع يصنع التأثير.',
@@ -157,7 +157,7 @@ export const planetHubs: readonly HubItem[] = [
       'نبني مجتمعاً مهنياً تفاعلياً يجمع المؤثرين بالخبراء والإعلاميين والعلامات التجارية ومختلف الأطراف المعنية بصناعة التأثير، من خلال فرص التشبيك المهني، والفعاليات والندوات، وتبادل الخبرات والمعرفة، والمبادرات المشتركة، وبناء شراكات ذات قيمة مضافة للجميع.',
     image: '/assets/services/5.webp',
     fallbackImage: '/assets/services/5.jpeg',
-    altEn: 'Influencer Community — Events, Opportunities and Networking at Influencers Planet',
+    altEn: 'Influencer Community — Events, Opportunities and Networking at Influencer Planet',
     altAr: 'مجتمع المؤثرين — الفعاليات والفرص والتشبيك المهني في كوكب المؤثرين',
     href: '/community-hub/',
   },

@@ -8,7 +8,6 @@ import { useLanguage } from '../lib/language';
 const purposes = [
   { en: 'Speaking invitation', ar: 'دعوة للتحدث' },
   { en: 'Media inquiry', ar: 'استفسار إعلامي' },
-  { en: 'Influencer consultation', ar: 'استشارة للمؤثرين' },
   { en: 'Communication consulting', ar: 'استشارات اتصال' },
   { en: 'Workshop or training', ar: 'ورشة عمل أو تدريب' },
   { en: 'Books and publishing', ar: 'الكتب والنشر' },
@@ -56,7 +55,7 @@ function InquiryForm({
       email: read('email'),
       description,
     };
-    const result = join ? await api.submitJoinPlanet(payload) : await api.submitContact(payload);
+    const result = join ? await api.submitJoinPlanet({ ...payload, source: 'Home Page' }) : await api.submitContact(payload);
 
     if (result.ok) {
       trackEvent('generate_lead', { form: join ? 'join_influencer_hub' : 'contact', purpose: join ? 'join' : read('purpose') });

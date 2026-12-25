@@ -233,15 +233,30 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     changefreq: 'monthly',
     priority: 0.8,
   },
+  '/consultation-hub': {
+    path: '/consultation-hub/',
+    pageType: 'WebPage',
+    titleEn: 'Influencer Consultation | Branding, Content & Deals | Influencer Planet',
+    titleAr: 'استشارات المؤثرين | العلامة الشخصية والمحتوى والتفاوض | كوكب المؤثرين',
+    descriptionEn:
+      'Five consultation services for influencers: personal branding, content strategy, career development, brand negotiation, and ethics and digital reputation.',
+    descriptionAr:
+      'خمس خدمات استشارية للمؤثرين: العلامة الشخصية، واستراتيجية المحتوى، والمسار المهني، والتفاوض مع العلامات التجارية، والأخلاقيات والسمعة الرقمية.',
+    crumbEn: 'Consultation Hub',
+    crumbAr: 'مركز الاستشارات',
+    image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
   '/stardom-hub': {
     path: '/stardom-hub/',
     pageType: 'WebPage',
-    titleEn: 'Stardom Hub | Personal Branding & Visibility | Influencer Planet',
-    titleAr: 'مركز النجومية | العلامة الشخصية والظهور الإعلامي | كوكب المؤثرين',
+    titleEn: 'Stardom Hub | Talent Application & Branding | Influencer Planet',
+    titleAr: 'مركز النجومية | تقديم المواهب والعلامة الشخصية | كوكب المؤثرين',
     descriptionEn:
-      'Personal branding, media visibility and career development for promising creators at the Influencer Planet Stardom Hub.',
+      'See how Influencer Planet selects talents, what the Stardom Hub offers in branding, media visibility and development, and apply as a talent.',
     descriptionAr:
-      'بناء العلامة الشخصية والظهور الإعلامي والتطوير المهني للمواهب الواعدة في مركز النجومية لكوكب المؤثرين.',
+      'تعرّف على معايير اختيار المواهب في كوكب المؤثرين وخدمات مركز النجومية في العلامة الشخصية والظهور الإعلامي والتطوير، وقدّم طلبك كموهبة.',
     crumbEn: 'Stardom Hub',
     crumbAr: 'مركز النجومية',
     image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },

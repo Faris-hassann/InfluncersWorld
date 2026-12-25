@@ -83,6 +83,11 @@ export interface ContactPayload {
   descriptionAr?: string;
 }
 
+/** `source` says which page or hub an application came from; only join-planet accepts it. */
+export interface JoinPayload extends ContactPayload {
+  source?: string;
+}
+
 export interface PaginatedResponse<T> {
   data: T[];
   pagination: {
@@ -157,7 +162,7 @@ export async function fetchCollection<T>(
 
 async function submitInquiry(
   endpoint: 'contacts' | 'join-planet',
-  payload: ContactPayload
+  payload: ContactPayload | JoinPayload
 ): Promise<{ ok: boolean; message?: string }> {
   try {
     const res = await fetch(`${API_BASE_URL}/api/${endpoint}`, {
@@ -194,6 +199,6 @@ export const api = {
   getCategories: () => fetchCollection<ArticleCategory>('article-categories', { sortBy: 'createdOn', order: 'asc' }),
 
   submitContact: (payload: ContactPayload) => submitInquiry('contacts', payload),
-  submitJoinPlanet: (payload: ContactPayload) => submitInquiry('join-planet', payload),
+  submitJoinPlanet: (payload: JoinPayload) => submitInquiry('join-planet', payload),
 };
 
