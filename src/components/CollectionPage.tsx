@@ -14,7 +14,7 @@ import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS } from '../lib/topics';
-import { DirectImage } from './lib_proxy';
+import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
 export type CollectionKind = 'articles' | 'news' | 'podcasts' | 'events';
@@ -267,12 +267,11 @@ export function CollectionPage({
                 onRead={onRead}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
               >
-                <div className="relative h-52 w-full overflow-hidden bg-charcoal">
-                  <DirectImage
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                  <FitImage
                     src={item.image}
                     alt={isArabic && item.titleAr ? item.titleAr : item.title}
                     fallbackSrc="/assets/germien-amer-book-signing.webp"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   {(item.topicEn || item.category) && (
                     <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">

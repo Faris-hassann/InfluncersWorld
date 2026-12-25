@@ -208,7 +208,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
         <div className="grid items-start gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-4">
             <div className="overflow-hidden rounded-3xl border border-[#eae4d7] bg-charcoal shadow-bento">
-              <img src={role.image} alt={t(role.imageAltEn, role.imageAltAr)} className="aspect-[16/11] w-full object-cover" />
+              <img src={role.image} alt={t(role.imageAltEn, role.imageAltAr)} className="h-auto w-full" />
               <div className="p-6 text-white">
                 <h2 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-gold-light">
                   <Sparkles size={13} />

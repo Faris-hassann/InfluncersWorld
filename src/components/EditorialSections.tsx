@@ -14,7 +14,7 @@ import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS } from '../lib/topics';
-import { DirectImage } from './lib_proxy';
+import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 import { faqs } from '../content/faqs';
 
@@ -106,12 +106,11 @@ export function EditorialSections({
                   onRead={onRead}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-charcoal">
-                    <DirectImage
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                    <FitImage
                       src={art.image}
                       alt={isArabic && art.titleAr ? art.titleAr : art.title}
                       fallbackSrc="/assets/germien-amer-book-signing.webp"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {(art.topicEn || art.category) && (
                       <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
@@ -201,11 +200,10 @@ export function EditorialSections({
               className="group mt-10 grid w-full overflow-hidden rounded-[28px] border border-[#e5decb] bg-[#faf9f6] text-start shadow-bento transition-all duration-300 hover:border-gold/50 lg:grid-cols-12"
             >
               <div className="relative min-h-[260px] lg:col-span-6 overflow-hidden bg-charcoal">
-                <DirectImage
+                <FitImage
                   src={leadNews.image}
                   alt={isArabic && leadNews.titleAr ? leadNews.titleAr : leadNews.title}
                   fallbackSrc="/assets/germien-amer-book-signing.webp"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold text-charcoal shadow">
                   {t('Featured Dispatch', 'خبر رئيسي')}
@@ -246,12 +244,11 @@ export function EditorialSections({
                   onRead={onRead}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-bento"
                 >
-                  <div className="h-40 w-full overflow-hidden bg-charcoal">
-                    <DirectImage
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                    <FitImage
                       src={item.image}
                       alt={isArabic && item.titleAr ? item.titleAr : item.title}
                       fallbackSrc="/assets/germien-amer-book-signing.webp"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">

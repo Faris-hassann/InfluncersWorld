@@ -109,3 +109,27 @@ export function DirectImage({
   );
 }
 
+
+/**
+ * Shows the whole image inside a fixed-ratio box. Any space left over is filled
+ * with a blurred copy, so posters and portraits are never cropped.
+ */
+export function FitImage({ src, fallbackSrc, alt = '', className = 'h-full w-full' }: DirectImageProps) {
+  return (
+    <div className={`relative isolate overflow-hidden bg-charcoal ${className}`}>
+      <DirectImage
+        src={src}
+        fallbackSrc={fallbackSrc}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 h-full w-full scale-110 object-cover opacity-60 blur-xl"
+      />
+      <DirectImage
+        src={src}
+        fallbackSrc={fallbackSrc}
+        alt={alt}
+        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+      />
+    </div>
+  );
+}

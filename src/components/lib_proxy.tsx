@@ -1,1 +1,1 @@
-export { DirectImage } from '../lib/images';
+export { DirectImage, FitImage } from '../lib/images';

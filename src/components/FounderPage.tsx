@@ -14,7 +14,7 @@ import { founderSocials } from './SocialIcons';
 import { documents } from '../content/documents';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
-import { DirectImage } from './lib_proxy';
+import { FitImage } from './lib_proxy';
 
 const founderPhones = [
   {
@@ -482,12 +482,11 @@ export function FounderPage({
                 onClick={() => onRead(award)}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
               >
-                <div className="h-52 w-full overflow-hidden bg-charcoal">
-                  <DirectImage
+                <div className="aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                  <FitImage
                     src={award.image}
                     alt={isArabic && award.titleAr ? award.titleAr : award.title}
                     fallbackSrc="/assets/germien-amer-leaders-award.webp"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">

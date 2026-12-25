@@ -110,7 +110,7 @@ export function HubPage({
           <img
             src={hub.image}
             alt={t(hub.altEn, hub.altAr)}
-            className="aspect-[4/3] w-full rounded-3xl object-cover shadow-bento lg:col-span-5"
+            className="h-auto w-full rounded-3xl shadow-bento lg:col-span-5"
           />
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl font-semibold text-charcoal sm:text-4xl">

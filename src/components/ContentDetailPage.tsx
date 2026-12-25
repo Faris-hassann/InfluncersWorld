@@ -5,7 +5,7 @@ import { dateLabel, textParagraphs, videoUrl, type Editions, type ReadingItem } 
 import { htmlToPlainText } from '../lib/api';
 import { useLanguage } from '../lib/language';
 import { resolveArticleTopic } from '../lib/topics';
-import { DirectImage } from './lib_proxy';
+import { DirectImage, FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
 const kindLabels = {
@@ -129,7 +129,7 @@ export function ContentDetailPage({
               alt={title}
               loading="eager"
               fallbackSrc="/assets/germien-amer-book-signing.webp"
-              className="max-h-[520px] w-full object-cover"
+              className="max-h-[640px] w-full object-contain"
             />
           </figure>
         )}
@@ -199,12 +199,11 @@ export function ContentDetailPage({
                   onRead={onRead}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
                 >
-                  <div className="h-44 w-full overflow-hidden bg-charcoal">
-                    <DirectImage
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                    <FitImage
                       src={item.image}
                       alt={isArabic && item.titleAr ? item.titleAr : item.title}
                       fallbackSrc="/assets/germien-amer-book-signing.webp"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">

@@ -6,6 +6,7 @@ import {
   platformIdentity,
   platformServices,
 } from '../content/services';
+import { FitImage } from '../lib/images';
 import { useLanguage } from '../lib/language';
 
 export function ServicesHubsSection({
@@ -68,22 +69,8 @@ export function ServicesHubsSection({
                 key={hub.id}
                 className={`group flex flex-col overflow-hidden rounded-[28px] border border-[#e5decb] bg-white shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 ${spanClass}`}
               >
-                <div className={`relative aspect-[16/11] ${idx === 4 ? 'md:max-lg:aspect-[16/7]' : ''} w-full overflow-hidden bg-charcoal`}>
-                  <img
-                    src={hub.image}
-                    alt={t(hub.altEn, hub.altAr)}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      const img = e.currentTarget;
-                      if (!img.dataset.fallbackUsed) {
-                        img.dataset.fallbackUsed = '1';
-                        img.src = hub.fallbackImage;
-                      }
-                    }}
-                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-black/20" />
+                <div className={`relative ${idx === 3 ? 'aspect-video' : 'aspect-square'} md:aspect-[4/3] ${idx === 4 ? 'md:max-lg:aspect-[16/9]' : ''} w-full overflow-hidden bg-charcoal`}>
+                  <FitImage src={hub.image} alt={t(hub.altEn, hub.altAr)} fallbackSrc={hub.fallbackImage} />
                   <span className="absolute top-3.5 start-3.5 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-charcoal shadow">
                     {isArabic ? hub.arabicOrder : `Hub ${hub.roman}`}
                   </span>

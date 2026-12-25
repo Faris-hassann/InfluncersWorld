@@ -32,7 +32,9 @@ const heroPhones = [
   {
     href: '/community-hub/',
     image: '/assets/services/5.webp',
-    position: 'object-[61%_center]',
+    // Wider than the screen and faded out below the panel, so the stage logo and
+    // all three speakers stay visible above the caption.
+    position: 'hero-phone-photo',
     altEn: 'Two women and a man speaking on an Influencers Planet panel in front of an audience',
     altAr: 'سيدتان ورجل يتحدثون في جلسة نقاشية لكوكب المؤثرين أمام الجمهور',
     badgeEn: 'Community Hub',
@@ -281,8 +283,8 @@ export function Hero({
                         alt={t(phone.altEn, phone.altAr)}
                         decoding="async"
                         {...{ fetchpriority: phone.center ? 'high' : 'low' }}
-                        className={`h-full w-full object-cover ${
-                          phone.position
+                        className={`${
+                          phone.center ? phone.position : `h-full w-full object-cover ${phone.position}`
                         } transition-transform duration-500 group-hover:scale-105`}
                       />
 

@@ -111,6 +111,17 @@ button:not(:disabled):active,
   transform: rotateX(0deg) rotateY(0deg) translateY(-8px);
 }
 
+.hero-phone-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 132%;
+  max-width: none;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent 64%);
+  mask-image: linear-gradient(to bottom, black 48%, transparent 64%);
+}
+
 .hero-phone-right {
   transform: rotateX(8deg) rotateY(-18deg);
   transform-style: preserve-3d;
