@@ -203,6 +203,7 @@ function AppShell({
             kind={collectionKind}
             editions={editions}
             onRead={openItem}
+            onNavigate={handleNavigate}
           />
         ) : (
           <>

@@ -15,6 +15,9 @@ import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS } from '../lib/topics';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
+import { isUpcoming } from './Archive';
+import type { Navigate } from './PageParts';
+import { FounderNote } from './Shared';
 
 export type CollectionKind = 'articles' | 'news' | 'podcasts' | 'events';
 
@@ -36,9 +39,9 @@ const collectionMeta: Record<
     titleEn: 'Knowledge Hub & Articles.',
     titleAr: 'مركز المعرفة والمقالات المتخصصة.',
     subtitleEn:
-      'Browse published articles organized by topic — covering the influencer industry, AI, cybersecurity, the creator economy, ethics, social impact, research, and community.',
+      'Browse published articles organized by topic — covering the influencer industry, AI, cybersecurity, the creator economy, ethics, social impact, and research.',
     subtitleAr:
-      'تصفح المقالات المنشورة مصنفة حسب الموضوع — تشمل صناعة التأثير والذكاء الاصطناعي والأمن السيبراني واقتصاد صناع المحتوى والأخلاقيات والأثر الاجتماعي والأبحاث والمجتمع.',
+      'تصفح المقالات المنشورة مصنفة حسب الموضوع — تشمل صناعة التأثير والذكاء الاصطناعي والأمن السيبراني واقتصاد صناع المحتوى والأخلاقيات والأثر الاجتماعي والأبحاث.',
     icon: FileText,
   },
   news: {
@@ -80,10 +83,12 @@ export function CollectionPage({
   kind,
   editions,
   onRead,
+  onNavigate,
 }: {
   kind: CollectionKind;
   editions: Editions;
   onRead: (item: ReadingItem) => void;
+  onNavigate: Navigate;
 }) {
   const { isArabic, t } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -244,6 +249,11 @@ export function CollectionPage({
         </div>
 
         {/* Grid of all items */}
+        {kind === 'events' && (
+          <h2 className="mt-10 font-display text-2xl font-semibold text-charcoal">
+            {filteredItems.some(isUpcoming) ? t('Upcoming and past events', 'الفعاليات القادمة والسابقة') : t('Past events', 'الفعاليات السابقة')}
+          </h2>
+        )}
         {filteredItems.length > 0 ? (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item, idx) => (
@@ -259,6 +269,9 @@ export function CollectionPage({
                     alt={isArabic && item.titleAr ? item.titleAr : item.title}
                     fallbackSrc="/assets/germien-amer-book-signing.webp"
                   />
+                  {kind === 'events' && isUpcoming(item) && (
+                    <span className="absolute start-3 top-3 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold text-charcoal">{t('Upcoming', 'قادمة')}</span>
+                  )}
                   {(item.topicEn || item.category) && (
                     <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
                       {isArabic ? item.topicAr || item.categoryAr || item.category : item.topicEn || item.category}
@@ -299,6 +312,9 @@ export function CollectionPage({
               ? t('Loading from Influencer Planet…', 'جارٍ التحميل من كوكب المؤثرين…')
               : t('No matching records found.', 'لا توجد نتائج مطابقة.')}
           </p>
+        )}
+        {kind === 'events' && (
+          <div className="mt-14"><FounderNote heading={t('Speaking profile', 'ملف المتحدثة')} onNavigate={onNavigate} invite /></div>
         )}
       </section>
     </div>
