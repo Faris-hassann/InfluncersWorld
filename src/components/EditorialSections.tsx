@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import {
   ArrowRight,
   AudioLines,
@@ -13,7 +13,6 @@ import {
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
-import { ARTICLE_TOPICS } from '../lib/topics';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 import { faqs } from '../content/faqs';
@@ -27,19 +26,12 @@ export function EditorialSections({
   onRead: (item: ReadingItem) => void;
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const { isArabic, t, lh } = useLanguage();
 
-  const filteredArticles =
-    selectedTopic === 'all'
-      ? editions.articles
-      : editions.articles.filter((art) => art.topicId === selectedTopic);
-
-  const activeTopics = ARTICLE_TOPICS.filter((topic) =>
-    editions.articles.some((art) => art.topicId === topic.id)
-  );
-
-  const visibleArticles = filteredArticles.slice(0, 6);
+  // Articles arrive newest first, so the first one seen in each CMS category is its latest.
+  const visibleArticles = editions.articles
+    .filter((art, idx, all) => all.findIndex((other) => other.category === art.category) === idx)
+    .slice(0, 4);
   const leadNews = editions.news[0];
   const moreNews = editions.news.slice(1, 5);
 
@@ -61,44 +53,10 @@ export function EditorialSections({
                 )}
               </h2>
             </div>
-
-            {activeTopics.length > 0 && (
-              <div className="flex flex-wrap gap-2" role="group" aria-label={t('Filter articles by topic', 'تصفية المقالات حسب الموضوع')}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedTopic('all')}
-                  className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
-                    selectedTopic === 'all'
-                      ? 'bg-charcoal text-white'
-                      : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
-                  }`}
-                >
-                  {t(`All (${editions.articles.length})`, `الكل (${editions.articles.length})`)}
-                </button>
-                {activeTopics.map((topic) => {
-                  const active = selectedTopic === topic.id;
-                  const count = editions.articles.filter((a) => a.topicId === topic.id).length;
-                  return (
-                    <button
-                      key={topic.id}
-                      type="button"
-                      onClick={() => setSelectedTopic(topic.id)}
-                      className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-300 ${
-                        active
-                          ? 'bg-gold-metallic text-charcoal'
-                          : 'border border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'
-                      }`}
-                    >
-                      {isArabic ? topic.shortAr : topic.shortEn} ({count})
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
 
           {visibleArticles.length > 0 ? (
-            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {visibleArticles.map((art, idx) => (
                 <ReadCard
                   key={art.id ?? idx}
@@ -112,13 +70,13 @@ export function EditorialSections({
                       alt={isArabic && art.titleAr ? art.titleAr : art.title}
                       fallbackSrc="/assets/germien-amer-book-signing.webp"
                     />
-                    {(art.topicEn || art.category) && (
-                      <span className="absolute top-3 start-3 rounded-full bg-charcoal/85 px-3 py-1 text-[11px] font-bold text-gold-light backdrop-blur-sm">
-                        {isArabic ? art.topicAr || art.categoryAr || art.category : art.topicEn || art.category}
+                    {art.category && (
+                      <span className="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-charcoal/85 px-3 py-1 text-[11px] font-bold leading-snug text-gold-light backdrop-blur-sm">
+                        {isArabic ? art.categoryAr || art.category : art.category}
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p className="text-xs font-semibold text-neutral-500">
                         {dateLabel(art.date) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
@@ -149,7 +107,7 @@ export function EditorialSections({
             <p className="mt-10 rounded-3xl border border-[#eae4d7] bg-white p-8 text-center text-sm text-neutral-500">
               {editions.loading
                 ? t('Loading articles from Influencer Planet…', 'جارٍ تحميل المقالات من كوكب المؤثرين…')
-                : t('No articles match this category right now.', 'لا توجد مقالات مطابقة لهذا التصنيف حالياً.')}
+                : t('No articles to show right now.', 'لا توجد مقالات لعرضها حالياً.')}
             </p>
           )}
 
@@ -160,8 +118,8 @@ export function EditorialSections({
               className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
             >
               {t(
-                `View all articles (${filteredArticles.length})`,
-                `عرض جميع المقالات (${filteredArticles.length})`
+                `View all articles (${editions.articles.length})`,
+                `عرض جميع المقالات (${editions.articles.length})`
               )}
               <ArrowRight size={14} />
             </a>
