@@ -61,10 +61,6 @@ export const platformIdentity = {
     'نعمل على تطوير مهارات المؤثرين وتنمية قدراتهم على التأثير الحقيقي، وليس مجرد الترويج أو ملاحقة أعداد المتابعين.',
     'نهتم بالمعرفة، والمصداقية، والمهارات المهنية، والأثر الإيجابي المستدام في المجتمع.',
   ],
-  visionEn:
-    'To become a leading professional destination for influencers, contributing to the development of a knowledgeable, skilled, responsible, and influential generation of content creators.',
-  visionAr:
-    'أن يصبح كوكب المؤثرين وجهة مهنية رائدة ومتخصصة للمؤثرين وصناع المحتوى، تسهم في إعداد جيل جديد من المؤثرين يمتلك المعرفة والمهارة والمسؤولية والقدرة على صناعة تأثير حقيقي ومستدام في المجتمع.',
   promiseEn:
     'At Influencers Planet, your journey does not end when you gain followers. It begins when you decide to grow.',
   promiseAr:

@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { about } from '../content/about';
 import { brandTaglines, planetHubs, platformIdentity } from '../content/services';
 import { useLanguage } from '../lib/language';
 import { PageHero, PillLink, type Navigate } from './PageParts';
@@ -82,7 +83,7 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
         <section className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-charcoal p-8 text-white">
             <h2 className="font-display text-xl font-semibold text-gold-light">{t('Our Vision', 'رؤيتنا')}</h2>
-            <p className="mt-4 text-base leading-relaxed text-neutral-200">{t(platformIdentity.visionEn, platformIdentity.visionAr)}</p>
+            <p className="mt-4 text-base leading-relaxed text-neutral-200">{t(about.visionEn, about.visionAr)}</p>
           </div>
           <div className="rounded-3xl border border-gold/30 bg-[#faf6eb] p-8">
             <h2 className="font-display text-xl font-semibold text-gold-ink">{t('Our Promise', 'وعدنا لك')}</h2>

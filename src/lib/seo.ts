@@ -74,9 +74,9 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     titleEn: 'About Influencer Planet | Vision, Mission & Objectives',
     titleAr: 'من نحن | كوكب المؤثرين — الرؤية والرسالة والأهداف',
     descriptionEn:
-      'Influencer Planet is the first specialized media and knowledge platform for the digital influence industry. Learn about our vision, mission and strategic objectives.',
+      'Influencer Planet is an independent bilingual media, knowledge and professional development platform for digital influence. Read our vision, mission and objectives.',
     descriptionAr:
-      'كوكب المؤثرين أول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي. تعرّف على رؤيتنا ورسالتنا وأهدافنا الاستراتيجية.',
+      'كوكب المؤثرين منصة إعلامية ومعرفية ومهنية مستقلة متخصصة في تطوير صناعة التأثير الرقمي واقتصاد صناع المحتوى. تعرّف على رؤيتنا ورسالتنا وأهدافنا.',
     crumbEn: 'About us',
     crumbAr: 'من نحن',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },

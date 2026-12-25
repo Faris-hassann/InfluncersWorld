@@ -2,16 +2,15 @@ import type { MouseEvent } from 'react';
 import {
   ArrowRight,
   BookOpen,
-  Compass,
   Eye,
+  Flag,
   Globe2,
   ShieldCheck,
   Sparkles,
   Target,
   Wifi,
 } from 'lucide-react';
-import BilingualCopy from './BilingualCopy';
-import { documents } from '../content/documents';
+import { about } from '../content/about';
 import { useLanguage } from '../lib/language';
 
 const aboutPhones = [
@@ -99,17 +98,7 @@ export function AboutPage({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t, lh } = useLanguage();
-
-  const overviewParagraphs = isArabic
-    ? documents.overviewAr.slice(1)
-    : documents.overviewEn.slice(1);
-  const objectivesIntro = isArabic
-    ? documents.objectivesAr.slice(1, 4)
-    : documents.objectivesEn.slice(1, 4);
-  const objectivesList = isArabic
-    ? documents.objectivesAr.slice(4)
-    : documents.objectivesEn.slice(4);
+  const { t, lh } = useLanguage();
 
   return (
     <div className="bg-white">
@@ -154,7 +143,7 @@ export function AboutPage({
                 <Target size={14} />
               </div>
               <p className="mt-2 font-display text-3xl font-bold tracking-tight">
-                {t('7 Objectives', '٧ أهداف')}
+                {t('6 Objectives', '٦ أهداف')}
               </p>
               <p className="mt-1 text-xs text-neutral-300">
                 {t('Research, ethics & sustainability', 'البحث والأخلاقيات والاستدامة')}
@@ -171,10 +160,7 @@ export function AboutPage({
               </h1>
 
               <p className="mx-auto mt-5 max-w-[58ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
-                {t(
-                  'A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry',
-                  'اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.'
-                )}
+                {t(about.introEn, about.introAr)}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -314,111 +300,55 @@ export function AboutPage({
         </div>
       </section>
 
-      {/* Full Overview Section */}
-      <section id="about-overview" className="relative mx-auto max-w-[1240px] px-4 py-14 sm:px-6">
-        <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-white p-8 sm:p-12 shadow-bento">
-          <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-45" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-[#faf6eb] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-              <Compass size={13} />
-              {t('Platform Overview', 'نبذة عن المنصة')}
-            </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-4xl">
-              {t(
-                'Understanding, Analyzing, and Advancing Digital Influence',
-                'فهم وتحليل وتطوير صناعة التأثير الرقمي'
-              )}
-            </h2>
-            <div className="mt-6 space-y-4">
-              {overviewParagraphs.map((paragraph, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-neutral-700">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Strategic Objectives Section */}
-      <section className="relative mx-auto max-w-[1240px] px-4 py-8 sm:px-6">
-        <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-[#faf9f6] p-8 sm:p-12 shadow-bento">
-          <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-50" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-charcoal px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-light">
-              <Target size={13} />
-              {t('Strategic Objectives', 'الأهداف الاستراتيجية')}
-            </span>
-            <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-4xl">
-              {objectivesIntro[0]}
-            </h2>
-            <div className="mt-4 space-y-3 max-w-[75ch]">
-              {objectivesIntro.slice(1).map((line, idx) => (
-                <p key={idx} className="text-base leading-relaxed text-neutral-700">
-                  {line}
-                </p>
-              ))}
-            </div>
-
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {objectivesList.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-4 rounded-2xl border border-[#eae4d7] bg-white p-5 shadow-sm"
-                >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold-metallic font-display text-xs font-bold text-charcoal">
-                    {idx + 1}
-                  </span>
-                  <p className="text-sm leading-relaxed text-neutral-700">
-                    {item.replace(/^\d+\.\s*/, '')}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Vision & Mission Section */}
-      <section className="mx-auto max-w-[1240px] px-4 pt-10 pb-20 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="relative overflow-hidden lg:col-span-5 rounded-[32px] border border-[#eae4d7] bg-charcoal p-8 sm:p-10 text-white shadow-bento">
+      {/* Vision & Mission */}
+      <section className="mx-auto max-w-[1240px] px-4 pt-14 sm:px-6">
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-charcoal p-8 text-white shadow-bento sm:p-10">
             <div aria-hidden="true" className="editorial-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
             <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-full bg-gold-metallic px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-charcoal">
-                <Eye size={13} />
+              <h2 className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-gold-light sm:text-3xl">
+                <Eye size={24} />
                 {t('Our Vision', 'رؤيتنا')}
-              </span>
-              <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                {t(
-                  'Leading Knowledge & Thought Leadership',
-                  'الريادة الفكرية والمعرفية في إعلام المؤثرين'
-                )}
               </h2>
-              <div className="mt-5 space-y-4">
-                {(isArabic ? documents.visionAr.slice(1) : documents.visionEn.slice(1)).map(
-                  (paragraph, idx) => (
-                    <p key={idx} className="text-base leading-relaxed text-neutral-200">
-                      {paragraph}
-                    </p>
-                  )
-                )}
-              </div>
+              <p className="mt-5 text-lg leading-relaxed text-neutral-100">{t(about.visionEn, about.visionAr)}</p>
             </div>
           </div>
 
-          <div className="relative overflow-hidden lg:col-span-7 rounded-[32px] border border-[#eae4d7] bg-white p-8 sm:p-10 shadow-bento">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-white p-8 shadow-bento sm:p-10">
             <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-35" />
             <div className="relative">
-              <BilingualCopy
-                english={documents.missionEn}
-                arabic={documents.missionAr}
-                englishTitle="Our Mission"
-                arabicTitle="رسالتنا"
-                skipEnglish={1}
-                skipArabic={1}
-              />
+              <h2 className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-3xl">
+                <Flag size={24} className="text-gold-dark" />
+                {t('Our Mission', 'رسالتنا')}
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-neutral-700">{t(about.missionEn, about.missionAr)}</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Objectives */}
+      <section className="mx-auto max-w-[1240px] px-4 pt-6 pb-20 sm:px-6">
+        <div className="relative overflow-hidden rounded-[32px] border border-[#eae4d7] bg-[#faf9f6] p-8 shadow-bento sm:p-12">
+          <div aria-hidden="true" className="editorial-dot-pattern pointer-events-none absolute inset-0 opacity-50" />
+          <div className="relative">
+            <h2 className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight text-charcoal sm:text-4xl">
+              <Target size={26} className="text-gold-dark" />
+              {t('Our Objectives', 'أهدافنا')}
+            </h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-2">
+              {about.objectives.map((objective, idx) => (
+                <li
+                  key={objective.en}
+                  className="flex items-center gap-4 rounded-2xl border border-[#eae4d7] bg-white p-5 shadow-sm"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-metallic font-display text-sm font-bold text-charcoal">
+                    {t(String(idx + 1), (idx + 1).toLocaleString('ar-EG'))}
+                  </span>
+                  <p className="text-base font-medium leading-relaxed text-charcoal">{t(objective.en, objective.ar)}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
