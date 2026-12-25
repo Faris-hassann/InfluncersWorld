@@ -72,7 +72,10 @@ export function CodeOfConductPage({
                 {t(
                   'Code of Conduct for Influencer & Content Creators',
                   'ميثاق الشرف المهني والأخلاقي للمؤثرين وصُنّاع المحتوى'
-                )}
+                )}{' '}
+              <span className="inline-block whitespace-nowrap rounded-full bg-gold-metallic px-3.5 py-1 align-middle text-sm font-bold tracking-normal text-charcoal">
+                {t('Proposed', 'مقترح')}
+              </span>
               </h1>
 
               <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
@@ -120,19 +123,19 @@ export function CodeOfConductPage({
             <p>
               {t(
                 'In recognition of the influential role played by influencer and content creators in shaping digital public opinion and promoting digital literacy among millions of followers, and in pursuit of the highest standards of integrity, credibility, and transparency in their collaborations with brands.',
-                'انطلاقا من الدور المؤثر للإنفلونسر وصُنّاع المحتوى في صناعة وتشكيل الرأي العام الديجيتال وتعزيز الثقافة الرقمية لملايين المتابعين، وحرصًا على ضمان أعلى معايير النزاهة والمصداقية والشفافية في التعاون مع العلامات التجارية،'
+                'انطلاقًا من الدور المؤثر للمؤثرين وصُنّاع المحتوى في تشكيل الرأي العام الرقمي وتعزيز الثقافة الرقمية لملايين المتابعين، وحرصًا على ضمان أعلى معايير النزاهة والمصداقية والشفافية في التعاون مع العلامات التجارية،'
               )}
             </p>
             <p>
               {t(
                 'Influencer Planet presents a proposed Professional and Ethical Code of Conduct for influencer and content creators, following an in-depth review of several international media codes of ethics and professional conduct.',
-                'يُقدّم كوكب المؤثرين مقترحًا لميثاق شرف مهني وأخلاقي للإنفلونسر وصُنّاع المحتوى، وذلك عقب دراسة دقيقة لنماذج عدة من مواثيق الشرف الإعلامية الدولية.'
+                'يُقدّم كوكب المؤثرين مقترحًا لميثاق شرف مهني وأخلاقي للمؤثرين وصُنّاع المحتوى، وذلك عقب دراسة دقيقة لعدد من مواثيق الشرف الإعلامية الدولية.'
               )}
             </p>
             <p className="font-semibold text-charcoal">
               {t(
                 'This proposed Code has been designed to serve as a professional and ethical reference framework to be adopted by influencer, content creators, and media organizations in all their media-related activities.',
-                'صُمّم الميثاق المقترح هذا ليكون مرجعًا مهنيًا وأخلاقيًا يلتزم به الإنفلونسر وصُنّاع المحتوى والمؤسسات الإعلامية في جميع أنشطتهم الإعلامية.'
+                'صُمّم هذا الميثاق المقترح ليكون مرجعًا مهنيًا وأخلاقيًا يلتزم به المؤثرون وصُنّاع المحتوى والمؤسسات الإعلامية في جميع أنشطتهم الإعلامية.'
               )}
             </p>
           </div>

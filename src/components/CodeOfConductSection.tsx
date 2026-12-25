@@ -19,7 +19,7 @@ export const charterTabs = [
     shortAr: '١. المبادئ العامة',
     icon: ShieldCheck,
     descEn: 'The proposed Professional and Ethical Code of Conduct is based on five fundamental principles:',
-    descAr: 'ينص ميثاق الشرف المهني والأخلاقي المقترح على خمس مبادئ عامة، وهي:',
+    descAr: 'يقوم ميثاق الشرف المهني والأخلاقي المقترح على خمسة مبادئ عامة، وهي:',
     items: [
       {
         titleEn: 'Credibility',
@@ -43,7 +43,7 @@ export const charterTabs = [
         titleEn: 'Responsibility',
         titleAr: 'المسؤولية',
         textEn: 'Recognizing the impact of media messages directed at audiences, particularly younger age groups.',
-        textAr: 'الوعي بتأثير الرسائل الإعلامية الموجّهة للجمهور، خاصة الفئات العمرية الصغيرة.',
+        textAr: 'الوعي بتأثير الرسائل الإعلامية الموجّهة للجمهور، وخاصةً الفئات العمرية الأصغر سنًا.',
       },
       {
         titleEn: 'Legal Compliance',
@@ -61,7 +61,7 @@ export const charterTabs = [
     shortAr: '٢. الالتزام المهني',
     icon: CheckCircle2,
     descEn: 'Influencer and content creators shall adhere to four professional standards:',
-    descAr: 'يلتزم الإنفلونسر وصانع المحتوى بأربع أسس مهنية، وهم:',
+    descAr: 'يلتزم المؤثرون وصُنّاع المحتوى بأربعة أسس مهنية، وهي:',
     items: [
       {
         titleEn: 'Timely Delivery',
@@ -85,7 +85,7 @@ export const charterTabs = [
         titleEn: 'Campaign Confidentiality',
         titleAr: 'حفظ أسرار الحملات',
         textEn: 'Maintaining the confidentiality of advertising campaigns and refraining from disclosing campaign-related information before or after publication without prior authorization.',
-        textAr: 'حفظ أسرار الحملات الإعلانية وعدم إفشائها قبل أو بعد النشر دون إذن.',
+        textAr: 'الحفاظ على سرية الحملات الإعلانية وعدم إفشاء معلوماتها قبل النشر أو بعده دون إذن مسبق.',
       },
     ],
   },
@@ -97,7 +97,7 @@ export const charterTabs = [
     shortAr: '٣. الالتزام الأخلاقي',
     icon: Scale,
     descEn: 'Influencer and content creators shall adhere to four ethical standards:',
-    descAr: 'يلتزم الإنفلونسر وصانع المحتوى بأربع أسس أخلاقية، وهم:',
+    descAr: 'يلتزم المؤثرون وصُنّاع المحتوى بأربعة أسس أخلاقية، وهي:',
     items: [
       {
         titleEn: 'Public Safety & Cyber Protection',
@@ -157,7 +157,7 @@ export const charterTabs = [
         titleEn: 'Acknowledgment Statement',
         titleAr: 'نص الإقرار المقترح',
         textEn: 'I/We, the undersigned, (Name of Influencer/Content Creator), hereby acknowledge that I/we have read and understood this Code of Conduct and agree to comply with all its provisions. I/We further acknowledge that any breach of its provisions may result in the appropriate legal or administrative measures.',
-        textAr: 'أُقرّ أنا/نحن، (اسم الإنفلونسر/صانع المحتوى)، بالاطلاع على هذا الميثاق وفهمه والالتزام بكافة بنوده، علمًا بأن أي إخلال بأيٍّ من بنوده، قد يترتب عليه إجراءات قانونية أو إدارية.',
+        textAr: 'أُقرّ أنا/نحن، (اسم المؤثر/صانع المحتوى)، بالاطلاع على هذا الميثاق وفهمه والالتزام بجميع بنوده، علمًا بأن أي إخلال بأيٍّ منها قد يترتب عليه إجراءات قانونية أو إدارية.',
       },
     ],
     signatureEn: 'Signature: ____________________   |   Name: ____________________   |   Date: _______ / ____ / _____',
@@ -191,7 +191,10 @@ export function CodeOfConductSection({
               {t(
                 'Code of Conduct for Influencer and Content Creators',
                 'ميثاق الشرف المهني والأخلاقي للمؤثرين وصُنّاع المحتوى'
-              )}
+              )}{' '}
+              <span className="inline-block whitespace-nowrap rounded-full bg-gold-metallic px-3.5 py-1 align-middle text-sm font-bold tracking-normal text-charcoal">
+                {t('Proposed', 'مقترح')}
+              </span>
             </h2>
             <p className="mt-3 font-display text-base font-medium text-gold-ink sm:text-lg">
               {t(
@@ -205,13 +208,13 @@ export function CodeOfConductSection({
             <p>
               {t(
                 'In recognition of the influential role played by influencers and content creators in shaping digital public opinion and promoting digital literacy among millions of followers, and in pursuit of the highest standards of integrity, credibility, and transparency in their collaborations with brands, Influencer Planet presents a proposed Professional and Ethical Code of Conduct following an in-depth review of several international media codes of ethics and professional conduct.',
-                'انطلاقا من الدور المؤثر للإنفلونسر وصُنّاع المحتوى في صناعة وتشكيل الرأي العام الديجيتال وتعزيز الثقافة الرقمية لملايين المتابعين، وحرصًا على ضمان أعلى معايير النزاهة والمصداقية والشفافية في التعاون مع العلامات التجارية، يُقدّم كوكب المؤثرين مقترحًا لميثاق شرف مهني وأخلاقي للإنفلونسر وصُنّاع المحتوى، وذلك عقب دراسة دقيقة لنماذج عدة من مواثيق الشرف الإعلامية الدولية.'
+                'انطلاقًا من الدور المؤثر للمؤثرين وصُنّاع المحتوى في تشكيل الرأي العام الرقمي وتعزيز الثقافة الرقمية لملايين المتابعين، وحرصًا على ضمان أعلى معايير النزاهة والمصداقية والشفافية في التعاون مع العلامات التجارية، يُقدّم كوكب المؤثرين مقترحًا لميثاق شرف مهني وأخلاقي للمؤثرين وصُنّاع المحتوى، وذلك عقب دراسة دقيقة لعدد من مواثيق الشرف الإعلامية الدولية.'
               )}
             </p>
             <p className="font-medium text-charcoal">
               {t(
                 'Designed as a professional and ethical reference framework to be adopted by influencers, content creators, and media organizations in all their media-related activities.',
-                'صُمّم الميثاق المقترح هذا ليكون مرجعًا مهنيًا وأخلاقيًا يلتزم به الإنفلونسر وصُنّاع المحتوى والمؤسسات الإعلامية في جميع أنشطتهم الإعلامية.'
+                'صُمّم هذا الميثاق المقترح ليكون مرجعًا مهنيًا وأخلاقيًا يلتزم به المؤثرون وصُنّاع المحتوى والمؤسسات الإعلامية في جميع أنشطتهم الإعلامية.'
               )}
             </p>
           </div>
