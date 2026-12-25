@@ -65,7 +65,7 @@ export function ResearchPage({
             </p>
 
             <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
-              {t('Research, Reports & Policy Frameworks.', 'الأبحاث والتقارير والأطر المهنية.')}
+              {t('Research That Understands Influence. Knowledge That Shapes Its Future.', 'الأبحاث العلمية والمعرفة المهنية.. دليل صناعة التأثير.. وترسم مستقبله')}
             </h1>
 
             <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
