@@ -5,8 +5,7 @@ export type ArticleTopicId =
   | 'marketing-economy'
   | 'ethics-regulations'
   | 'social-impact'
-  | 'research-publications'
-  | 'community';
+  | 'research-publications';
 
 export interface ArticleTopic {
   id: ArticleTopicId;
@@ -82,15 +81,6 @@ export const ARTICLE_TOPICS: readonly ArticleTopic[] = [
     descriptionEn: 'Academic studies, media analyses, books, and evidence-based reports.',
     descriptionAr: 'الدراسات الأكاديمية والتحليلات الإعلامية والكتب والتقارير البحثية الموثقة.',
   },
-  {
-    id: 'community',
-    nameEn: 'Community',
-    nameAr: 'المجتمع',
-    shortEn: 'Community',
-    shortAr: 'المجتمع',
-    descriptionEn: 'Creator stories, networking initiatives, industry dialogues, and collaborative milestones.',
-    descriptionAr: 'قصص صناع المحتوى ومبادرات التشبيك والحوارات المهنية والأنشطة المجتمعية.',
-  },
 ] as const;
 
 export function getTopicById(id?: string | null): ArticleTopic | undefined {
@@ -109,9 +99,8 @@ export function resolveArticleTopic(input: {
   description?: string | null;
 }): ArticleTopic {
   const cat = `${input.category ?? ''} ${input.categoryAr ?? ''}`.toLowerCase();
-  const text = `${input.title ?? ''} ${input.titleAr ?? ''} ${input.description ?? ''}`.toLowerCase();
 
-  // Direct match if CMS category already uses one of the 8 topic names
+  // Direct match if the CMS category already uses one of the topic names
   for (const topic of ARTICLE_TOPICS) {
     if (cat.includes(topic.nameEn.toLowerCase()) || cat.includes(topic.nameAr.toLowerCase())) {
       return topic;
@@ -165,10 +154,6 @@ export function resolveArticleTopic(input: {
     )
   ) {
     return ARTICLE_TOPICS[6]; // Research & Publications
-  }
-
-  if (/community|event|forum|summit|network|مجتمع|فعالية|منتدى|تشبيك/.test(text)) {
-    return ARTICLE_TOPICS[7]; // Community
   }
 
   return ARTICLE_TOPICS[0]; // Influencer Industry (default)

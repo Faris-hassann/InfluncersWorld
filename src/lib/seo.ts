@@ -191,12 +191,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/media-center': {
     path: '/media-center/',
     pageType: 'CollectionPage',
-    titleEn: 'Media Center | News, Podcast & Events | Influencer Planet',
+    titleEn: 'Media Center | News, Interviews, Events & Press Kit | Influencer Planet',
     titleAr: 'المركز الإعلامي | الأخبار والبودكاست والفعاليات | كوكب المؤثرين',
     descriptionEn:
-      'The Influencer Planet media center: latest news, podcast episodes, event coverage and a direct contact for journalists and media organizations.',
+      'The Influencer Planet media center: news and press releases, podcast and interviews, events, articles, a press kit and a direct contact for journalists.',
     descriptionAr:
-      'المركز الإعلامي لكوكب المؤثرين: أحدث الأخبار وحلقات البودكاست وتغطية الفعاليات وقناة تواصل مباشرة للصحفيين والمؤسسات الإعلامية.',
+      'المركز الإعلامي لكوكب المؤثرين: الأخبار والبيانات الصحفية والبودكاست واللقاءات والفعاليات والمقالات والملف الصحفي وقناة تواصل مباشرة للصحفيين.',
     crumbEn: 'Media Center',
     crumbAr: 'المركز الإعلامي',
     image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
@@ -217,6 +217,21 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
     changefreq: 'monthly',
     priority: 0.8,
+  },
+  '/knowledge-hub/industry-briefing': {
+    path: '/knowledge-hub/industry-briefing/',
+    pageType: 'WebPage',
+    titleEn: 'Influencer Industry News, Trends & Events 2027 | Influencer Planet',
+    titleAr: 'أخبار صناعة التأثير واتجاهاتها وفعالياتها ٢٠٢٧ | كوكب المؤثرين',
+    descriptionEn:
+      'Influencer industry news from Egypt, the Arab region and the world, seven trends to watch in 2027 and upcoming creator economy conferences, with sources.',
+    descriptionAr:
+      'أخبار صناعة التأثير من مصر والمنطقة العربية والعالم، وسبعة اتجاهات تستحق المتابعة في ٢٠٢٧، وأبرز مؤتمرات اقتصاد صناع المحتوى مع المصادر.',
+    crumbEn: 'Industry briefing',
+    crumbAr: 'ملف الصناعة',
+    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    changefreq: 'monthly',
+    priority: 0.7,
   },
   '/educational-hub': {
     path: '/educational-hub/',
@@ -313,9 +328,9 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     titleEn: 'Dr. Germien Amer | Author, Media Leader & Founder',
     titleAr: 'د. جرمين عامر | كاتبة وإعلامية ومؤسِّسة كوكب المؤثرين',
     descriptionEn:
-      'Dr. Germien Amer: founder of Influencer Planet, Head of Corporate & Internal Communications at The United Bank, PhD in Mass Communication and author of eight books.',
+      'Dr. Germien Amer: founder of Influencer Planet, media professional, author of seven published books and researcher. Biography, timeline, publications, awards and memberships.',
     descriptionAr:
-      'د. جرمين عامر مؤسِّسة كوكب المؤثرين، رئيس قطاع الاتصال المؤسسي والداخلي بالمصرف المتحد، دكتوراه في الإعلام ومؤلفة ثمانية كتب في إعلام المؤثرين.',
+      'د. جرمين عامر مؤسِّسة كوكب المؤثرين، كاتبة وباحثة وإعلامية صدر لها سبعة كتب. السيرة الذاتية والخط الزمني والإصدارات والجوائز والعضويات.',
     crumbEn: 'Founder',
     crumbAr: 'المؤسسة',
     image: DEFAULT_IMAGE,
@@ -631,12 +646,12 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@type': 'Person',
       '@id': ids.person,
       name: 'Dr. Germien Amer',
-      alternateName: 'د. جرمين عامر',
+      alternateName: ['د. چرمين عامر', 'د. جرمين عامر'],
       url: abs('/founder/'),
       image: abs(DEFAULT_IMAGE.url),
-      jobTitle: 'Head of Corporate & Internal Communications',
+      jobTitle: 'Head of Corporate Communication',
       description:
-        'Egyptian media and corporate communication leader, author of eight books and researcher in influencer media; founder of Influencer Planet.',
+        'Egyptian media and corporate communication leader, author of seven published books and researcher in influencer media; founder of Influencer Planet.',
       nationality: { '@type': 'Country', name: 'Egypt' },
       worksFor: { '@type': 'Organization', name: 'The United Bank' },
       hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'PhD in Mass Communication' },
@@ -654,8 +669,8 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
         { '@type': 'CollegeOrUniversity', name: 'Lincoln University College' },
       ],
       memberOf: [
-        { '@type': 'Organization', name: 'General Union of Egyptian Writers' },
-        { '@type': 'Organization', name: 'Arab Media Professionals Union' },
+        { '@type': 'Organization', name: 'Egyptian Writers’ Union' },
+        { '@type': 'Organization', name: 'Arab Media Union' },
       ],
       award: [
         'Inspirers of Change Award, Leaders Platform (2024)',

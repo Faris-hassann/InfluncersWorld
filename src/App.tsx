@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { AboutBento } from './components/AboutBento';
 import { AboutPage } from './components/AboutPage';
 import { BooksSection } from './components/BooksSection';
+import { BriefingPage } from './components/Briefing';
 import { CodeOfConductPage } from './components/CodeOfConductPage';
 import { CodeOfConductSection } from './components/CodeOfConductSection';
 import { CollaborationAgreementPage } from './components/CollaborationAgreementPage';
@@ -178,6 +179,8 @@ function AppShell({
           <JoinPage key={joinRole.id} roleId={joinRole.id} onNavigate={handleNavigate} />
         ) : hubId ? (
           <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
+        ) : normalizedPath === '/knowledge-hub/industry-briefing' ? (
+          <BriefingPage onNavigate={handleNavigate} />
         ) : isWhy ? (
           <WhyPage onNavigate={handleNavigate} />
         ) : isMediaCenter ? (
