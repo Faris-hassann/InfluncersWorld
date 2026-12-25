@@ -104,9 +104,9 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     titleEn: 'For Brands & Agencies | Partner with Influencer Planet',
     titleAr: 'للعلامات التجارية والوكالات | شراكات كوكب المؤثرين',
     descriptionEn:
-      'Submit a campaign or partnership inquiry for brands and agencies: creator matching, ethical influencer marketing, corporate workshops, and specialized consultancy.',
+      'Influencer Planet helps brands and institutions build credible influencer partnerships through strategic creator selection, campaign consultancy and professional standards.',
     descriptionAr:
-      'أرسل استفسار حملتك أو شراكتك للعلامات التجارية والوكالات: اختيار المؤثرين وتسويق أخلاقي وورش تدريبية واستشارات متخصصة.',
+      'يساعد كوكب المؤثرين المؤسسات والعلامات التجارية على بناء شراكات موثوقة مع صناع المحتوى من خلال الاختيار الاستراتيجي للمؤثرين واستشارات الحملات والمعايير المهنية.',
     crumbEn: 'For Brands',
     crumbAr: 'للعلامات التجارية',
     image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },

@@ -152,17 +152,17 @@ export function ForBrandsPage({
               {t('For Brands, Agencies & Institutions', 'للعلامات التجارية والوكالات والمؤسسات')}
             </p>
 
-            <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
+            <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl sm:leading-[1.15]">
               {t(
-                'Partner with Credible, Knowledge-Driven Influence.',
-                'شراكات تأثير موثوقة قائمة على المعرفة والاحترافية.'
+                'Find the Right Influence. Build the Right Connection. Create Measurable Impact.',
+                'استثمر في شراكات ناجحة.. لتحقق أثر .. قابل للقياس.'
               )}
             </h1>
 
             <p className="mx-auto mt-5 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
               {t(
-                'Tell us your campaign goals, target audience, and timeline. Influencer Planet connects brands and agencies with ethical creators, specialized consultancy, and measurable impact.',
-                'شاركنا أهداف حملتك والجمهور المستهدف والجدول الزمني. يربط كوكب المؤثرين العلامات التجارية والوكالات بصناع محتوى موثوقين واستشارات متخصصة وتأثير قابل للقياس.'
+                'Influencer Planet helps brands and institutions develop credible influencer partnerships through strategic creator selection, campaign consultancy, professional standards and audience-focused communication.',
+                'يساعد كوكب المؤثرين المؤسسات والعلامات التجارية على بناء شراكات مهنية موثوقة مع صناع المحتوى، من خلال الاختيار الاستراتيجي للمؤثرين، واستشارات الحملات، والمعايير المهنية، والاتصال الموجه للجمهور.'
               )}
             </p>
           </div>
