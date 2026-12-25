@@ -204,8 +204,14 @@ export function Hero({
 
             <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
               {t(
-                'Serving influencers, content creators, brands, media professionals, and researchers — where influencers grow, knowledge leads, and influence becomes a profession.',
-                'نخدم المؤثرين وصناع المحتوى والعلامات التجارية والإعلاميين والباحثين — حيث ينمو المؤثرون، وتقود المعرفة، ويصبح التأثير مهنة احترافية.'
+                'A specialized bilingual media, knowledge and professional development platform dedicated to advancing the influencer industry and the creator economy.',
+                'منصة إعلامية ومعرفية ومهنية متخصصة في صناعة التأثير الرقمي واقتصاد صناع المحتوى.'
+              )}
+            </p>
+            <p className="mx-auto mt-3 max-w-[68ch] text-sm leading-relaxed text-neutral-300 sm:text-base">
+              {t(
+                'Connecting influencers, brands, researchers and media professionals through knowledge, professional development, responsible communication and meaningful opportunities.',
+                'نجمع المؤثرين والعلامات التجارية والباحثين والمتخصصين في الإعلام والاتصال، من خلال المعرفة والتطوير المهني والتأثير المسؤول وخلق فرص التعاون.'
               )}
             </p>
 
