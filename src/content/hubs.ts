@@ -6,14 +6,14 @@ export type HubId = 'educational-hub' | 'knowledge-hub' | 'consultation-hub' | '
 export const hubIds: readonly HubId[] = ['educational-hub', 'knowledge-hub', 'consultation-hub', 'stardom-hub', 'community-hub'];
 
 /** Page headlines. A hub without one uses its own name as the headline. */
-export const hubHeadlines: Partial<Record<HubId, Text>> = {
+export const hubHeadlines: Partial<Record<HubId, Text & { introEn?: string; introAr?: string }>> = {
   'knowledge-hub': { en: 'Learn the Skills Behind Meaningful Influence.', ar: 'تعلّم المهارات التي تصنع تأثيرًا' },
   'consultation-hub': {
     en: 'Turn Your Influence into an Advantage Strategy.',
     ar: 'حوّل تأثيرك إلى استثمار مهني استراتيجي.',
   },
-  'stardom-hub': { en: 'Discover Your Talent. Build Your Personal Brand.', ar: 'اكتشف موهبتك.. وابنِ علامتك الشخصية' },
-  'community-hub': { en: 'Connect. Collaborate. Create Impact.', ar: 'تواصل وتعاون معنا.. واصنع تأثيرًا' },
+  'stardom-hub': { en: 'Discover Your Talent. Build Your Personal Brand.', ar: 'اكتشف موهبتك.. وابنِ علامتك الشخصية', introEn: 'Apply to be considered for branding, media visibility and development support.', introAr: 'قدّم طلبك للحصول على دعم في بناء العلامة الشخصية والظهور الإعلامي وتنمية الموهبة.' },
+  'community-hub': { en: 'Connect. Collaborate. Create Impact.', ar: 'تواصل وتعاون معنا.. واصنع تأثيرًا', introEn: 'Meet creators, experts, media professionals and brands through events and shared initiatives.', introAr: 'التقِ بصناع المحتوى والخبراء والإعلاميين والعلامات التجارية من خلال الفعاليات والمبادرات المشتركة.' },
 };
 
 /**

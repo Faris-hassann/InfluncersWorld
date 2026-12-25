@@ -22,6 +22,7 @@ import type { Editions, ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { HubApplyForm } from './HubApplyForm';
 import { ConsultationSections, StardomSections } from './HubSections';
+import { KnowledgeSections } from './KnowledgeSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type LinkCard, type Navigate } from './PageParts';
 
 const articles: LinkCard = { href: '/articles/', icon: BookOpen, titleEn: 'Articles', titleAr: 'المقالات', textEn: 'Columns and analysis on digital influence and media ethics.', textAr: 'مقالات وتحليلات حول التأثير الرقمي وأخلاقيات الإعلام.' };
@@ -32,9 +33,9 @@ const hubPages: Record<HubId, { icon: LucideIcon; links: readonly LinkCard[] }> 
   'knowledge-hub': {
     icon: BookOpen,
     links: [
-      articles,
       { href: '/research/', icon: FileSpreadsheet, titleEn: 'Research & Reports', titleAr: 'الأبحاث والتقارير', textEn: 'Studies, frameworks, and reference documents.', textAr: 'دراسات وأطر مهنية ووثائق مرجعية.' },
       { href: '/#books', icon: GraduationCap, titleEn: 'Books & Publications', titleAr: 'الكتب والإصدارات', textEn: 'Dr. Germien Amer’s published books.', textAr: 'إصدارات د. جرمين عامر.' },
+      { href: '/join/research-contributor/', icon: Users, titleEn: 'Contribute Research', titleAr: 'ساهم بأبحاثك', textEn: 'Join as a research contributor.', textAr: 'انضم كمساهم بحثي.' },
       { href: '/podcasts/', icon: Mic2, titleEn: 'Podcast', titleAr: 'البودكاست', textEn: 'The #Influencer_Planet podcast on Cairo Business Radio.', textAr: 'بودكاست كوكب المؤثرين على راديو بيزنس القاهرة.' },
     ],
   },
@@ -101,7 +102,7 @@ export function HubPage({
         icon={page.icon}
         badge={headline ? t(hub.titleEn, hub.titleAr) : t('Influencer Planet Hubs', 'مراكز كوكب المؤثرين')}
         title={headline ? t(headline.en, headline.ar) : t(hub.titleEn, hub.titleAr)}
-        intro={t(hub.taglineEn, hub.taglineAr)}
+        intro={t(headline?.introEn ?? hub.taglineEn, headline?.introAr ?? hub.taglineAr)}
       >
         <PillLink href={`${hub.href}#apply`} onNavigate={onNavigate}>{t(form.buttonEn, form.buttonAr)}</PillLink>
       </PageHero>
@@ -137,6 +138,7 @@ export function HubPage({
             }}
           />
         )}
+        {hubId === 'knowledge-hub' && <KnowledgeSections editions={editions} onRead={onRead} onNavigate={onNavigate} />}
         {hubId === 'stardom-hub' && <StardomSections onNavigate={onNavigate} />}
 
         <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />
@@ -148,9 +150,6 @@ export function HubPage({
           <LinkCards cards={page.links} onNavigate={onNavigate} />
         </section>
 
-        {hubId === 'knowledge-hub' && (
-          <EditionStrip title={t('Latest Articles', 'أحدث المقالات')} items={editions.articles} allHref="/articles/" onRead={onRead} onNavigate={onNavigate} />
-        )}
         {hubId === 'community-hub' && (
           <EditionStrip title={t('Events & Activities', 'الفعاليات والأنشطة')} items={editions.events} allHref="/events/" onRead={onRead} onNavigate={onNavigate} />
         )}
