@@ -107,7 +107,7 @@ export function Navbar({
       }}
     >
       <div
-        className={`pointer-events-auto mx-auto max-w-[1260px] rounded-full border px-3 py-1.5 transition-all duration-300 ${
+        className={`pointer-events-auto mx-auto max-w-[1260px] rounded-full border px-4 py-1 transition-all duration-300 ${
           isLightHeader
             ? 'border-[#e5decb] bg-white/90 shadow-[0_12px_36px_rgba(26,26,26,0.08)] backdrop-blur-xl'
             : 'border-white/15 bg-charcoal/80 text-white shadow-[0_12px_36px_rgba(0,0,0,0.28)] backdrop-blur-xl'
@@ -118,7 +118,7 @@ export function Navbar({
             href={lh('/')}
             aria-label={t('Influencer Planet home', 'الصفحة الرئيسية لكوكب المؤثرين')}
             onClick={(e) => handleClick('/', e)}
-            className="shrink-0 focus-visible:rounded-full transition-transform duration-300 hover:scale-105"
+            className="shrink-0 focus-visible:rounded-2xl transition-transform duration-300 hover:scale-105"
           >
             <BrandLogoBadge logoOnly />
           </a>

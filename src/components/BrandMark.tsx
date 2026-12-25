@@ -38,8 +38,8 @@ export function SpeechBubbleMark({ className = 'w-6 h-6', ...props }: SVGProps<S
 }
 
 /**
- * Renders the official Influencers Planet logo strictly on a clean pure-white badge
- * with minimum 48px height and clear-space padding matching brand guidelines.
+ * Renders the official Influencers Planet logo on a pure-white rounded badge.
+ * The badge is a rounded rectangle because a circle clips the logo's corners.
  */
 export function BrandLogoBadge({
   size = 'md',
@@ -50,22 +50,22 @@ export function BrandLogoBadge({
 }) {
   const dims = logoOnly
     ? size === 'lg'
-      ? 'h-14 w-14 p-1.5 justify-center'
-      : 'h-12 w-12 p-1 justify-center'
+      ? 'h-14 px-2 justify-center'
+      : 'h-[52px] px-1.5 justify-center'
     : size === 'lg'
       ? 'h-14 px-3.5 py-1.5 gap-2.5'
       : 'h-12 px-2.5 py-1 gap-2.5';
-  const imgDims = size === 'lg' ? 'h-11 w-11' : 'h-10 w-10';
+  const imgDims = size === 'lg' || logoOnly ? 'h-12' : 'h-10';
   return (
     <span
-      className={`inline-flex items-center rounded-full bg-white ${dims} shadow-sm ring-1 ring-black/5`}
+      className={`inline-flex items-center rounded-2xl bg-white ${dims} shadow-sm ring-1 ring-black/5`}
     >
       <img
-        src="/assets/crest.jpg"
+        src="/assets/logo-mark.webp"
         alt="Influencer Planet"
-        width="48"
-        height="48"
-        className={`${imgDims} shrink-0 object-contain`}
+        width="320"
+        height="302"
+        className={`${imgDims} w-auto shrink-0 object-contain`}
       />
       {!logoOnly && (
         <span className="hidden pr-1 sm:flex flex-col leading-none text-left">
