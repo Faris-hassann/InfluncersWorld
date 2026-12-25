@@ -36,8 +36,8 @@ export function InfluencersPage({
 
             <h1 className="mt-5 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl">
               {t(
-                'Where Influencers Grow, Knowledge Leads, and Influence Becomes a Profession.',
-                'حيث ينمو المؤثرون، وتقود المعرفة، ويصبح التأثير مهنة احترافية.'
+                'Your Influence Has Potential. Let’s Turn It into a Profession.',
+                'لأن تمتلك .. نفوذ التأثير .. استثمر معنا .. في مسارك المهني الاحترافي'
               )}
             </h1>
 
