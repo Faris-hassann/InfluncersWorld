@@ -35,11 +35,17 @@ const {
 // ---------------------------------------------------------------------------
 // Content from the API (articles, news, categories)
 // ---------------------------------------------------------------------------
-const [articles, news, categories] = await Promise.all([api.getArticles(), api.getNews(), api.getCategories()]);
+const [articles, news, categories, awards, podcasts] = await Promise.all([
+  api.getArticles(),
+  api.getNews(),
+  api.getCategories(),
+  api.getAwards(),
+  api.getPodcasts(),
+]);
 if (!articles.length && !news.length) {
   console.warn('[prerender] The API returned no articles or news — article pages and list snapshots are skipped.');
 }
-const snapshot = trimSnapshot({ articles, news, categories });
+const snapshot = trimSnapshot({ articles, news, categories, awards, podcasts });
 setEditionsSnapshot(snapshot);
 const snapshotTag = editionsScript(snapshot);
 const details = [...articles.map(articleToDetail), ...news.map(newsToDetail)];

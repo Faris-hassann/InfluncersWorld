@@ -10,7 +10,6 @@ import { Pagination } from './Shared';
 export type ArchiveEntry = { item: ReadingItem; type: string };
 export type ArchiveType = { id: string; en: string; ar: string };
 
-const PAGE_SIZE = 9;
 const year = (item: ReadingItem) => (item.date ? String(new Date(item.date).getUTCFullYear()) : '');
 export const isUpcoming = (item: ReadingItem) => Boolean(item.date && new Date(item.date).getTime() > Date.now());
 
@@ -27,13 +26,13 @@ export function ItemCard({ item, label, onRead, author }: { item: ReadingItem; l
         <FitImage src={item.image} alt="" fallbackSrc="/assets/germien-amer-book-signing.webp" />
       </div>
       <div className="flex-1 p-5">
-        <p className="flex flex-wrap gap-x-2 text-[11px] font-semibold text-neutral-500">
+        <p className="flex flex-wrap gap-x-2 text-xs font-semibold text-neutral-600">
           <span className="font-bold text-gold-ink">{label}</span>
           <time dateTime={item.date?.slice(0, 10)}>{dateLabel(item.date)}</time>
           {author && <span>{author}</span>}
         </p>
         <h3 className="mt-1.5 line-clamp-3 font-display text-base font-semibold leading-snug text-charcoal group-hover:text-gold-dark">{heading}</h3>
-        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-neutral-600">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600">
           {htmlToPlainText(isArabic && item.descriptionAr ? item.descriptionAr : item.description)}
         </p>
       </div>
@@ -51,6 +50,7 @@ export function Archive({
   topic = 'all',
   onTopic,
   splitEvents = false,
+  pageSize = 9,
   author,
   loading,
   onRead,
@@ -63,11 +63,14 @@ export function Archive({
   topic?: string;
   onTopic?: (id: string) => void;
   splitEvents?: boolean;
+  pageSize?: number;
   author?: string;
   loading: boolean;
   onRead: (item: ReadingItem) => void;
 }) {
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
+  const number = (value: number) => (isArabic ? value.toLocaleString('ar-EG') : String(value));
+  const countOf = (id: string) => (id === 'all' ? entries.length : entries.filter((entry) => entry.type === id).length);
   const [query, setQuery] = useState('');
   const [selectedYear, setYear] = useState('all');
   const [page, setPage] = useState(1);
@@ -89,7 +92,7 @@ export function Archive({
   const events = splitEvents && type === 'events';
   const upcoming = events ? matches.filter(({ item }) => isUpcoming(item)).reverse() : [];
   const list = events ? matches.filter(({ item }) => !isUpcoming(item)) : matches;
-  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(list.length / pageSize));
   const current = Math.min(page, pages);
   const reset = (action: () => void) => {
     action();
@@ -113,22 +116,22 @@ export function Archive({
             type="button"
             aria-pressed={type === entry.id}
             onClick={() => reset(() => onType(entry.id))}
-            className={`rounded-full border px-4 py-2 text-xs font-bold ${type === entry.id ? 'border-charcoal bg-charcoal text-white' : 'border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'}`}
+            className={`rounded-full border px-4 py-2 text-sm font-bold ${type === entry.id ? 'border-charcoal bg-charcoal text-white' : 'border-[#e0d8c7] bg-white text-neutral-700 hover:border-gold'}`}
           >
-            {t(entry.en, entry.ar)}
+            {t(entry.en, entry.ar)} ({number(countOf(entry.id))})
           </button>
         ))}
       </div>
       <div className="mt-4 flex flex-wrap gap-3">
         <div className="relative w-full sm:w-72">
-          <Search size={16} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-neutral-400" />
+          <Search size={16} className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-neutral-500" />
           <input
             type="search"
             value={query}
             onChange={(e) => reset(() => setQuery(e.target.value))}
             placeholder={t('Search…', 'ابحث…')}
             aria-label={t('Search', 'بحث')}
-            className="w-full rounded-full border border-[#dfd7c5] bg-white py-2.5 pe-4 ps-11 text-sm text-charcoal outline-none placeholder:text-neutral-400 focus:border-gold"
+            className="w-full rounded-full border border-[#dfd7c5] bg-white py-2.5 pe-4 ps-11 text-sm text-charcoal outline-none placeholder:text-neutral-500 focus:border-gold"
           />
         </div>
         {topics && onTopic && (
@@ -143,6 +146,17 @@ export function Archive({
         </select>
       </div>
 
+      {matches.length > 0 && (
+        <p role="status" className="mt-5 text-sm font-semibold text-neutral-600">
+          {events || pages === 1
+            ? t(matches.length === 1 ? '1 item' : `${matches.length} items`, `المواد: ${number(matches.length)}`)
+            : t(
+                `Showing ${(current - 1) * pageSize + 1}–${Math.min(current * pageSize, list.length)} of ${list.length} items`,
+                `عرض ${number((current - 1) * pageSize + 1)}–${number(Math.min(current * pageSize, list.length))} من إجمالي ${number(list.length)}`
+              )}
+        </p>
+      )}
+
       {events && (
         <>
           <h3 className="mt-10 font-display text-xl font-semibold text-charcoal">{t('Upcoming events', 'الفعاليات القادمة')}</h3>
@@ -151,7 +165,7 @@ export function Archive({
         </>
       )}
       {list.length ? (
-        grid(list.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE))
+        grid(list.slice((current - 1) * pageSize, current * pageSize))
       ) : (
         <p role="status" className="mt-8 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-10 text-center text-sm text-neutral-600">
           {loading ? t('Loading…', 'جارٍ التحميل…') : t('Nothing matches your search. Try another word or filter.', 'لا توجد نتائج مطابقة. جرّب كلمة أو تصفية أخرى.')}

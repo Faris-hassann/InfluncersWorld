@@ -10,7 +10,7 @@ import { CollectionPage, type CollectionKind } from './components/CollectionPage
 import { CommunitySections } from './components/CommunitySections';
 import { CoursePage } from './components/CoursePage';
 import { ContentDetailPage } from './components/ContentDetailPage';
-import { DockArchive } from './components/DockArchive';
+import { ArchiveSection } from './components/ArchiveSection';
 import { EditorialSections } from './components/EditorialSections';
 import { Footer } from './components/Footer';
 import { ForBrandsPage } from './components/ForBrandsPage';
@@ -218,7 +218,7 @@ function AppShell({
             <ServicesHubsSection onNavigate={handleNavigate} showFullServices />
             <CodeOfConductSection onNavigate={handleNavigate} />
             <BooksSection onRead={openItem} />
-            <DockArchive editions={editions} onRead={openItem} />
+            <ArchiveSection editions={editions} onRead={openItem} />
             <EditorialSections
               editions={editions}
               onRead={openItem}

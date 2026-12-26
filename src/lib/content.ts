@@ -6,7 +6,8 @@
  * identifies the record, so a page keeps working (and redirects to the new
  * canonical URL) if an editor later changes the title.
  */
-import { API_BASE_URL, htmlToPlainText, type Article, type ArticleCategory, type News } from './api';
+import { API_BASE_URL, htmlToPlainText, type Article, type ArticleCategory, type Award, type News, type Podcast } from './api';
+import { documents } from '../content/documents';
 
 export type DetailKind = 'articles' | 'news';
 
@@ -70,7 +71,20 @@ export function articleToDetail(record: Article): ContentDetail {
   };
 }
 
-export function newsToDetail(record: News): ContentDetail {
+/** The CMS record of the eighth-book announcement, whose Arabic text was supplied as a document. */
+const EIGHTH_BOOK_NEWS_ID = 3;
+
+/** Adds supplied Arabic text to a news record until it is entered in the CMS. */
+export function withSuppliedArabic<T extends { id: number; titleAr?: string | null; descriptionAr?: string | null }>(record: T): T {
+  if (record.id !== EIGHTH_BOOK_NEWS_ID || record.descriptionAr?.trim()) return record;
+  return { ...record, titleAr: record.titleAr || documents.newsAr[0], descriptionAr: documents.newsAr.slice(6).join('\n\n') };
+}
+
+/** False while an article or news item has no Arabic text, so its /ar/ page repeats the English. */
+export const hasArabic = (detail: ContentDetail) => Boolean(detail.descriptionAr?.trim());
+
+export function newsToDetail(source: News): ContentDetail {
+  const record = withSuppliedArabic(source);
   return {
     kind: 'news',
     id: record.id,
@@ -113,7 +127,7 @@ export function excerpt(html: string | null | undefined, maxLength = 158): strin
 // same data and then refreshes from the API.
 // ---------------------------------------------------------------------------
 
-export type EditionsSnapshot = { articles: Article[]; news: News[]; categories: ArticleCategory[] };
+export type EditionsSnapshot = { articles: Article[]; news: News[]; categories: ArticleCategory[]; awards: Award[]; podcasts: Podcast[] };
 
 const SNAPSHOT_ELEMENT_ID = '__EDITIONS__';
 export const PAGE_DATA_ELEMENT_ID = '__PAGE_DATA__';
@@ -150,6 +164,16 @@ export function trimSnapshot(snapshot: EditionsSnapshot): EditionsSnapshot {
       descriptionAr: trimHtml(record.descriptionAr),
     })),
     news: snapshot.news.map((record) => ({
+      ...record,
+      description: trimHtml(record.description),
+      descriptionAr: trimHtml(record.descriptionAr),
+    })),
+    awards: snapshot.awards.map((record) => ({
+      ...record,
+      descriptionEn: trimHtml(record.descriptionEn),
+      descriptionAr: trimHtml(record.descriptionAr),
+    })),
+    podcasts: snapshot.podcasts.map((record) => ({
       ...record,
       description: trimHtml(record.description),
       descriptionAr: trimHtml(record.descriptionAr),

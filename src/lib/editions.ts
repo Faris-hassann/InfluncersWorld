@@ -10,7 +10,7 @@ import {
   type Podcast,
 } from './api';
 import { documents } from '../content/documents';
-import { detailPath, readEditionsSnapshot } from './content';
+import { detailPath, readEditionsSnapshot, withSuppliedArabic } from './content';
 import { resolveArticleTopic, type ArticleTopicId } from './topics';
 import staticBooks from '../content/books.json';
 
@@ -147,7 +147,8 @@ export function videoUrl(value?: string | null): string | null {
   }
 }
 
-function toItem(record: News | Podcast | Book, kind: string): ReadingItem {
+function toItem(source: News | Podcast | Book, kind: string): ReadingItem {
+  const record = kind === 'News' || kind === 'Event' ? withSuppliedArabic(source) : source;
   const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = record;
   return {
     id,
@@ -215,8 +216,8 @@ export function useEditions() {
       news: snapshot?.news ?? ([] as News[]),
       articles: snapshot?.articles ?? ([] as Article[]),
       categories: snapshot?.categories ?? ([] as ArticleCategory[]),
-      podcasts: [] as Podcast[],
-      awards: [] as Award[],
+      podcasts: snapshot?.podcasts ?? ([] as Podcast[]),
+      awards: snapshot?.awards ?? ([] as Award[]),
       books: [] as Book[],
       loading: !snapshot,
     };
@@ -239,8 +240,8 @@ export function useEditions() {
           news: news.length ? news : prev.news,
           articles: articles.length ? articles : prev.articles,
           categories: categories.length ? categories : prev.categories,
-          podcasts,
-          awards,
+          podcasts: podcasts.length ? podcasts : prev.podcasts,
+          awards: awards.length ? awards : prev.awards,
           books,
           loading: false,
         }));
