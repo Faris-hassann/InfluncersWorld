@@ -5,8 +5,8 @@ export const faqs: readonly Faq[] = [
   {
     qEn: 'Who is Dr. Germien Amer?',
     qAr: 'من هي د. جرمين عامر؟',
-    aEn: 'Dr. Germien Amer is an Egyptian media and corporate communication leader, author and researcher in influencer media. She has led corporate and internal communication at The United Bank since 2007, holds a PhD in Mass Communication, and founded Influencer Planet.',
-    aAr: 'د. جرمين عامر إعلامية مصرية وقائدة في مجال الاتصال المؤسسي، وكاتبة وباحثة في إعلام المؤثرين. تقود الاتصال المؤسسي والداخلي في المصرف المتحد منذ عام ٢٠٠٧، وتحمل دكتوراه في الإعلام، وأسست منصة كوكب المؤثرين.',
+    aEn: 'Dr. Germien Amer is an Egyptian writer, media professional and corporate communication expert, and the founder of Influencer Planet. She holds a PhD in Mass Communication, has more than 25 years of experience in media and communication, and is a member of the Arab Media Union and the Egyptian Writers’ Union.',
+    aAr: 'د. جرمين عامر كاتبة وإعلامية مصرية وخبيرة في الاتصالات المؤسسية، ومؤسسة كوكب المؤثرين. تحمل دكتوراه في الإعلام والاتصال الجماهيري، وتمتلك خبرة تتجاوز ٢٥ عاماً في الإعلام والاتصال، وهي عضو اتحاد الإعلاميين العرب واتحاد كتاب مصر.',
   },
   {
     qEn: 'What is Influencer Planet (كوكب المؤثرين)?',

@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { FounderBiography } from './FounderSections';
 import { founderSocials } from './SocialIcons';
-import { founder } from '../content/founder';
+import { founder, recognitions } from '../content/founder';
 import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
@@ -78,8 +78,8 @@ const milestones = [
     label: { en: 'Leadership', ar: 'القيادة' },
     title: { en: 'Head of Corporate Communication', ar: 'رئيس قطاع الاتصال المؤسسي' },
     detail: {
-      en: 'Leading strategic & internal communications at The United Bank since 2007',
-      ar: 'قيادة الاتصال الاستراتيجي والداخلي في المصرف المتحد منذ عام ٢٠٠٧',
+      en: 'Strategic and internal communication at The United Bank, Egypt',
+      ar: 'الاتصال الاستراتيجي والداخلي في المصرف المتحد، مصر',
     },
   },
   {
@@ -351,6 +351,15 @@ export function FounderPage({
               {t('Awards and Honours', 'الجوائز والتكريمات')}
             </h2>
           </div>
+
+          <ul className="mt-8 divide-y divide-[#e5decb] border-y border-[#e5decb]">
+            {recognitions.map((item) => (
+              <li key={item.en} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[120px_1fr]">
+                <span className="font-display text-base font-semibold text-gold-ink">{t(item.year, item.yearAr ?? item.year)}</span>
+                <span className="text-base leading-relaxed text-neutral-700">{t(item.en, item.ar)}</span>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {editions.awards.map((award, idx) => (

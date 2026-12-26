@@ -680,16 +680,18 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       honorificPrefix: 'Dr.',
       url: abs('/founder/'),
       image: abs(DEFAULT_IMAGE.url),
-      jobTitle: 'Head of Corporate Communication',
+      jobTitle: ar ? 'مؤسسة كوكب المؤثرين' : 'Founder of Influencer Planet',
       description: ar ? founderBio.ar : founderBio.en,
       nationality: { '@type': 'Country', name: 'Egypt' },
-      worksFor: { '@type': 'Organization', name: 'The United Bank' },
+      worksFor: { '@id': ids.org },
       hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'PhD in Mass Communication' },
       knowsAbout: [
         'Influencer media',
+        'Digital media research',
         'Creator economy',
         'Corporate communication',
         'Media ethics',
+        'Green media and sustainability communication',
         'Digital literacy',
         'Artificial intelligence literacy',
       ],
@@ -701,6 +703,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       memberOf: [
         { '@type': 'Organization', name: 'Egyptian Writers’ Union' },
         { '@type': 'Organization', name: 'Arab Media Union' },
+        { '@type': 'Organization', name: 'G100' },
       ],
       award: [
         'Inspirers of Change Award, Leaders Platform (2024)',

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { career, founder, founderFaqs, memberships, publications, qualifications, STUDY_NEWS_ID, timeline, type Publication } from '../content/founder';
+import { career, columns, founder, founderFaqs, founderStory, initiatives, memberships, publications, qualifications, STUDY_NEWS_ID, timeline, writingTopics, type Publication } from '../content/founder';
 import { detailPath } from '../lib/content';
 import type { Editions } from '../lib/editions';
 import { useLanguage } from '../lib/language';
@@ -39,9 +39,16 @@ export function FounderBiography({ editions, onNavigate }: { editions: Editions;
         />
         <div className="lg:col-span-7">
           <h2 id="profile-heading" className={h2}>{t('Professional profile', 'نبذة مهنية')}</h2>
-          <p className="mt-4 text-base leading-relaxed text-neutral-700">{t(founder.membership.en, `${founder.name.ar}، ${founder.membership.ar}.`)}</p>
-          <p className="mt-3 text-base leading-relaxed text-neutral-700">{t(founder.summary.en, founder.summary.ar)}</p>
+          <p className="mt-4 text-base leading-relaxed text-neutral-700">{t(founderStory.belief.en, founderStory.belief.ar)}</p>
+          <p className="mt-3 text-base leading-relaxed text-neutral-700">{t(founderStory.motto.en, founderStory.motto.ar)}</p>
+          <p className="mt-3 text-base leading-relaxed text-neutral-700">{t(founderStory.family.en, founderStory.family.ar)}</p>
         </div>
+        <figure className="rounded-3xl bg-charcoal p-7 text-white sm:p-10 lg:col-span-12">
+          <blockquote className="font-display text-xl font-semibold leading-relaxed sm:text-2xl">
+            {t(`“${founderStory.quote.en}”`, `«${founderStory.quote.ar}»`)}
+          </blockquote>
+          <figcaption className="mt-3 text-sm font-semibold text-gold-light">{t(founder.name.en, founder.name.ar)}</figcaption>
+        </figure>
       </section>
 
       <div className="grid gap-12 lg:grid-cols-2">
@@ -92,6 +99,30 @@ export function FounderBiography({ editions, onNavigate }: { editions: Editions;
           ))}
         </ul>
       </section>
+
+      <div className="grid gap-12 lg:grid-cols-2">
+        <section aria-labelledby="writing-heading">
+          <h2 id="writing-heading" className={h2}>{t('Writing and thought leadership', 'الكتابة والريادة الفكرية')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-neutral-700">
+            {t(
+              `Known for an engaging analytical style, she writes the columns ${columns.slice(0, -1).map((item) => item.en).join(', ')} and ${columns[columns.length - 1].en}. Her writing focuses on:`,
+              `تتميز بأسلوب تحليلي جذاب، ومن أبرز أعمدتها وسلاسلها الفكرية: ${columns.map((item) => `«${item.ar}»`).join(' و')}. وتتناول كتاباتها:`
+            )}
+          </p>
+          <ul className="mt-4 list-disc space-y-1.5 ps-5 text-base leading-relaxed text-neutral-700">
+            {writingTopics.map((item) => <li key={item.en}>{t(item.en, item.ar)}</li>)}
+          </ul>
+          <a href={lh('/articles/')} onClick={(e) => onNavigate('/articles/', e)} className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-gold-ink hover:text-charcoal">
+            {t('Read her articles', 'اقرأ مقالاتها')} <ArrowRight size={14} className="rtl:rotate-180" />
+          </a>
+        </section>
+        <section aria-labelledby="initiatives-heading">
+          <h2 id="initiatives-heading" className={h2}>{t('Podcast and initiatives', 'البودكاست والمبادرات')}</h2>
+          <ul className="mt-5 divide-y divide-[#eae4d7] border-y border-[#eae4d7]">
+            {initiatives.map((item) => <li key={item.en} className="py-4 text-base leading-relaxed text-neutral-700">{t(item.en, item.ar)}</li>)}
+          </ul>
+        </section>
+      </div>
 
       <section aria-labelledby="memberships-heading">
         <h2 id="memberships-heading" className={h2}>{t('Professional memberships', 'العضويات المهنية')}</h2>

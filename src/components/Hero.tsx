@@ -93,7 +93,7 @@ export function Hero({
         <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
           <div className="hidden xl:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
             <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>{t('Published Books', 'الكتب المنشورة')}</span>
+              <span>{t('Books', 'الكتب')}</span>
               <BookOpen size={14} />
             </div>
             <p className="mt-2 font-display text-3xl font-bold tracking-tight">
