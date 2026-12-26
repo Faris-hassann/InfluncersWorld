@@ -53,11 +53,15 @@ const details = [...articles.map(articleToDetail), ...news.map(newsToDetail)];
 // Drop verification tags whose env variable was not provided.
 const baseTemplate = template.replace(/\s*<meta name="[^"]+" content="(%VITE_[A-Z0-9_]+%)?" \/>/g, '');
 
+const NOSCRIPT_AR =
+  '<noscript>كوكب المؤثرين منصة معرفية وإعلامية ثنائية اللغة متخصصة في إعلام المؤثرين، أسستها د. جرمين عامر، الكاتبة والإعلامية وخبيرة الاتصالات المؤسسية. فعّل JavaScript لتصفح الكتب والبودكاست والمقالات وبيانات التواصل.</noscript>';
+
 function page(pathname, normalizedPath, lang, detail = null) {
   const head = headToHtml(buildHead(normalizedPath, lang, detail));
   const data = snapshotTag + (detail ? jsonScript(PAGE_DATA_ELEMENT_ID, detail) : '');
   return baseTemplate
     .replace(/<html lang="en" dir="ltr">/, lang === 'ar' ? '<html lang="ar" dir="rtl">' : '<html lang="en" dir="ltr">')
+    .replace(/<noscript>Influencer Planet[^<]*<\/noscript>/, (text) => (lang === 'ar' ? NOSCRIPT_AR : text))
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
     .replace(
       '<div id="root"></div>',

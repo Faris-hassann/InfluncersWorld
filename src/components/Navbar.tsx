@@ -211,7 +211,7 @@ export function Navbar({
                 onClick={() => setOpenMenu(joinOpen ? null : 'join')}
                 className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gold-metallic px-4 py-2.5 text-[13px] font-bold text-charcoal shadow-gold-glow"
               >
-                {t('Join the Planet', 'انضم إلى الكوكب')}
+                {t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}
                 <ChevronDown size={15} strokeWidth={2.4} aria-hidden="true" className={joinOpen ? 'rotate-180' : ''} />
               </button>
               <div
@@ -261,7 +261,7 @@ export function Navbar({
           {renderLink(contactLink, true)}
         </div>
         <div className="mt-3 border-t border-[#eae4d7] pt-3">
-          <p className="px-3.5 pb-1 text-xs font-bold text-gold-ink">{t('Join the Planet', 'انضم إلى الكوكب')}</p>
+          <p className="px-3.5 pb-1 text-xs font-bold text-gold-ink">{t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}</p>
           <div className="grid gap-1 sm:grid-cols-2">{joinLinks.map((link) => renderLink(link, true))}</div>
         </div>
       </nav>

@@ -35,7 +35,7 @@ const heroPhones = [
     // Wider than the screen and faded out below the panel, so the stage logo and
     // all three speakers stay visible above the caption.
     position: 'hero-phone-photo',
-    altEn: 'Two women and a man speaking on an Influencers Planet panel in front of an audience',
+    altEn: 'Two women and a man speaking on an Influencer Planet panel in front of an audience',
     altAr: 'سيدتان ورجل يتحدثون في جلسة نقاشية لكوكب المؤثرين أمام الجمهور',
     badgeEn: 'Community Hub',
     badgeAr: 'مركز المجتمع',
@@ -65,10 +65,8 @@ const heroPhones = [
 
 export function Hero({
   onNavigate,
-  articleCount = 22,
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
-  articleCount?: number;
 }) {
   const { isArabic, t, lh } = useLanguage();
 
@@ -107,7 +105,7 @@ export function Hero({
           <div className="hidden xl:block absolute -right-2 top-8 rotate-6 animate-hero-float-delayed rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-60">
             <div className="flex items-start justify-between gap-2">
               <p className="font-display text-3xl font-bold tracking-tight">
-                {t(`${articleCount} Articles`, `${articleCount} مقالاً`)}
+                {t('120+ Articles', '+١٢٠ مقالاً')}
               </p>
               <TrendingUp size={14} className="mt-1 shrink-0 text-gold-light" />
             </div>

@@ -11,7 +11,7 @@ const academicStudies = [
     badgeEn: 'Scopus-Indexed Research · 2023',
     badgeAr: 'بحث مفهرس في سكوبس · ٢٠٢٣',
     titleEn: 'The Effect of Social Media Influencers’ Communications on Generation-Z Towards e-Banking',
-    titleAr: 'تأثير اتصالات مؤثري مواقع التواصل الاجتماعي على الجيل Z تجاه الخدمات المصرفية الإلكترونية',
+    titleAr: 'نفوذ المؤثرين لمواقع التواصل الاجتماعي في ظل الثورة الرقمية (النسخة الإنجليزية)',
     summaryEn:
       'A netnographic reflective study examining how digital influencers reshape financial habits, trust, and e-payment adoption among Egyptian Generation-Z audiences across pioneering banking campaigns.',
     summaryAr:
@@ -98,11 +98,11 @@ export function ResearchPage({
             </h2>
           </div>
           <a
-            href={lh('/for-brands/')}
-            onClick={(e) => onNavigate('/for-brands/', e)}
+            href={lh('/join/research-contributor/')}
+            onClick={(e) => onNavigate('/join/research-contributor/', e)}
             className="btn-hover self-start inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-bold text-white hover:bg-neutral-800"
           >
-            {t('Request Custom Research / Consultancy', 'اطلب دراسة أو استشارة متخصصة')}
+            {t('Submit Your Research', 'شارك ببحثك')}
             <ArrowRight size={14} className="rtl:rotate-180" />
           </a>
         </div>
@@ -150,8 +150,8 @@ export function ResearchPage({
               </h2>
             </div>
             <a
-              href={lh('/#books')}
-              onClick={(e) => onNavigate('/#books', e)}
+              href={lh('/knowledge-hub/#archive')}
+              onClick={(e) => onNavigate('/knowledge-hub/#archive', e)}
               className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-5 py-2.5 text-xs font-bold text-charcoal"
             >
               {t('Browse Full Book Collection', 'تصفح مجموعة الكتب الكاملة')}
@@ -211,7 +211,7 @@ export function ResearchPage({
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p className="text-[11px] font-semibold text-neutral-500">
-                        {dateLabel(art.date)} · {t('Dr. Germien Amer', 'د. جرمين عامر')}
+                        {dateLabel(art.date, isArabic)} · {t('Dr. Germien Amer', 'د. جرمين عامر')}
                       </p>
                       <h3 className="mt-1.5 font-display text-base font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-gold-dark">
                         {isArabic && art.titleAr ? art.titleAr : art.title}

@@ -105,7 +105,7 @@ export function ContentDetailPage({
               {detail.date && (
                 <time dateTime={detail.date.slice(0, 10)} className="inline-flex items-center gap-1.5">
                   <Calendar size={13} />
-                  {dateLabel(detail.date)}
+                  {dateLabel(detail.date, isArabic)}
                 </time>
               )}
               <span>{t('By Dr. Germien Amer', 'بقلم د. جرمين عامر')}</span>
@@ -208,7 +208,7 @@ export function ContentDetailPage({
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <p className="text-[11px] font-semibold text-neutral-500">{dateLabel(item.date)}</p>
+                      <p className="text-[11px] font-semibold text-neutral-500">{dateLabel(item.date, isArabic)}</p>
                       <h3 className="mt-1.5 font-display text-base font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-gold-dark">
                         {isArabic && item.titleAr ? item.titleAr : item.title}
                       </h3>

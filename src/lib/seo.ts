@@ -684,7 +684,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       ],
       award: [
         'Inspirers of Change Award, Leaders Platform (2024)',
-        'Top 50 Most Influential Women, The Fifty Forum (2019)',
+        'Top 50 Most Influential Women, The Fifty Forum (2018)',
         'One of 30 Egyptian Success Stories, Egyptian Women’s Forum (2019)',
         'Top 25 Most Influential Women in Egyptian Banking (2020)',
       ],

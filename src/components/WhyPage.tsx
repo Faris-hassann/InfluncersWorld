@@ -27,7 +27,7 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
           'نؤمن بأن التأثير مسؤولية مهنية ومجتمعية، وليس مجرد أرقام على منصات التواصل الاجتماعي. لذلك نجمع المعرفة والتطوير المهني والمعايير الأخلاقية وفرص التعاون لبناء صناعة تأثير أكثر مصداقية واستدامة.'
         )}
       >
-        <PillLink href="/join/" onNavigate={onNavigate}>{t('Join the Planet', 'انضم إلى الكوكب')}</PillLink>
+        <PillLink href="/join/" onNavigate={onNavigate}>{t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}</PillLink>
         <PillLink href="/about/" onNavigate={onNavigate} variant="glass">{t('About Us', 'من نحن')}</PillLink>
       </PageHero>
 

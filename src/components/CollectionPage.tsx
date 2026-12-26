@@ -10,7 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
+import { dateLabel, kindLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS } from '../lib/topics';
 import { FitImage } from './lib_proxy';
@@ -281,7 +281,7 @@ export function CollectionPage({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <p className="text-xs font-semibold text-neutral-500">
-                      {dateLabel(item.date) || item.kind}
+                      {dateLabel(item.date, isArabic) || kindLabel(item.kind, isArabic)}
                       {kind === 'articles' ? ` · ${t(item.authorEn || 'Dr. Germien Amer', item.authorAr || 'د. جرمين عامر')}` : ''}
                     </p>
                     <h2 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">

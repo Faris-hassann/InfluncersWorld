@@ -116,9 +116,9 @@ export const steps: readonly Card[] = [
     titleEn: 'First reply within 3–5 business days',
     titleAr: 'رد أولي خلال ٣ إلى ٥ أيام عمل',
     textEn:
-      'Our team contacts you by email. We ask for anything still needed, such as your account links, content field or a short introduction video.',
+      'Our team contacts you by email. We ask for anything still needed, such as your account links or content field. An introduction video is optional.',
     textAr:
-      'يتواصل معك فريقنا عبر البريد الإلكتروني ويطلب ما ينقص طلبك، مثل روابط حساباتك أو مجال محتواك أو فيديو تعريفي قصير.',
+      'يتواصل معك فريقنا عبر البريد الإلكتروني ويطلب ما ينقص طلبك، مثل روابط حساباتك أو مجال محتواك. والفيديو التعريفي اختياري.',
   },
   {
     titleEn: 'Review',

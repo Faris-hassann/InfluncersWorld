@@ -65,16 +65,19 @@ export const YOUTUBE_URL = 'https://www.youtube.com/@GermienAmer';
 export const platformSocials = [
   {
     name: 'Facebook',
+    nameAr: 'فيسبوك',
     href: 'https://www.facebook.com/share/1GWXGv2LXe/?mibextid=wwXIfr',
     icon: FacebookIcon,
   },
   {
     name: 'Instagram',
+    nameAr: 'إنستغرام',
     href: 'https://www.instagram.com/influencers_planet?evlk=amNiNnF2eTd6bTdi&utm_source=qr',
     icon: InstagramIcon,
   },
   {
     name: 'YouTube',
+    nameAr: 'يوتيوب',
     href: YOUTUBE_URL,
     icon: YouTubeIcon,
   },
@@ -83,31 +86,37 @@ export const platformSocials = [
 export const founderSocials = [
   {
     name: 'LinkedIn',
+    nameAr: 'لينكدإن',
     href: 'https://www.linkedin.com/in/germien-amer-459259109?utm_source=share_via&utm_content=profile&utm_medium=member_android',
     icon: LinkedInIcon,
   },
   {
     name: 'Facebook',
+    nameAr: 'فيسبوك',
     href: 'https://www.facebook.com/share/1FgjD9yzHy/?mibextid=wwXIfr',
     icon: FacebookIcon,
   },
   {
     name: 'X',
+    nameAr: 'إكس',
     href: 'https://x.com/germienamer?s=11',
     icon: XIcon,
   },
   {
     name: 'Threads',
+    nameAr: 'ثريدز',
     href: 'https://www.threads.com/@germienamer?igshid=NTc4MTIwNjQ2YQ==',
     icon: ThreadsIcon,
   },
   {
     name: 'TikTok',
+    nameAr: 'تيك توك',
     href: 'https://www.tiktok.com/@germien.amer?_r=1&_t=ZS-9Bv7nJM8Sbl',
     icon: TikTokIcon,
   },
   {
     name: 'YouTube',
+    nameAr: 'يوتيوب',
     href: YOUTUBE_URL,
     icon: YouTubeIcon,
   },

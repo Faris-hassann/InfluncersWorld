@@ -90,7 +90,7 @@ export function CodeOfConductPage({
                   onClick={(e) => onNavigate('/#join', e)}
                   className="btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white hover:text-charcoal"
                 >
-                  {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
+                  {t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}
                 </a>
               </div>
             </div>

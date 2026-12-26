@@ -94,7 +94,7 @@ function MembershipStarter({ onNavigate }: { onNavigate?: NavigateHandler }) {
 function InquiryForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
-  const { t, lh } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -122,7 +122,7 @@ function InquiryForm() {
       setState('sent');
     } else {
       setError(
-        result.message ||
+        (!isArabic && result.message) ||
           t('Your request could not be sent. Please try again.', 'تعذر إرسال طلبك. يرجى المحاولة مرة أخرى.')
       );
       setState('error');
@@ -259,7 +259,7 @@ export function CommunitySections({
 
   return (
     <>
-      {/* JOIN INFLUENCER HUB (Marqo-style Dark Rounded CTA Banner) */}
+      {/* JOIN INFLUENCER PLANET (Marqo-style Dark Rounded CTA Banner) */}
       <section id="join" className="scroll-mt-24 bg-white px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-charcoal p-7 sm:p-12 lg:p-16 text-white shadow-2xl relative isolate">
           <div
@@ -272,7 +272,7 @@ export function CommunitySections({
                 <Globe2 size={24} />
               </span>
               <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold-light">
-                {t('Join Influencer Hub', 'انضم إلى Influencer Hub')}
+                {t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em] sm:text-4xl">
                 {t(
@@ -363,7 +363,7 @@ export function CommunitySections({
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
                   <p className="text-sm font-bold text-charcoal">
-                    {t('Email', 'البريد الإلكتروني')}
+                    {t('Email for all inquiries', 'البريد الإلكتروني لجميع الاستفسارات')}
                   </p>
                   <p className="text-sm text-neutral-600">
                     <a href="mailto:info@influencer-planet.com" className="hover:underline">

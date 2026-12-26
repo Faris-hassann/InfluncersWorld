@@ -11,7 +11,7 @@ const colExplore = [
   { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
   { en: 'How to Become an Influencer', ar: 'كيف تصبح مؤثرًا', href: '/how-to-become-an-influencer/' },
   { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
-  { en: 'Join the Planet', ar: 'انضم إلى الكوكب', href: '/join/' },
+  { en: 'Join Influencer Planet', ar: 'انضم إلى كوكب المؤثرين', href: '/join/' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },
   { en: 'Contact Us', ar: 'تواصل معنا', href: '/#contact' },
   { en: 'Privacy Policy', ar: 'سياسة الخصوصية', href: '/privacy-policy/' },
@@ -101,13 +101,14 @@ export function Footer({
               <p className="text-xs font-bold uppercase tracking-widest text-gold-ink">
                 {t('Connect', 'تواصل')}
               </p>
-              <div className="mt-3 space-y-2 text-xs font-medium text-neutral-700">
+              <div className="mt-3 space-y-1.5 text-sm font-medium text-neutral-700">
+                <p className="text-neutral-600">{t('Email for all inquiries:', 'البريد الإلكتروني لجميع الاستفسارات:')}</p>
                 <a
                   href="mailto:info@influencer-planet.com"
                   className="flex items-center gap-2 hover:text-gold-dark transition-colors"
                 >
                   <Mail size={14} className="shrink-0 text-gold-dark" />
-                  <span>info@influencer-planet.com</span>
+                  <span dir="ltr">info@influencer-planet.com</span>
                 </a>
               </div>
             </div>
@@ -125,8 +126,8 @@ export function Footer({
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Influencer Planet ${social.name}`}
-                      title={`Influencer Planet · ${social.name}`}
+                      aria-label={t(`Influencer Planet on ${social.name}`, `كوكب المؤثرين على ${social.nameAr}`)}
+                      title={t(`Influencer Planet on ${social.name}`, `كوكب المؤثرين على ${social.nameAr}`)}
                       className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
                     >
                       <Icon className="h-4 w-4" />
@@ -149,8 +150,8 @@ export function Footer({
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Dr. Germien Amer ${social.name}`}
-                      title={`Dr. Germien Amer · ${social.name}`}
+                      aria-label={t(`Dr. Germien Amer on ${social.name}`, `د. جرمين عامر على ${social.nameAr}`)}
+                      title={t(`Dr. Germien Amer on ${social.name}`, `د. جرمين عامر على ${social.nameAr}`)}
                       className="grid h-10 w-10 place-items-center rounded-full border border-[#e5decb] bg-white text-charcoal transition-all duration-300 hover:border-gold hover:bg-charcoal hover:text-gold-light"
                     >
                       <Icon className="h-4 w-4" />
@@ -169,7 +170,7 @@ export function Footer({
               '© ٢٠٢٦ كوكب المؤثرين · د. جرمين عامر. جميع الحقوق محفوظة.'
             )}
           </span>
-          <span className="font-semibold text-gold-ink">
+          <span lang={t('ar', 'en')} className="font-semibold text-gold-ink">
             {t('كوكب المؤثرين', 'Influencer Planet')}
           </span>
         </div>

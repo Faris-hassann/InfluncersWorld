@@ -135,8 +135,8 @@ export function MediaCenterPage({ editions, onRead, onNavigate }: { editions: Ed
               info@influencer-planet.com
             </a>
             <PillLink href="/#contact" onNavigate={onNavigate} variant="glass">{t('Contact Form', 'نموذج التواصل')}</PillLink>
-            {platformSocials.map(({ name, href, icon: Icon }) => (
-              <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={`Influencer Planet ${name}`} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/5 hover:border-gold-light hover:text-gold-light">
+            {platformSocials.map(({ name, nameAr, href, icon: Icon }) => (
+              <a key={name} href={href} target="_blank" rel="noreferrer" aria-label={t(`Influencer Planet on ${name}`, `كوكب المؤثرين على ${nameAr}`)} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-white/5 hover:border-gold-light hover:text-gold-light">
                 <Icon className="h-4 w-4" />
               </a>
             ))}

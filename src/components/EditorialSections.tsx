@@ -11,7 +11,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, type Editions, type ReadingItem } from '../lib/editions';
+import { dateLabel, kindLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
@@ -80,7 +80,7 @@ export function EditorialSections({
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p className="text-xs font-semibold text-neutral-500">
-                        {dateLabel(art.date) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
+                        {dateLabel(art.date, isArabic) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
                       </p>
                       <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">
                         {isArabic && art.titleAr ? art.titleAr : art.title}
@@ -167,7 +167,7 @@ export function EditorialSections({
               </div>
               <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6">
                 <p className="text-xs font-bold uppercase tracking-wider text-gold-ink">
-                  {dateLabel(leadNews.date) || t('Latest News', 'أحدث الأخبار')}
+                  {dateLabel(leadNews.date, isArabic) || t('Latest News', 'أحدث الأخبار')}
                 </p>
                 <h3 className="mt-2.5 font-display text-2xl font-semibold leading-tight text-charcoal group-hover:text-gold-dark transition-colors sm:text-3xl">
                   {isArabic && leadNews.titleAr ? leadNews.titleAr : leadNews.title}
@@ -210,7 +210,7 @@ export function EditorialSections({
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <p className="text-[11px] font-semibold text-neutral-500">
-                        {dateLabel(item.date) || t('News', 'أخبار')}
+                        {dateLabel(item.date, isArabic) || t('News', 'أخبار')}
                       </p>
                       <h4 className="mt-1.5 font-display text-sm font-semibold leading-snug text-charcoal group-hover:text-gold-dark line-clamp-3">
                         {isArabic && item.titleAr ? item.titleAr : item.title}
@@ -315,7 +315,7 @@ export function EditorialSections({
                 >
                   <div>
                     <p className="text-[11px] font-semibold text-gold-light">
-                      {dateLabel(ep.date) || t('Podcast Episode', 'حلقة بودكاست')}
+                      {dateLabel(ep.date, isArabic) || t('Podcast Episode', 'حلقة بودكاست')}
                     </p>
                     <p className="mt-0.5 font-display text-sm font-semibold text-white group-hover:text-gold-light">
                       {isArabic && ep.titleAr ? ep.titleAr : ep.title}
@@ -377,7 +377,7 @@ export function EditorialSections({
                 >
                   <div>
                     <p className="text-xs font-semibold text-gold-ink">
-                      {dateLabel(ev.date) || ev.kind}
+                      {dateLabel(ev.date, isArabic) || kindLabel(ev.kind, isArabic)}
                     </p>
                     <h3 className="mt-1 font-display text-base font-semibold text-charcoal group-hover:text-gold-dark transition-colors">
                       {isArabic && ev.titleAr ? ev.titleAr : ev.title}

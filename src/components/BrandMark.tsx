@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { useLanguage } from '../lib/language';
 
 /**
  * Monochrome speech-bubble `#•••` emblem extracted per brand guidelines
@@ -38,7 +39,7 @@ export function SpeechBubbleMark({ className = 'w-6 h-6', ...props }: SVGProps<S
 }
 
 /**
- * Renders the official Influencers Planet logo on a pure-white rounded badge.
+ * Renders the official Influencer Planet logo on a pure-white rounded badge.
  * The badge is a rounded rectangle because a circle clips the logo's corners.
  */
 export function BrandLogoBadge({
@@ -48,6 +49,7 @@ export function BrandLogoBadge({
   size?: 'md' | 'lg';
   logoOnly?: boolean;
 }) {
+  const { isArabic, t } = useLanguage();
   const dims = logoOnly
     ? size === 'lg'
       ? 'h-14 px-2 justify-center'
@@ -62,18 +64,18 @@ export function BrandLogoBadge({
     >
       <img
         src="/assets/logo-mark.webp"
-        alt="Influencer Planet"
+        alt={t('Influencer Planet', 'كوكب المؤثرين')}
         width="320"
         height="302"
         className={`${imgDims} w-auto shrink-0 object-contain`}
       />
       {!logoOnly && (
-        <span className="hidden pr-1 sm:flex flex-col leading-none text-left">
+        <span className="hidden pe-1 sm:flex flex-col leading-none text-start">
           <span className="text-[13px] font-bold tracking-tight text-charcoal font-display">
-            Influencer <span className="text-gold-dark">Planet</span>
+            {isArabic ? <>كوكب <span className="text-gold-dark">المؤثرين</span></> : <>Influencer <span className="text-gold-dark">Planet</span></>}
           </span>
           <span className="text-[10px] font-semibold tracking-wider text-neutral-500 uppercase mt-0.5">
-            #••• Dr. Germien Amer
+            #••• {t('Dr. Germien Amer', 'د. جرمين عامر')}
           </span>
         </span>
       )}

@@ -80,7 +80,7 @@ const aboutGallery = [
     image: '/assets/books/book-1.webp',
     labelEn: 'Forthcoming · 2027',
     labelAr: 'إصدار مرتقب · ٢٠٢٧',
-    titleEn: 'The Architects of Media Influence',
+    titleEn: 'The Architects of Media Influence on Influencer Planet',
     titleAr: 'صناع النفوذ الإعلامي على كوكب المؤثرين',
     objectPosition: 'object-center',
   },

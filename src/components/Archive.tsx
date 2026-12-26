@@ -7,6 +7,8 @@ import { useLanguage } from '../lib/language';
 import { ReadCard } from './ReadCard';
 import { Pagination } from './Shared';
 
+const pageSize = 9;
+
 export type ArchiveEntry = { item: ReadingItem; type: string };
 export type ArchiveType = { id: string; en: string; ar: string };
 
@@ -28,7 +30,7 @@ export function ItemCard({ item, label, onRead, author }: { item: ReadingItem; l
       <div className="flex-1 p-5">
         <p className="flex flex-wrap gap-x-2 text-xs font-semibold text-neutral-600">
           <span className="font-bold text-gold-ink">{label}</span>
-          <time dateTime={item.date?.slice(0, 10)}>{dateLabel(item.date)}</time>
+          <time dateTime={item.date?.slice(0, 10)}>{dateLabel(item.date, isArabic)}</time>
           {author && <span>{author}</span>}
         </p>
         <h3 className="mt-1.5 line-clamp-3 font-display text-base font-semibold leading-snug text-charcoal group-hover:text-gold-dark">{heading}</h3>
@@ -50,7 +52,6 @@ export function Archive({
   topic = 'all',
   onTopic,
   splitEvents = false,
-  pageSize = 9,
   author,
   loading,
   onRead,
@@ -63,7 +64,6 @@ export function Archive({
   topic?: string;
   onTopic?: (id: string) => void;
   splitEvents?: boolean;
-  pageSize?: number;
   author?: string;
   loading: boolean;
   onRead: (item: ReadingItem) => void;

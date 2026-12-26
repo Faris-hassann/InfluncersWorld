@@ -15,6 +15,8 @@
     { "source": "/course/", "destination": "/how-to-become-an-influencer/", "permanent": true },
     { "source": "/courses/", "destination": "/how-to-become-an-influencer/", "permanent": true },
     { "source": "/influencer-course/", "destination": "/how-to-become-an-influencer/", "permanent": true },
+    { "source": "/news/germien-amer-is-to-signs-her-eighth-book-influential-power-creator-on-3/", "destination": "/news/germien-amer-signs-her-eighth-book-the-architects-of-media-influence-on-3/", "permanent": true },
+    { "source": "/ar/news/germien-amer-is-to-signs-her-eighth-book-influential-power-creator-on-3/", "destination": "/ar/news/germien-amer-signs-her-eighth-book-the-architects-of-media-influence-on-3/", "permanent": true },
     { "source": "/germien-amer/", "destination": "/founder/", "permanent": true },
     { "source": "/en/", "destination": "/", "permanent": true },
     { "source": "/en/:path*/", "destination": "/:path*/", "permanent": true }

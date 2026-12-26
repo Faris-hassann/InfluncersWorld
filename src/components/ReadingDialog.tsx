@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Calendar, ExternalLink, Mail, Play, X } from 'lucide-react';
 import { DirectImage } from './lib_proxy';
-import { dateLabel, textParagraphs, videoUrl, type ReadingItem } from '../lib/editions';
+import { dateLabel, kindLabel, textParagraphs, videoUrl, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 
 export function ReadingDialog({ item, close }: { item: ReadingItem; close: () => void }) {
@@ -66,13 +66,13 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
       <div className="shrink-0 z-20 flex items-center justify-between border-b border-[#ece5d7] bg-white/95 px-5 py-3.5 backdrop-blur-md">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-ink">
           <BookOpen size={14} />
-          <span>{item.category || item.kind}</span>
+          <span>{(isArabic && item.categoryAr) || item.category || kindLabel(item.kind, isArabic)}</span>
           {item.date && (
             <>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1 text-neutral-500">
                 <Calendar size={12} />
-                {dateLabel(item.date)}
+                {dateLabel(item.date, isArabic)}
               </span>
             </>
           )}
@@ -118,7 +118,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
               <a
                 href={
                   'mailto:info@influencer-planet.com?subject=' +
-                  encodeURIComponent('Book inquiry: ' + item.title)
+                  encodeURIComponent(t('Book inquiry: ' + item.title, 'استفسار عن كتاب: ' + (item.titleAr || item.title)))
                 }
                 className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-5 py-2.5 text-xs font-bold text-charcoal shadow-sm"
               >
@@ -149,7 +149,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
             <div className="w-full overflow-hidden rounded-2xl border border-[#e5decb] bg-white p-2 shadow-md">
               <DirectImage
                 src={activeImage || gallery[0]}
-                alt={item.kind === 'Book' ? `Cover of ${item.title}` : item.title}
+                alt={item.kind === 'Book' ? t(`Cover of ${item.title}`, `غلاف كتاب ${item.titleAr || item.title}`) : t(item.title, item.titleAr || item.title)}
                 fallbackSrc="/assets/germien-amer-book-signing.webp"
                 className={`w-full rounded-xl ${
                   item.kind === 'Book' ? 'aspect-[5/7] object-contain bg-[#1a1a1a]' : 'max-h-[380px] object-cover'

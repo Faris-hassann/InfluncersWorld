@@ -1,3 +1,5 @@
+import { correctRecord } from '../content/corrections';
+
 export interface Book {
   id: number;
   title: string;
@@ -153,7 +155,7 @@ export async function fetchCollection<T>(
       return [];
     }
     const json: PaginatedResponse<T> = await res.json();
-    return json.data || [];
+    return (json.data || []).map((record) => correctRecord(slug, record));
   } catch (err) {
     console.warn(`[API] Network error fetching /api/${slug}:`, err);
     return [];

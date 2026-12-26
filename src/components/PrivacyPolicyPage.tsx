@@ -61,7 +61,7 @@ const sections = [
 ];
 
 export function PrivacyPolicyPage() {
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
 
   return (
     <div className="bg-white">
@@ -107,7 +107,7 @@ export function PrivacyPolicyPage() {
           <div className="pt-2 text-xs text-neutral-600">
             <p className="mb-2">
               {t('Last updated: ', 'آخر تحديث: ')}
-              <time dateTime={PRIVACY_UPDATED}>{dateLabel(PRIVACY_UPDATED)}</time>
+              <time dateTime={PRIVACY_UPDATED}>{dateLabel(PRIVACY_UPDATED, isArabic)}</time>
             </p>
             {t('Questions? Email ', 'لأي استفسار تواصل عبر ')}
             <a href="mailto:info@influencer-planet.com" className="font-bold text-gold-ink underline">

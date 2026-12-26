@@ -71,7 +71,7 @@ export function ForBrandsPage({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { t, lh } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
 
@@ -128,7 +128,7 @@ export function ForBrandsPage({
       setState('sent');
     } else {
       setError(
-        result.message ||
+        (!isArabic && result.message) ||
           t(
             'Your brand inquiry could not be submitted. Please try again.',
             'تعذر إرسال طلبكم. يرجى المحاولة مرة أخرى.'

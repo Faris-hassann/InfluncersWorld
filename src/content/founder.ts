@@ -81,13 +81,9 @@ export const initiatives: readonly Text[] = [
   },
 ];
 
-/**
- * The Fifty award is dated 2019 at the client's request and in the site's own
- * award record; the profile documents say 2018.
- */
 export const recognitions: readonly (Text & { year: string; yearAr?: string })[] = [
   { year: '2024', en: 'Inspirers of Change Award, Leaders Platform', ar: 'جائزة صناع التغيير، منصة Leaders' },
-  { year: '2019', en: 'Named among the 50 Most Influential Women by The Fifty Forum', ar: 'ضمن قائمة أكثر 50 امرأة تأثيرًا من منتدى The Fifty Forum' },
+  { year: '2018', en: 'Named among the 50 Most Influential Women by The Fifty Forum', ar: 'ضمن قائمة أكثر 50 امرأة تأثيرًا من منتدى The Fifty Forum' },
   { year: '2019', en: 'One of 30 Egyptian Success Stories, Egyptian Women’s Forum', ar: 'ضمن قائمة 30 قصة نجاح مصرية من منتدى المرأة المصرية' },
   { year: '8 years', yearAr: '٨ أعوام', en: 'Selected by Bankers Lounge Academy for eight consecutive years among the leading corporate communication executives in Egypt’s banking sector', ar: 'اختيارها على مدار ثمانية أعوام متتالية من أكاديمية Bankers Lounge ضمن أبرز القيادات التنفيذية في الاتصالات المؤسسية بالقطاع المصرفي المصري' },
   { year: '2020–2023', en: 'The United Bank’s corporate communication department was rated “Best Communication Channels” by the Business News Annual Index in 2020, 2021 and 2023', ar: 'حصول إدارة الاتصال المؤسسي بالمصرف المتحد على تصنيف أفضل قنوات اتصال وفقًا لمؤشر Business News Annual Index أعوام 2020 و2021 و2023' },
@@ -101,10 +97,10 @@ export const qualifications: readonly (Text & { placeEn: string; placeAr: string
   { en: 'Diploma in Women’s Leadership', ar: 'دبلوم القيادة النسائية', placeEn: 'Afro-Asian Union, Cairo, 2020, followed by honorary membership', placeAr: 'الاتحاد الأفروآسيوي، القاهرة، 2020، أعقبها حصولها على عضوية فخرية' },
 ];
 
-// The two profile documents disagree on whether the bank post is current, so no end date is implied.
+// She has left The United Bank; no end date was given, so none is stated.
 export const career: readonly (Text & { placeEn: string; placeAr: string })[] = [
   { en: 'Founder', ar: 'المؤسسة', placeEn: 'Influencer Planet, since January 2023', placeAr: 'كوكب المؤثرين، منذ يناير 2023' },
-  { en: 'Head of Corporate Communication', ar: 'رئيس قطاع الاتصال المؤسسي', placeEn: 'The United Bank, Egypt', placeAr: 'المصرف المتحد، مصر' },
+  { en: 'Former Head of Corporate Communication', ar: 'رئيس قطاع الاتصال المؤسسي سابقًا', placeEn: 'The United Bank, Egypt', placeAr: 'المصرف المتحد، مصر' },
   { en: 'Marketing Communications Senior Supervisor', ar: 'مشرف أول الاتصالات التسويقية', placeEn: 'Commercial International Bank (CIB)', placeAr: 'البنك التجاري الدولي (CIB)' },
   { en: 'Head of PR and Communications', ar: 'رئيس العلاقات العامة والاتصالات', placeEn: 'Orascom Telecom', placeAr: 'أوراسكوم تليكوم' },
   { en: 'Reporter', ar: 'صحفية', placeEn: 'Gulf News, Dubai', placeAr: 'جلف نيوز، دبي' },
@@ -139,15 +135,16 @@ export const publications: readonly Publication[] = [
   { year: 2025, type: 'book', status: 'published', languageEn: 'English', languageAr: 'الإنجليزية', en: 'Influencer Planet (English edition)', ar: 'كوكب المؤثرين (النسخة الإنجليزية)' },
   { year: 2025, type: 'book', status: 'published', languageEn: 'Arabic', languageAr: 'العربية', en: 'Influencer Planet', ar: 'كوكب المؤثرين' },
   { year: 2024, type: 'book', status: 'published', languageEn: 'Arabic, with a Braille edition', languageAr: 'العربية، مع نسخة بطريقة برايل', en: '50 Metaverse Snapshots', ar: '50 لقطة ميتافيرسية' },
-  { year: 2023, type: 'book', status: 'published', languageEn: 'English', languageAr: 'الإنجليزية', en: 'The Effect of Social Media Influencers’ Communications on Generation-Z Towards e-Banking', ar: 'نفوذ مؤثري مواقع التواصل الاجتماعي في ظل الثورة الرقمية (النسخة الإنجليزية)' },
-  { year: 2023, type: 'book', status: 'published', languageEn: 'Arabic', languageAr: 'العربية', en: 'The Influence of Social Media Influencers on Youth in the Digital Revolution', ar: 'نفوذ مؤثري مواقع التواصل الاجتماعي في ظل الثورة الرقمية' },
+  { year: 2023, type: 'book', status: 'published', languageEn: 'English', languageAr: 'الإنجليزية', en: 'The Effect of Social Media Influencers’ Communications on Generation-Z Towards e-Banking', ar: 'نفوذ المؤثرين لمواقع التواصل الاجتماعي في ظل الثورة الرقمية (النسخة الإنجليزية)' },
+  { year: 2023, type: 'book', status: 'published', languageEn: 'Arabic', languageAr: 'العربية', en: 'The Influence of Social Media Influencers on Youth in the Digital Revolution', ar: 'نفوذ المؤثرين لمواقع التواصل الاجتماعي في ظل الثورة الرقمية' },
 ];
 
 /** Oldest first. Only events with a year on record. */
 export const timeline: readonly { year: string; items: readonly Text[] }[] = [
   { year: '1994–2007', items: [{ en: 'Media, banking, telecom and development roles, including CIB, Orascom Telecom and Gulf News', ar: 'مناصب في الإعلام والبنوك والاتصالات والتنمية، منها البنك التجاري الدولي وأوراسكوم تليكوم وجلف نيوز' }] },
   { year: '2007', items: [{ en: 'Joins The United Bank to lead corporate communication', ar: 'تتولى قيادة الاتصال المؤسسي في المصرف المتحد' }] },
-  { year: '2019', items: [{ en: 'Named among the 50 Most Influential Women and the 30 Egyptian Success Stories, and receives the Egyptian Woman Award', ar: 'تُختار ضمن قائمة الخمسين سيدة الأكثر تأثيرًا وقائمة 30 قصة نجاح مصرية، وتحصل على قلادة المرأة المصرية' }] },
+  { year: '2018', items: [{ en: 'Named among the 50 Most Influential Women by The Fifty Forum', ar: 'تُختار ضمن قائمة أكثر 50 امرأة تأثيرًا من منتدى The Fifty Forum' }] },
+  { year: '2019', items: [{ en: 'Named among the 30 Egyptian Success Stories and receives the Egyptian Woman Award', ar: 'تُختار ضمن قائمة 30 قصة نجاح مصرية، وتحصل على قلادة المرأة المصرية' }] },
   { year: '2020', items: [{ en: 'Named among Egypt’s 25 most influential women; completes the Women’s Leadership diploma', ar: 'تُختار ضمن أفضل 25 امرأة أكثر تأثيرًا في مصر، وتحصل على دبلوم القيادة النسائية' }] },
   { year: '2021', items: [{ en: 'Honored at the “Egypt: Gateway to Sustainable Investment in Africa” conference', ar: 'تُكرَّم في مؤتمر «مصر بوابة الاستثمارات المستدامة لإفريقيا»' }] },
   { year: '2023', items: [{ en: 'Founds Influencer Planet and publishes her first books in Arabic and English', ar: 'تؤسس كوكب المؤثرين وتصدر أول كتبها بالعربية والإنجليزية' }, { en: 'Joins the Arab Media Union', ar: 'تنضم إلى اتحاد الإعلاميين العرب' }] },

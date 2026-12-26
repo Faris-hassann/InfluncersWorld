@@ -143,7 +143,7 @@ export function EditionStrip({
                 />
               </div>
               <div className="p-5">
-                <p className="text-[11px] font-semibold text-neutral-500">{dateLabel(item.date)}</p>
+                <p className="text-[11px] font-semibold text-neutral-500">{dateLabel(item.date, isArabic)}</p>
                 <h3 className="mt-1.5 font-display text-base font-semibold leading-snug text-charcoal line-clamp-2 group-hover:text-gold-dark">
                   {heading}
                 </h3>

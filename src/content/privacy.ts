@@ -18,8 +18,8 @@ export const applicationPrivacy = {
     ar: 'لا يطّلع على طلبك أو على أي فيديو تعريفي ترسله سوى فريق كوكب المؤثرين المخوّل بمراجعة العضويات، ولا يُعرضان للجمهور أو يُشاركان مع العلامات التجارية دون إذنك.',
   },
   video: {
-    en: 'The online forms do not ask for a video. If the team requests a 60–90 second introduction video during the review, it is used only to assess your application. We never use it in promotion unless you give separate written consent, and you can withdraw that consent at any time. Refusing does not affect your application.',
-    ar: 'لا تطلب النماذج الإلكترونية إرفاق فيديو. وإذا طلب الفريق فيديو تعريفياً مدته من ٦٠ إلى ٩٠ ثانية أثناء المراجعة، فإنه يُستخدم لتقييم طلبك فقط. ولا نستخدمه في أي مواد ترويجية إلا بموافقة كتابية منفصلة منك يمكنك سحبها في أي وقت، ولا يؤثر رفضك على طلبك.',
+    en: 'An introduction video is optional. If you choose to send one, it is used only to assess your application. We never use it in promotion unless you give separate written consent, and you can withdraw that consent at any time. Not sending a video, or refusing this consent, does not affect your application.',
+    ar: 'الفيديو التعريفي اختياري. وإذا اخترت إرساله، فإنه يُستخدم لتقييم طلبك فقط. ولا نستخدمه في أي مواد ترويجية إلا بموافقة كتابية منفصلة منك يمكنك سحبها في أي وقت، ولا يؤثر عدم إرسال فيديو أو رفض هذه الموافقة على طلبك.',
   },
   rejected: {
     en: `Unsuccessful applications, including any video, are deleted ${REJECTED_MONTHS.en} after the decision.`,

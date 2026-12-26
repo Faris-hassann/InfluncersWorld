@@ -10,7 +10,6 @@ import { CollectionPage, type CollectionKind } from './components/CollectionPage
 import { CommunitySections } from './components/CommunitySections';
 import { CoursePage } from './components/CoursePage';
 import { ContentDetailPage } from './components/ContentDetailPage';
-import { ArchiveSection } from './components/ArchiveSection';
 import { EditorialSections } from './components/EditorialSections';
 import { Footer } from './components/Footer';
 import { ForBrandsPage } from './components/ForBrandsPage';
@@ -220,12 +219,11 @@ function AppShell({
           />
         ) : (
           <>
-            <Hero onNavigate={handleNavigate} articleCount={editions.articles.length || 22} />
+            <Hero onNavigate={handleNavigate} />
             <AboutBento onNavigate={handleNavigate} />
             <ServicesHubsSection onNavigate={handleNavigate} showFullServices />
             <CodeOfConductSection onNavigate={handleNavigate} />
-            <BooksSection onRead={openItem} />
-            <ArchiveSection editions={editions} onRead={openItem} />
+            <BooksSection onRead={openItem} onNavigate={handleNavigate} />
             <EditorialSections
               editions={editions}
               onRead={openItem}

@@ -1,11 +1,12 @@
 import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { staticBookItems, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
+import { PillLink, type Navigate } from './PageParts';
 
 // books.json is sorted newest first.
 const latestBooks = staticBookItems.slice(0, 4);
 
-export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }) {
+export function BooksSection({ onRead, onNavigate }: { onRead: (item: ReadingItem) => void; onNavigate: Navigate }) {
   const { isArabic, t } = useLanguage();
 
   return (
@@ -40,7 +41,7 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
           </p>
         </div>
 
-        {/* Latest four books; the archive below lists all of them */}
+        {/* Latest four books; the Knowledge Hub archive lists all of them */}
         <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {latestBooks.map((book, idx) => {
             const year = book.date ? new Date(book.date).getUTCFullYear() : 2026;
@@ -106,6 +107,9 @@ export function BooksSection({ onRead }: { onRead: (item: ReadingItem) => void }
               </button>
             );
           })}
+        </div>
+        <div className="mt-10">
+          <PillLink href="/knowledge-hub/#archive" onNavigate={onNavigate}>{t('Find All Eight Books', 'اعثر على الكتب الثمانية كلها')}</PillLink>
         </div>
       </div>
     </section>

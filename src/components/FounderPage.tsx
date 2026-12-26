@@ -76,7 +76,7 @@ const milestones = [
   {
     icon: ShieldCheck,
     label: { en: 'Leadership', ar: 'القيادة' },
-    title: { en: 'Head of Corporate Communication', ar: 'رئيس قطاع الاتصال المؤسسي' },
+    title: { en: 'Former Head of Corporate Communication', ar: 'رئيس قطاع الاتصال المؤسسي سابقًا' },
     detail: {
       en: 'Strategic and internal communication at The United Bank, Egypt',
       ar: 'الاتصال الاستراتيجي والداخلي في المصرف المتحد، مصر',
@@ -208,8 +208,8 @@ export function FounderPage({
                       href={social.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Dr. Germien Amer ${social.name}`}
-                      title={`Dr. Germien Amer · ${social.name}`}
+                      aria-label={t(`Dr. Germien Amer on ${social.name}`, `د. جرمين عامر على ${social.nameAr}`)}
+                      title={t(`Dr. Germien Amer on ${social.name}`, `د. جرمين عامر على ${social.nameAr}`)}
                       className="grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-all duration-300 hover:border-gold-light hover:bg-gold-metallic hover:text-charcoal"
                     >
                       <Icon className="h-4 w-4" />
@@ -379,7 +379,7 @@ export function FounderPage({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <p className="text-xs font-semibold text-gold-ink">
-                      {dateLabel(award.date) || t('Award', 'جائزة')}
+                      {dateLabel(award.date, isArabic) || t('Award', 'جائزة')}
                     </p>
                     <h3 className="mt-1.5 font-display text-base font-semibold leading-snug text-charcoal group-hover:text-gold-dark">
                       {isArabic && award.titleAr ? award.titleAr : award.title}

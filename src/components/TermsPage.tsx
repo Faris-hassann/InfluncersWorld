@@ -68,7 +68,7 @@ const termsSections: readonly TermsSection[] = [
           'Links to social media accounts.',
           'Current follower numbers and available engagement metrics.',
           'Main content categories and areas of interest.',
-          'A personal introduction video lasting between 60 and 90 seconds.',
+          'A personal introduction video of 60 to 90 seconds (optional).',
         ],
         bulletsAr: [
           'الاسم الحقيقي والاسم المستخدم إعلامياً، إن وجد.',
@@ -77,14 +77,14 @@ const termsSections: readonly TermsSection[] = [
           'روابط حساباته على منصات التواصل الاجتماعي.',
           'عدد المتابعين ومؤشرات التفاعل المتاحة وقت التسجيل.',
           'المجالات والموضوعات التي يتناولها المحتوى.',
-          'فيديو تعريفي شخصي تتراوح مدته بين 60 و90 ثانية.',
+          'فيديو تعريفي شخصي تتراوح مدته بين 60 و90 ثانية (اختياري).',
         ],
       },
       {
-        headingEn: '3. Personal Introduction Video',
-        headingAr: '3. الفيديو التعريفي الشخصي',
-        introEn: 'The introduction video is an essential part of the membership application and should present:',
-        introAr: 'يُعد الفيديو التعريفي جزءاً أساسياً من طلب الانضمام، ويجب أن يوضح:',
+        headingEn: '3. Personal Introduction Video (Optional)',
+        headingAr: '3. الفيديو التعريفي الشخصي (اختياري)',
+        introEn: 'An introduction video is not required to apply. Applicants who choose to send one may present:',
+        introAr: 'لا يُشترط إرسال فيديو تعريفي للتقديم. ويمكن لمن يختار إرساله أن يوضح:',
         bulletsEn: [
           'The applicant’s identity and personality.',
           'Their specialization and type of content.',
@@ -98,10 +98,10 @@ const termsSections: readonly TermsSection[] = [
           'أسباب رغبته في الانضمام إلى كوكب المؤثرين.',
         ],
         outroEn: [
-          'The video must be original, authentic, and representative of the applicant’s real identity. It must not contain materials that infringe intellectual property rights or the rights of others.',
+          'If sent, the video must be original, authentic, and representative of the applicant’s real identity. It must not contain materials that infringe intellectual property rights or the rights of others.',
         ],
         outroAr: [
-          'ويشترط أن يكون الفيديو أصلياً، وأن يعكس شخصية المتقدم الحقيقية، وألا يتضمن مواد منتهكة لحقوق الملكية الفكرية أو حقوق الآخرين.',
+          'وفي حال إرسال فيديو، يشترط أن يكون أصلياً، وأن يعكس شخصية المتقدم الحقيقية، وألا يتضمن مواد منتهكة لحقوق الملكية الفكرية أو حقوق الآخرين.',
         ],
       },
       {
@@ -445,7 +445,7 @@ const termsSections: readonly TermsSection[] = [
         introAr: 'تتم مراجعة طلبات الانضمام وفقاً لآلية تنظيمية تتضمن:',
         bulletsEn: [
           '1. Receiving the application and required information.',
-          '2. Reviewing the professional profile and introduction video.',
+          '2. Reviewing the professional profile and the introduction video, if one was sent.',
           '3. Verifying submitted social media accounts and links.',
           '4. Assessing content compatibility with the platform’s Code of Conduct.',
           '5. Requesting additional information when necessary.',
@@ -453,7 +453,7 @@ const termsSections: readonly TermsSection[] = [
         ],
         bulletsAr: [
           '1. استلام طلب التسجيل والبيانات المطلوبة.',
-          '2. مراجعة الملف التعريفي والفيديو التعريفي.',
+          '2. مراجعة الملف التعريفي، والفيديو التعريفي إن وُجد.',
           '3. التحقق من الروابط والحسابات المقدمة.',
           '4. مراجعة طبيعة المحتوى ومدى توافقه مع ميثاق المنصة.',
           '5. طلب معلومات إضافية عند الحاجة.',
@@ -785,7 +785,7 @@ export function TermsPage({
                   onClick={(e) => onNavigate('/#join', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
-                  <span>{t('Join Influencer Hub', 'انضم إلى Influencer Hub')}</span>
+                  <span>{t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}</span>
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a

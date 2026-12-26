@@ -9,12 +9,12 @@ import { NewsletterForm, ShareLinks } from './Shared';
 const h2 = 'font-display text-2xl font-semibold text-charcoal sm:text-3xl';
 
 function NewsCard({ item, full = false }: { item: BriefingNews; full?: boolean }) {
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
   const topic = ARTICLE_TOPICS.find((entry) => entry.id === item.topicId)!;
   return (
     <article className="flex h-full flex-col rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6">
       <p className="flex flex-wrap gap-x-2 text-xs font-semibold text-neutral-600">
-        <time dateTime={item.date}>{dateLabel(item.date)}</time>
+        <time dateTime={item.date}>{dateLabel(item.date, isArabic)}</time>
         <span aria-hidden="true">·</span>
         <span>{t(item.placeEn, item.placeAr)}</span>
         <span aria-hidden="true">·</span>
@@ -60,13 +60,13 @@ export function BriefingPreview({ onNavigate }: { onNavigate: Navigate }) {
 }
 
 export function BriefingPage({ onNavigate }: { onNavigate: Navigate }) {
-  const { t } = useLanguage();
+  const { isArabic, t } = useLanguage();
   const events = briefingEvents.filter((event) => !event.ends || new Date(`${event.ends}T23:59:59Z`).getTime() > Date.now());
   return (
     <div className="bg-white">
       <PageHero
         icon={Newspaper}
-        badge={`${t('Knowledge Hub', 'مركز المعرفة')} · ${dateLabel(briefingDate)}`}
+        badge={`${t('Knowledge Hub', 'مركز المعرفة')} · ${dateLabel(briefingDate, isArabic)}`}
         title={t('Influencer Industry News, Trends & Events', 'أخبار صناعة التأثير واتجاهاتها وفعالياتها')}
         intro={t(
           'The business, technology, ethics and regulation of the creator economy, not celebrity gossip.',

@@ -237,7 +237,7 @@ export function CollaborationAgreementPage({
                   onClick={(e) => onNavigate('/#join', e)}
                   className="group btn-hover inline-flex h-[51px] items-center gap-2 rounded-full border border-transparent bg-gradient-to-br from-[#e8b948] via-[#d49a2a] to-[#9e6b14] px-7 text-sm font-bold text-charcoal shadow-gold-glow hover:border-gold-light hover:from-[#1a1a1a] hover:via-[#1a1a1a] hover:to-[#1a1a1a] hover:text-gold-light"
                 >
-                  <span>{t('Join Influencer Hub', 'انضم إلى Influencer Hub')}</span>
+                  <span>{t('Join Influencer Planet', 'انضم إلى كوكب المؤثرين')}</span>
                   <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
                 <a

@@ -10,7 +10,7 @@ import {
   type Podcast,
 } from './api';
 import { documents } from '../content/documents';
-import { detailPath, readEditionsSnapshot, withSuppliedArabic } from './content';
+import { detailPath, readEditionsSnapshot } from './content';
 import { resolveArticleTopic, type ArticleTopicId } from './topics';
 import staticBooks from '../content/books.json';
 
@@ -123,12 +123,26 @@ export const fallbackRecognition: ReadingItem = {
 };
 
 const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+const formatDateAr = new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-export function dateLabel(date?: string): string {
+/** A date with only a year ('2018') is shown as a year. */
+export function dateLabel(date: string | undefined, isArabic: boolean): string {
   if (!date) return '';
+  if (/^\d{4}$/.test(date)) return isArabic ? Number(date).toLocaleString('ar-EG', { useGrouping: false }) : date;
   const value = new Date(date);
-  return Number.isNaN(value.getTime()) ? '' : formatDate.format(value);
+  return Number.isNaN(value.getTime()) ? '' : (isArabic ? formatDateAr : formatDate).format(value);
 }
+
+const kindNamesAr: Record<string, string> = {
+  Article: 'مقال',
+  News: 'خبر',
+  Book: 'كتاب',
+  Podcast: 'بودكاست',
+  Event: 'فعالية',
+  Report: 'تقرير',
+  Recognition: 'جائزة',
+};
+export const kindLabel = (kind: string, isArabic: boolean) => (isArabic ? kindNamesAr[kind] ?? kind : kind);
 
 export function textParagraphs(description: string): string[] {
   return description
@@ -148,8 +162,7 @@ export function videoUrl(value?: string | null): string | null {
 }
 
 function toItem(source: News | Podcast | Book, kind: string): ReadingItem {
-  const record = kind === 'News' || kind === 'Event' ? withSuppliedArabic(source) : source;
-  const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = record;
+  const { id, title, titleAr, description, descriptionAr, imageUrl, publishedOn, youtubeUrl } = source;
   return {
     id,
     title,

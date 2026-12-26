@@ -75,7 +75,7 @@ button:not(:disabled),
 }
 
 @media (hover: hover) {
-  button:not(:disabled):not(.dock-app-btn):hover,
+  button:not(:disabled):hover,
   .btn-hover:hover {
     transform: translateY(-2px);
   }
@@ -167,25 +167,6 @@ button:not(:disabled):active,
 .editorial-dot-pattern {
   background-image: radial-gradient(rgba(212, 154, 42, 0.18) 1px, transparent 1px);
   background-size: 20px 20px;
-}
-
-/* Dock Template macOS Workspace */
-.dock-glass {
-  background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(22px) saturate(1.8);
-  -webkit-backdrop-filter: blur(22px) saturate(1.8);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 12px 32px rgba(26, 26, 26, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-}
-
-.dock-app-btn {
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.dock-app-btn:hover {
-  transform: translateY(-8px) scale(1.16);
 }
 
 /* Accessible Reader Modal Dialog */
