@@ -15,6 +15,7 @@ import { EditorialSections } from './components/EditorialSections';
 import { Footer } from './components/Footer';
 import { ForBrandsPage } from './components/ForBrandsPage';
 import { FounderPage } from './components/FounderPage';
+import { GlossaryPage, GlossaryTermPage } from './components/GlossaryPages';
 import { Hero } from './components/Hero';
 import { HubPage } from './components/HubPage';
 import { InfluencersPage } from './components/InfluencersPage';
@@ -28,6 +29,7 @@ import { ResearchPage } from './components/ResearchPage';
 import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
 import { WhyPage } from './components/WhyPage';
+import { findTerm } from './content/glossary';
 import { hubIds } from './content/hubs';
 import { joinRoles } from './content/join';
 import { useEditions, type ReadingItem } from './lib/editions';
@@ -102,6 +104,7 @@ function AppShell({
   const isForBrands = normalizedPath === '/for-brands';
   const joinRole = joinRoles.find((role) => role.href === `${normalizedPath}/`);
   const hubId = hubIds.find((id) => normalizedPath === `/${id}`);
+  const glossaryTerm = findTerm(normalizedPath);
   const isWhy = normalizedPath === '/why-influencer-planet';
   const isMediaCenter = normalizedPath === '/media-center';
   const isResearch = normalizedPath === '/research';
@@ -184,6 +187,10 @@ function AppShell({
           <BriefingPage onNavigate={handleNavigate} />
         ) : normalizedPath === '/how-to-become-an-influencer' ? (
           <CoursePage onNavigate={handleNavigate} />
+        ) : glossaryTerm ? (
+          <GlossaryTermPage term={glossaryTerm} editions={editions} onNavigate={handleNavigate} />
+        ) : normalizedPath === '/glossary' ? (
+          <GlossaryPage onNavigate={handleNavigate} />
         ) : isWhy ? (
           <WhyPage onNavigate={handleNavigate} />
         ) : isMediaCenter ? (

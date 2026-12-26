@@ -10,8 +10,9 @@ import books from '../content/books.json';
 import { courseFaqs, courseHero, courseTopics } from '../content/course';
 import { faqs, type Faq } from '../content/faqs';
 import { founderBio, founderFaqs } from '../content/founder';
+import { findTerm, glossary, glossaryIntro, glossaryPath } from '../content/glossary';
 import { membershipFaqs } from '../content/membership';
-import { excerpt, parseDetailPath, type ContentDetail } from './content';
+import { excerpt, hasArabic, parseDetailPath, type ContentDetail } from './content';
 import { resolveImageUrl } from './images';
 
 export type Lang = 'en' | 'ar';
@@ -49,8 +50,8 @@ export type RouteSeo = {
   crumbEn: string;
   crumbAr: string;
   image?: { url: string; width?: number; height?: number };
-  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
-  priority: number;
+  /** Set while an article or news item has no Arabic text: its /ar/ page points search engines to the English one. */
+  englishOnly?: boolean;
 };
 
 /** Keyed by normalized path (no trailing slash, no language prefix). */
@@ -66,8 +67,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'كوكب المؤثرين منصة عربية وإنجليزية للمؤثرين وصناع المحتوى في الشرق الأوسط: تدريب ومقالات وكتب وبودكاست ومجتمع مهني، أسستها د. جرمين عامر.',
     crumbEn: 'Home',
     crumbAr: 'الرئيسية',
-    changefreq: 'weekly',
-    priority: 1,
   },
   '/about': {
     path: '/about/',
@@ -81,8 +80,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'About us',
     crumbAr: 'من نحن',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/influencers': {
     path: '/influencers/',
@@ -96,8 +93,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Influencers',
     crumbAr: 'المؤثرون',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
-    changefreq: 'monthly',
-    priority: 0.9,
   },
   '/for-brands': {
     path: '/for-brands/',
@@ -111,13 +106,11 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'For Brands',
     crumbAr: 'للعلامات التجارية',
     image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
-    changefreq: 'monthly',
-    priority: 0.9,
   },
   '/join': {
     path: '/join/',
     pageType: 'WebPage',
-    titleEn: 'Join as an Influencer | Creator Membership Application | Influencer Planet',
+    titleEn: 'Join as an Influencer | Influencer Planet Membership',
     titleAr: 'انضم كمؤثر | طلب عضوية صناع المحتوى | كوكب المؤثرين',
     descriptionEn:
       'Apply to join Influencer Planet’s verified creator community. Access training, personal branding, consultancy, and ethical brand partnerships.',
@@ -126,8 +119,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Join as an Influencer',
     crumbAr: 'انضم كمؤثر',
     image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
-    changefreq: 'monthly',
-    priority: 0.9,
   },
   '/join/research-contributor': {
     path: '/join/research-contributor/',
@@ -141,8 +132,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Join as a Research Contributor',
     crumbAr: 'انضم كمساهم بحثي',
     image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
-    changefreq: 'monthly',
-    priority: 0.7,
   },
   '/join/brand-institution': {
     path: '/join/brand-institution/',
@@ -156,8 +145,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Join as a Brand or Institution',
     crumbAr: 'انضم كعلامة تجارية أو مؤسسة',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/join/instructor-consultant': {
     path: '/join/instructor-consultant/',
@@ -171,8 +158,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Join as an Instructor or Consultant',
     crumbAr: 'انضم كمدرب أو استشاري',
     image: { url: '/assets/aboutusMobile1.jpeg', width: 640, height: 357 },
-    changefreq: 'monthly',
-    priority: 0.7,
   },
   '/why-influencer-planet': {
     path: '/why-influencer-planet/',
@@ -186,14 +171,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Why Influencer Planet',
     crumbAr: 'لماذا كوكب المؤثرين',
     image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/media-center': {
     path: '/media-center/',
     pageType: 'CollectionPage',
-    titleEn: 'Media Center | News, Interviews, Events & Press Kit | Influencer Planet',
-    titleAr: 'المركز الإعلامي | الأخبار والبودكاست والفعاليات | كوكب المؤثرين',
+    titleEn: 'Media Center | News, Interviews & Events | Influencer Planet',
+    titleAr: 'المركز الإعلامي | الأخبار والفعاليات | كوكب المؤثرين',
     descriptionEn:
       'The Influencer Planet media center: news and press releases, podcast and interviews, events, articles, a press kit and a direct contact for journalists.',
     descriptionAr:
@@ -201,8 +184,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Media Center',
     crumbAr: 'المركز الإعلامي',
     image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/knowledge-hub': {
     path: '/knowledge-hub/',
@@ -216,14 +197,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Knowledge Hub',
     crumbAr: 'مركز المعرفة',
     image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/knowledge-hub/industry-briefing': {
     path: '/knowledge-hub/industry-briefing/',
     pageType: 'WebPage',
-    titleEn: 'Influencer Industry News, Trends & Events 2027 | Influencer Planet',
-    titleAr: 'أخبار صناعة التأثير واتجاهاتها وفعالياتها ٢٠٢٧ | كوكب المؤثرين',
+    titleEn: 'Influencer Industry News, Trends & Events 2027',
+    titleAr: 'أخبار صناعة التأثير واتجاهاتها ٢٠٢٧ | كوكب المؤثرين',
     descriptionEn:
       'Influencer industry news from Egypt, the Arab region and the world, seven trends to watch in 2027 and upcoming creator economy conferences, with sources.',
     descriptionAr:
@@ -231,8 +210,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Industry briefing',
     crumbAr: 'ملف الصناعة',
     image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
-    changefreq: 'monthly',
-    priority: 0.7,
   },
   '/educational-hub': {
     path: '/educational-hub/',
@@ -246,8 +223,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Educational Hub',
     crumbAr: 'المركز التعليمي',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/how-to-become-an-influencer': {
     path: '/how-to-become-an-influencer/',
@@ -261,14 +236,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'How to Become an Influencer',
     crumbAr: 'كيف تصبح مؤثرًا',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
-    changefreq: 'monthly',
-    priority: 0.9,
   },
   '/consultation-hub': {
     path: '/consultation-hub/',
     pageType: 'WebPage',
-    titleEn: 'Influencer Consultation | Branding, Content & Deals | Influencer Planet',
-    titleAr: 'استشارات المؤثرين | العلامة الشخصية والمحتوى والتفاوض | كوكب المؤثرين',
+    titleEn: 'Influencer Consultation Services | Influencer Planet',
+    titleAr: 'استشارات المؤثرين وصناع المحتوى | كوكب المؤثرين',
     descriptionEn:
       'Five consultation services for influencers: personal branding, content strategy, career development, brand negotiation, and ethics and digital reputation.',
     descriptionAr:
@@ -276,13 +249,11 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Consultation Hub',
     crumbAr: 'مركز الاستشارات',
     image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/stardom-hub': {
     path: '/stardom-hub/',
     pageType: 'WebPage',
-    titleEn: 'Stardom Hub | Talent Application & Branding | Influencer Planet',
+    titleEn: 'Stardom Hub | Apply as a Talent | Influencer Planet',
     titleAr: 'مركز النجومية | تقديم المواهب والعلامة الشخصية | كوكب المؤثرين',
     descriptionEn:
       'See how Influencer Planet selects talents, what the Stardom Hub offers in branding, media visibility and development, and apply as a talent.',
@@ -291,8 +262,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Stardom Hub',
     crumbAr: 'مركز النجومية',
     image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/community-hub': {
     path: '/community-hub/',
@@ -306,8 +275,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Community Hub',
     crumbAr: 'مركز المجتمع',
     image: { url: '/assets/services/5.jpeg', width: 498, height: 550 },
-    changefreq: 'monthly',
-    priority: 0.8,
   },
   '/research': {
     path: '/research/',
@@ -321,8 +288,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Research & Reports',
     crumbAr: 'الأبحاث والتقارير',
     image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
-    changefreq: 'weekly',
-    priority: 0.8,
   },
   '/privacy-policy': {
     path: '/privacy-policy/',
@@ -335,8 +300,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'تعرّف على كيفية جمع وحماية واستخدام البيانات الشخصية المقدمة عبر نماذج العضوية واستفسارات العلامات التجارية والتواصل في كوكب المؤثرين.',
     crumbEn: 'Privacy Policy',
     crumbAr: 'سياسة الخصوصية',
-    changefreq: 'yearly',
-    priority: 0.4,
   },
   '/founder': {
     path: '/founder/',
@@ -350,8 +313,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Founder',
     crumbAr: 'المؤسسة',
     image: DEFAULT_IMAGE,
-    changefreq: 'monthly',
-    priority: 0.9,
   },
   '/code-of-conduct': {
     path: '/code-of-conduct/',
@@ -364,8 +325,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'ميثاق الشرف المهني والأخلاقي للمؤثرين وصناع المحتوى من كوكب المؤثرين: المبادئ العامة والشفافية والإفصاح عن المحتوى المدفوع والمساءلة.',
     crumbEn: 'Code of Conduct',
     crumbAr: 'ميثاق الشرف',
-    changefreq: 'yearly',
-    priority: 0.8,
   },
   '/terms': {
     path: '/terms/',
@@ -378,8 +337,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'شروط وقواعد الانضمام والاستخدام لمنصة كوكب المؤثرين للمؤثرين وصناع المحتوى والعلامات التجارية: المتطلبات والسلوك والخصوصية والحوكمة.',
     crumbEn: 'Terms & Conditions',
     crumbAr: 'الشروط والأحكام',
-    changefreq: 'yearly',
-    priority: 0.4,
   },
   '/collaboration-agreement': {
     path: '/collaboration-agreement/',
@@ -392,13 +349,11 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'مقترح عقد تعاون بين الإنفلونسر والوكالة الإعلانية يشمل نطاق العمل والمقابل المالي وحقوق الملكية الفكرية والسرية والإفصاح والحوكمة.',
     crumbEn: 'Collaboration Agreement',
     crumbAr: 'عقد التعاون',
-    changefreq: 'yearly',
-    priority: 0.6,
   },
   '/articles': {
     path: '/articles/',
     pageType: 'CollectionPage',
-    titleEn: 'Articles on Digital Influence & Media Ethics | Influencer Planet',
+    titleEn: 'Articles on Digital Influence & Ethics | Influencer Planet',
     titleAr: 'مقالات التأثير الرقمي وأخلاقيات الإعلام | كوكب المؤثرين',
     descriptionEn:
       'Columns and analysis by Dr. Germien Amer on digital influence, the creator economy, AI literacy, corporate communication and media ethics.',
@@ -406,8 +361,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'مقالات وتحليلات د. جرمين عامر حول صناعة التأثير الرقمي واقتصاد صناع المحتوى ومحو أمية الذكاء الاصطناعي والاتصال المؤسسي وأخلاقيات الإعلام.',
     crumbEn: 'Articles',
     crumbAr: 'المقالات',
-    changefreq: 'weekly',
-    priority: 0.8,
   },
   '/news': {
     path: '/news/',
@@ -421,8 +374,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'News',
     crumbAr: 'الأخبار',
     image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
-    changefreq: 'weekly',
-    priority: 0.7,
   },
   '/podcasts': {
     path: '/podcasts/',
@@ -435,8 +386,6 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'استمع إلى بودكاست #كوكب_المؤثرين من تقديم د. جرمين عامر على راديو بيزنس القاهرة: حلقات عن الثقة الرقمية وتسويق المؤثرين واقتصاد صناع المحتوى.',
     crumbEn: 'Podcasts',
     crumbAr: 'البودكاست',
-    changefreq: 'weekly',
-    priority: 0.7,
   },
   '/events': {
     path: '/events/',
@@ -450,10 +399,36 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     crumbEn: 'Events',
     crumbAr: 'الفعاليات',
     image: { url: '/assets/germien-amer-leaders-award.jpg', width: 1280, height: 700 },
-    changefreq: 'weekly',
-    priority: 0.7,
   },
 };
+
+/** Adds the brand only when the whole title still fits in a search result. */
+const withBrand = (title: string, brand: string) => (title.length + brand.length + 3 <= 65 ? `${title} | ${brand}` : title);
+
+routeSeoMap['/glossary'] = {
+  path: '/glossary/',
+  pageType: 'CollectionPage',
+  titleEn: 'Influencer Glossary: Key Terms Explained | Influencer Planet',
+  titleAr: 'قاموس مصطلحات التأثير وصناعة المحتوى | كوكب المؤثرين',
+  descriptionEn: `${glossaryIntro.en} From engagement rate to paid content disclosure.`,
+  descriptionAr: `${glossaryIntro.ar} من معدل التفاعل إلى الإفصاح عن المحتوى المدفوع.`,
+  crumbEn: 'Glossary',
+  crumbAr: 'المصطلحات',
+  image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+};
+for (const term of glossary) {
+  routeSeoMap[`/glossary/${term.slug}`] = {
+    ...routeSeoMap['/glossary'],
+    path: glossaryPath(term.slug),
+    pageType: 'WebPage',
+    titleEn: withBrand(term.question.en, SITE_NAME_EN),
+    titleAr: withBrand(term.question.ar, SITE_NAME_AR),
+    descriptionEn: excerpt(term.definition.en),
+    descriptionAr: excerpt(term.definition.ar),
+    crumbEn: term.name.en,
+    crumbAr: term.name.ar,
+  };
+}
 
 const notFoundSeo: RouteSeo = {
   path: '/404/',
@@ -464,8 +439,6 @@ const notFoundSeo: RouteSeo = {
   descriptionAr: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
   crumbEn: 'Not found',
   crumbAr: 'غير موجودة',
-  changefreq: 'yearly',
-  priority: 0,
 };
 
 export const indexablePaths = Object.keys(routeSeoMap);
@@ -507,15 +480,14 @@ function detailRouteSeo(detail: ContentDetail): RouteSeo {
   return {
     path: detail.path,
     pageType: 'WebPage',
-    titleEn: `${detail.title} | Influencer Planet`,
-    titleAr: `${detail.titleAr || detail.title} | كوكب المؤثرين`,
+    titleEn: withBrand(detail.title, SITE_NAME_EN),
+    titleAr: withBrand(detail.titleAr || detail.title, SITE_NAME_AR),
     descriptionEn: excerpt(detail.description),
     descriptionAr: excerpt(detail.descriptionAr || detail.description),
     crumbEn: detail.title,
     crumbAr: detail.titleAr || detail.title,
     image: image ? { url: image } : collection.image,
-    changefreq: 'monthly',
-    priority: 0.6,
+    englishOnly: !hasArabic(detail),
   };
 }
 
@@ -542,7 +514,7 @@ export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: Conte
   const title = ar ? seo.titleAr : seo.titleEn;
   const description = ar ? seo.descriptionAr : seo.descriptionEn;
   const image = seo.image ?? DEFAULT_IMAGE;
-  const url = pageUrl(seo, lang);
+  const url = pageUrl(seo, seo.englishOnly ? 'en' : lang);
 
   const tags: HeadTag[] = [
     { tag: 'title', attrs: {}, content: title },
@@ -560,7 +532,7 @@ export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: Conte
     tags.push(
       { tag: 'link', attrs: { rel: 'canonical', href: url } },
       { tag: 'link', attrs: { rel: 'alternate', hreflang: 'en', href: pageUrl(seo, 'en') } },
-      { tag: 'link', attrs: { rel: 'alternate', hreflang: 'ar', href: pageUrl(seo, 'ar') } },
+      ...(seo.englishOnly ? [] : [{ tag: 'link', attrs: { rel: 'alternate', hreflang: 'ar', href: pageUrl(seo, 'ar') } } as HeadTag]),
       { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: pageUrl(seo, 'en') } },
     );
   }
@@ -603,6 +575,11 @@ export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: Conte
       { tag: 'meta', attrs: { property: 'article:author', content: abs('/founder/') } },
       ...(detail.category ? [{ tag: 'meta', attrs: { property: 'article:section', content: detail.category } } as HeadTag] : []),
     );
+  }
+
+  if (normalizedPath === '/') {
+    // The hero background is the largest element on the page; a CSS background is otherwise found late.
+    tags.push({ tag: 'link', attrs: { rel: 'preload', as: 'image', href: '/assets/editorial-planet.webp', fetchpriority: 'high' } });
   }
 
   if (known) {
@@ -717,6 +694,8 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
 
   const crumbs = [routeSeoMap['/']];
   if (detail) crumbs.push(routeSeoMap['/' + detail.kind]);
+  const term = findTerm(normalizedPath);
+  if (term) crumbs.push(routeSeoMap['/glossary']);
   if (normalizedPath !== '/') crumbs.push(seo);
   const breadcrumbId = url + '#breadcrumb';
   graph.push({
@@ -789,6 +768,25 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
         publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
       },
     );
+  }
+
+  const definedTerm = (entry: (typeof glossary)[number]) => ({
+    '@type': 'DefinedTerm',
+    '@id': abs(localizeHref(glossaryPath(entry.slug), lang)) + '#term',
+    name: entry.name[lang],
+    alternateName: entry.name[ar ? 'en' : 'ar'],
+    description: entry.definition[lang],
+    url: abs(localizeHref(glossaryPath(entry.slug), lang)),
+  });
+  const termSetId = abs(localizeHref('/glossary/', lang)) + '#terms';
+  if (term) {
+    page.mainEntity = { '@id': url + '#term' };
+    if (term.sources) page.citation = term.sources.map((source) => source.url);
+    graph.push({ ...definedTerm(term), inDefinedTermSet: { '@id': termSetId } });
+  }
+  if (normalizedPath === '/glossary') {
+    page.mainEntity = { '@id': termSetId };
+    graph.push({ '@type': 'DefinedTermSet', '@id': termSetId, name: seo[ar ? 'titleAr' : 'titleEn'], inLanguage, hasDefinedTerm: glossary.map(definedTerm) });
   }
 
   if (normalizedPath === '/how-to-become-an-influencer') {
@@ -869,24 +867,25 @@ export function applyHead(tags: HeadTag[]) {
 // Sitemap & robots
 // ---------------------------------------------------------------------------
 
-export function buildSitemap(lastmod: string, details: ContentDetail[] = []): string {
+/**
+ * Static pages carry no lastmod: the build date changes on every deploy, and an
+ * inaccurate date teaches search engines to ignore the field.
+ */
+export function buildSitemap(details: ContentDetail[] = []): string {
   const routes = [
-    ...indexablePaths.map((path) => ({ seo: routeSeoMap[path], lastmod })),
+    ...indexablePaths.map((path) => ({ seo: routeSeoMap[path], lastmod: '' })),
     ...details.map((detail) => ({ seo: detailRouteSeo(detail), lastmod: detail.date.slice(0, 10) })),
   ];
   const entries = routes.flatMap(({ seo, lastmod }) => {
-    const alternates = LANGS.map(
-      (lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${pageUrl(seo, lang)}" />`,
-    )
+    const langs = seo.englishOnly ? (['en'] as const) : LANGS;
+    const alternates = langs
+      .map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${pageUrl(seo, lang)}" />`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(seo, 'en')}" />`)
       .join('\n');
-    return LANGS.map(
+    return langs.map(
       (lang) => `  <url>
     <loc>${pageUrl(seo, lang)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${seo.changefreq}</changefreq>
-    <priority>${seo.priority.toFixed(1)}</priority>
-${alternates}
+${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alternates}
   </url>`,
     );
   });
@@ -897,25 +896,10 @@ ${entries.join('\n')}
 `;
 }
 
+/** One open rule covers every crawler, including AI search bots. A named group would replace it for that bot. */
 export function buildRobots(): string {
-  return `# Influencer Planet — crawl rules
+  return `# Influencer Planet: all search and AI crawlers are welcome (see also /llms.txt)
 User-agent: *
-Allow: /
-
-# AI / answer-engine crawlers are welcome (see /llms.txt)
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml

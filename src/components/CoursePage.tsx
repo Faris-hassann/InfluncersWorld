@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, GraduationCap, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
+import { ArrowRight, BookOpenText, Check, GraduationCap, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
 import { courseDifferences, courseFaqs, courseHero, courseSteps, courseTopics } from '../content/course';
 import { founder } from '../content/founder';
 import { useLanguage } from '../lib/language';
@@ -11,7 +11,7 @@ const related: readonly LinkCard[] = [
   { href: '/educational-hub/', icon: GraduationCap, titleEn: 'Educational Hub', titleAr: 'المركز التعليمي', textEn: 'Influencer training and professional development.', textAr: 'تدريب المؤثرين والتطوير المهني.' },
   { href: '/influencers/', icon: Sparkles, titleEn: 'Influencer Membership', titleAr: 'عضوية المؤثرين', textEn: 'Who can join and what members get.', textAr: 'من يمكنه الانضمام وما يحصل عليه الأعضاء.' },
   { href: '/code-of-conduct/', icon: ShieldCheck, titleEn: 'Code of Conduct', titleAr: 'ميثاق الشرف', textEn: 'The professional and ethical standards for creators.', textAr: 'المعايير المهنية والأخلاقية للمؤثرين وصناع المحتوى.' },
-  { href: '/#books', icon: BookOpen, titleEn: 'Books on Influence', titleAr: 'كتب عن التأثير', textEn: 'Books by Dr. Germien Amer.', textAr: 'مؤلفات د. جرمين عامر.' },
+  { href: '/glossary/', icon: BookOpenText, titleEn: 'Influencer Glossary', titleAr: 'قاموس مصطلحات التأثير', textEn: 'Engagement rate, tiers, disclosure and other terms explained.', textAr: 'شرح معدل التفاعل وفئات المؤثرين والإفصاح ومصطلحات أخرى.' },
 ];
 
 export function CoursePage({ onNavigate }: { onNavigate: Navigate }) {

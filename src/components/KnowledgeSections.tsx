@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, FileText, GraduationCap, Mic2, ScrollText, type LucideIcon } from 'lucide-react';
+import { glossary, glossaryPath } from '../content/glossary';
 import { publications, STUDY_NEWS_ID } from '../content/founder';
 import type { Editions, ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS, resolveArticleTopic } from '../lib/topics';
 import { Archive, type ArchiveEntry, type ArchiveType } from './Archive';
 import { BriefingPreview } from './Briefing';
-import type { Navigate } from './PageParts';
+import { PillLink, type Navigate } from './PageParts';
 import { FounderNote, NewsletterForm } from './Shared';
 
 type Format = ArchiveType & { icon: LucideIcon; textEn: string; textAr: string };
@@ -54,7 +55,7 @@ const reports: ReadingItem[] = [
 ];
 
 export function KnowledgeSections({ editions, onRead, onNavigate }: { editions: Editions; onRead: (item: ReadingItem) => void; onNavigate: Navigate }) {
-  const { t, lh } = useLanguage();
+  const { isArabic, t, lh } = useLanguage();
   const [type, setType] = useState('all');
   const [topic, setTopic] = useState('all');
 
@@ -130,6 +131,20 @@ export function KnowledgeSections({ editions, onRead, onNavigate }: { editions: 
           loading={editions.loading}
           onRead={onRead}
         />
+      </section>
+
+      <section aria-labelledby="glossary-heading">
+        <h2 id="glossary-heading" className={h2}>{t('Terms explained', 'مصطلحات مشروحة')}</h2>
+        <ul className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          {glossary.map((term) => (
+            <li key={term.slug}>
+              <a href={lh(glossaryPath(term.slug))} onClick={(e) => onNavigate(glossaryPath(term.slug), e)} className="font-semibold text-charcoal underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark">
+                {term.name[isArabic ? 'ar' : 'en']}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6"><PillLink href="/glossary/" onNavigate={onNavigate} variant="dark">{t('Open the glossary', 'افتح قاموس المصطلحات')}</PillLink></div>
       </section>
 
       <section aria-labelledby="references-heading">

@@ -5,6 +5,7 @@ import { dateLabel, textParagraphs, videoUrl, type Editions, type ReadingItem } 
 import { htmlToPlainText } from '../lib/api';
 import { useLanguage } from '../lib/language';
 import { resolveArticleTopic } from '../lib/topics';
+import { ArticleTerms } from './GlossaryPages';
 import { DirectImage, FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 import { FounderNote, ShareLinks } from './Shared';
@@ -178,6 +179,7 @@ export function ContentDetailPage({
           </a>
         </div>
         <div className="mx-auto mt-6 max-w-[68ch] space-y-8">
+          {detail.kind === 'articles' && <ArticleTerms articleId={detail.id} onNavigate={onNavigate} />}
           <ShareLinks path={detail.path} title={title} />
           <FounderNote heading={detail.kind === 'news' ? t('About the founder', 'عن المؤسسة') : t('About the author', 'عن الكاتبة')} onNavigate={onNavigate} />
         </div>

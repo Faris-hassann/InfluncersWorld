@@ -91,8 +91,7 @@ for (const detail of details) {
 // Served by the host with a real 404 status for unknown URLs (noindex).
 await write('404.html', page('/404/', '/404', 'en'));
 
-const today = new Date().toISOString().slice(0, 10);
-await write('sitemap.xml', buildSitemap(today, details));
+await write('sitemap.xml', buildSitemap(details));
 await write('robots.txt', buildRobots());
 
 // The SSR bundle is only needed at build time; never deploy it.

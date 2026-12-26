@@ -26,6 +26,7 @@ const colContent = [
   { en: 'Community Hub', ar: 'مركز المجتمع', href: '/community-hub/' },
   { en: 'Articles', ar: 'المقالات', href: '/articles/' },
   { en: 'Research & Reports', ar: 'الأبحاث والتقارير', href: '/research/' },
+  { en: 'Glossary', ar: 'قاموس المصطلحات', href: '/glossary/' },
   { en: 'Books & Publications', ar: 'الكتب والإصدارات', href: '/#books' },
   { en: 'Podcast', ar: 'البودكاست', href: '/podcasts/' },
   { en: 'Events', ar: 'الفعاليات', href: '/events/' },
