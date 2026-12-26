@@ -12,7 +12,7 @@ import { faqs, type Faq } from '../content/faqs';
 import { founderBio, founderFaqs } from '../content/founder';
 import { findTerm, glossary, glossaryIntro, glossaryPath } from '../content/glossary';
 import { membershipFaqs } from '../content/membership';
-import { findProgram, programPath, programs } from '../content/programs';
+import { courses, findProgram, programPath, programs, research } from '../content/programs';
 import { excerpt, hasArabic, parseDetailPath, type ContentDetail } from './content';
 import { resolveImageUrl } from './images';
 
@@ -215,12 +215,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/educational-hub': {
     path: '/educational-hub/',
     pageType: 'WebPage',
-    titleEn: 'Influencer Training & Courses | Influencer Planet',
-    titleAr: 'دورات وتدريب المؤثرين | المركز التعليمي لكوكب المؤثرين',
+    titleEn: 'Influencer Training, Courses & Research | Influencer Planet',
+    titleAr: 'تدريب المؤثرين ودورات وأبحاث | المركز التعليمي لكوكب المؤثرين',
     descriptionEn:
-      'Influencer training at the Influencer Planet Educational Hub: personal branding, content skills and media ethics for aspiring and emerging creators. Apply now.',
+      'Apply for influencer training, then explore courses on podcasting, digital marketing and digital trust, and Dr. Germien Amer’s research on Generation Alpha.',
     descriptionAr:
-      'تدريب المؤثرين وصناع المحتوى في المركز التعليمي لكوكب المؤثرين: العلامة الشخصية ومهارات المحتوى وأخلاقيات الإعلام للمواهب الناشئة. قدّم الآن.',
+      'قدّم لتدريب المؤثرين وصناع المحتوى، وتعرّف على دورات البودكاست والتسويق الرقمي وهندسة الثقة، وأبحاث د. جرمين عامر حول جيل ألفا والذكاء الاصطناعي.',
     crumbEn: 'Educational Hub',
     crumbAr: 'المركز التعليمي',
     image: { url: '/assets/hubs/2.jpeg', width: 498, height: 464 },
@@ -283,9 +283,9 @@ export const routeSeoMap: Record<string, RouteSeo> = {
     titleEn: 'Research, Reports & Policy Frameworks | Influencer Planet',
     titleAr: 'الأبحاث والتقارير والأطر المهنية | كوكب المؤثرين',
     descriptionEn:
-      'Scopus-indexed studies, ethical charters, collaboration contract models, books, and analytical reports on the digital influence industry.',
+      'Studies on AI influencers, Generation Alpha and cybersecurity, with ethical charters, collaboration contract models and reports on the digital influence industry.',
     descriptionAr:
-      'دراسات مفهرسة في سكوبس ومواثيق أخلاقية ونماذج عقود تعاون وكتب وتقارير تحليلية حول صناعة التأثير الرقمي.',
+      'دراسات حول المؤثرين الرقميين وجيل ألفا والأمن السيبراني، مع مواثيق أخلاقية ونماذج عقود تعاون وتقارير تحليلية حول صناعة التأثير الرقمي.',
     crumbEn: 'Research & Reports',
     crumbAr: 'الأبحاث والتقارير',
     image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
@@ -790,6 +790,45 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
     );
   }
 
+  const programList = (id: string, name: string, items: typeof programs) => ({
+    '@type': 'ItemList',
+    '@id': url + id,
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.title[lang],
+      url: abs(localizeHref(programPath(item), lang)),
+    })),
+  });
+  if (normalizedPath === '/educational-hub') {
+    page.hasPart = [{ '@id': url + '#courses-list' }, { '@id': url + '#research-list' }];
+    graph.push(
+      programList('#courses-list', ar ? 'الدورات' : 'Courses', courses),
+      programList('#research-list', ar ? 'الأبحاث' : 'Research', research),
+    );
+  }
+  if (normalizedPath === '/research') {
+    page.hasPart = [{ '@id': url + '#research-list' }];
+    graph.push(programList('#research-list', ar ? 'الأبحاث' : 'Research', research));
+  }
+  if (program?.kind === 'courses') {
+    // Sessions already delivered, so no Course offer or Event date is claimed.
+    page.mainEntity = { '@id': url + '#course' };
+    graph.push({
+      '@type': 'LearningResource',
+      '@id': url + '#course',
+      name: program.title[lang],
+      description: program.summary[lang],
+      learningResourceType: program.badge[lang],
+      url,
+      image: program.images.map((image) => abs(image.src)),
+      teaches: program.outline.map((entry) => entry.title[lang]),
+      author: { '@id': ids.person },
+      publisher: { '@id': ids.org },
+    });
+  }
   if (program?.kind === 'research') {
     const { paper } = program;
     page.mainEntity = { '@id': url + '#study' };
@@ -799,6 +838,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       headline: program.title[lang],
       name: program.title[lang],
       abstract: program.overview.map((text) => text[lang]).join(' '),
+      image: program.images.map((image) => abs(image.src)),
       author: { '@id': ids.person },
       ...(paper && {
         inLanguage: 'en',
@@ -919,24 +959,25 @@ export function applyHead(tags: HeadTag[]) {
  */
 export function buildSitemap(details: ContentDetail[] = []): string {
   const routes = [
-    ...indexablePaths.map((path) => ({ seo: routeSeoMap[path], lastmod: '' })),
-    ...details.map((detail) => ({ seo: detailRouteSeo(detail), lastmod: detail.date.slice(0, 10) })),
+    ...indexablePaths.map((path) => ({ seo: routeSeoMap[path], lastmod: '', images: findProgram(path)?.images ?? [] })),
+    ...details.map((detail) => ({ seo: detailRouteSeo(detail), lastmod: detail.date.slice(0, 10), images: [] })),
   ];
-  const entries = routes.flatMap(({ seo, lastmod }) => {
+  const entries = routes.flatMap(({ seo, lastmod, images }) => {
     const langs = seo.englishOnly ? (['en'] as const) : LANGS;
     const alternates = langs
       .map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${pageUrl(seo, lang)}" />`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(seo, 'en')}" />`)
       .join('\n');
+    const photos = images.map((image) => `\n    <image:image><image:loc>${abs(image.src)}</image:loc></image:image>`).join('');
     return langs.map(
       (lang) => `  <url>
     <loc>${pageUrl(seo, lang)}</loc>
-${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alternates}
+${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}${alternates}${photos}
   </url>`,
     );
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entries.join('\n')}
 </urlset>
 `;

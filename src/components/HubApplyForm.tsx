@@ -38,7 +38,7 @@ function Choice({ legend, name, options, defaultValue }: { legend: string; name:
 }
 
 /**
- * Application form at the end of every hub page. It only asks for a name, an
+ * Application form on every hub page. It only asks for a name, an
  * email and a phone number; the Consultation Hub adds the request details.
  */
 export function HubApplyForm({

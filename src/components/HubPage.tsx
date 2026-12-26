@@ -95,6 +95,9 @@ export function HubPage({
   const form = hubForms[hubId];
   const [category, setCategory] = useState('');
   const services = platformServices.filter((service) => service.hubId === hubId);
+  // The Educational Hub opens with its application; the other hubs end with theirs.
+  const applyFirst = hubId === 'educational-hub';
+  const applyForm = <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />;
 
   return (
     <div className="bg-white">
@@ -107,13 +110,15 @@ export function HubPage({
         <PillLink href={`${hub.href}#apply`} onNavigate={onNavigate}>{t(form.buttonEn, form.buttonAr)}</PillLink>
         {hubId === 'educational-hub' && (
           <>
-            <PillLink href="/educational-hub/#research" onNavigate={onNavigate} variant="glass">{t('Research', 'الأبحاث')}</PillLink>
             <PillLink href="/educational-hub/#courses" onNavigate={onNavigate} variant="glass">{t('Courses', 'الدورات')}</PillLink>
+            <PillLink href="/educational-hub/#research" onNavigate={onNavigate} variant="glass">{t('Research', 'الأبحاث')}</PillLink>
           </>
         )}
       </PageHero>
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
+        {applyFirst && applyForm}
+
         <section className="grid items-center gap-8 lg:grid-cols-12">
           <img
             src={hub.image}
@@ -148,7 +153,7 @@ export function HubPage({
         {hubId === 'knowledge-hub' && <KnowledgeSections editions={editions} onRead={onRead} onNavigate={onNavigate} />}
         {hubId === 'stardom-hub' && <StardomSections onNavigate={onNavigate} />}
 
-        <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />
+        {!applyFirst && applyForm}
 
         <section>
           <h2 className="mb-6 font-display text-2xl font-semibold text-charcoal sm:text-3xl">

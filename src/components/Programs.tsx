@@ -41,20 +41,11 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
   );
 }
 
-/** Research and courses on the Educational Hub page. */
+/** Courses, then research, on the Educational Hub page. */
 export function EducationSections({ onNavigate }: { onNavigate: Navigate }) {
   const { t } = useLanguage();
   return (
     <>
-      <section id="research" aria-labelledby="hub-research-heading" className="scroll-mt-28">
-        <h2 id="hub-research-heading" className={h2}>{t('Research', 'الأبحاث')}</h2>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
-          {t('Studies by Dr. Germien Amer on Generation Alpha, artificial intelligence and online safety.', 'دراسات د. جرمين عامر حول جيل ألفا والذكاء الاصطناعي والسلامة الرقمية.')}
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {research.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
-        </div>
-      </section>
       <section id="courses" aria-labelledby="hub-courses-heading" className="scroll-mt-28">
         <h2 id="hub-courses-heading" className={h2}>{t('Courses', 'الدورات')}</h2>
         <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
@@ -62,6 +53,15 @@ export function EducationSections({ onNavigate }: { onNavigate: Navigate }) {
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {courses.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
+        </div>
+      </section>
+      <section id="research" aria-labelledby="hub-research-heading" className="scroll-mt-28">
+        <h2 id="hub-research-heading" className={h2}>{t('Research', 'الأبحاث')}</h2>
+        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
+          {t('Studies by Dr. Germien Amer on Generation Alpha, artificial intelligence and online safety.', 'دراسات د. جرمين عامر حول جيل ألفا والذكاء الاصطناعي والسلامة الرقمية.')}
+        </p>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {research.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
         </div>
       </section>
     </>
