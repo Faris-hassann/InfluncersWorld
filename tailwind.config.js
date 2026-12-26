@@ -19,6 +19,8 @@ export default {
           dark: '#9E6B14',
           ink: '#8A5C12',
         },
+        // Logo orange; `ink` is the readable shade for small text on white.
+        brand: { DEFAULT: '#FCA004', ink: '#B85C00' },
         mist: '#FAF9F6',
       },
       boxShadow: {

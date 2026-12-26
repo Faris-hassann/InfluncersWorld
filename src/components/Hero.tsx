@@ -1,6 +1,5 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, Award, BookOpen, GraduationCap, MessagesSquare, PenLine, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
-import { SpeechBubbleMark } from './BrandMark';
 import { useLanguage } from '../lib/language';
 
 const hubStrip = [
@@ -90,13 +89,18 @@ export function Hero({
         {/* Floating Tilted Glassmorphic Cards */}
         <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
           <div className="hidden xl:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-gold-light uppercase tracking-wider">
-              <span>{t('Books', 'الكتب')}</span>
-              <BookOpen size={14} />
+            {isArabic && (
+              <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-gold-light">
+                <span>الكتب</span>
+                <BookOpen size={14} />
+              </div>
+            )}
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-display text-3xl font-bold tracking-tight">
+                {t('8 Books', '٨ إصدارات')}
+              </p>
+              {!isArabic && <BookOpen size={14} className="mt-1 shrink-0 text-gold-light" />}
             </div>
-            <p className="mt-2 font-display text-3xl font-bold tracking-tight">
-              {t('8 Titles', '٨ إصدارات')}
-            </p>
             <p className="mt-1 text-xs text-neutral-300">
               {t('Arabic, English & Braille editions', 'إصدارات بالعربية والإنجليزية وبرايل')}
             </p>
@@ -157,8 +161,8 @@ export function Hero({
                   height="24"
                   className="h-6 w-6 rounded-full object-cover ring-2 ring-charcoal"
                 />
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-gold-metallic text-charcoal ring-2 ring-charcoal">
-                  <SpeechBubbleMark className="h-3.5 w-3.5" />
+                <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-charcoal">
+                  <img src="/assets/brand/logo-mark.webp" alt="" width="320" height="301" className="h-auto w-[18px]" />
                 </span>
               </span>
               <span className="font-medium">
@@ -182,16 +186,8 @@ export function Hero({
               </a>
             </div>
 
-            <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-white sm:text-6xl lg:text-[62px] lg:leading-[1.06]">
-              {isArabic ? (
-                <>
-                  كوكب <span className="text-gold-metallic px-1">المؤثرين</span>
-                </>
-              ) : (
-                <>
-                  <span className="text-gold-metallic px-1">INFLUENCER</span> PLANET
-                </>
-              )}
+            <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.04em] text-brand sm:text-6xl lg:text-[62px] lg:leading-[1.06]">
+              {t('INFLUENCER PLANET', 'كوكب المؤثرين')}
             </h1>
 
             <p className="mx-auto mt-6 max-w-[60ch] text-base leading-relaxed text-neutral-200 sm:text-lg">
