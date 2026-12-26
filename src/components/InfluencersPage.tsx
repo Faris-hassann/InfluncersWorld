@@ -107,6 +107,21 @@ export function InfluencersPage({
           </div>
         </section>
 
+        {/* Regional context, with sources in the industry briefing */}
+        <section id="middle-east-influencers" className="max-w-[75ch]">
+          <h2 className={headingClass}>{t('Influencers in the Middle East', 'المؤثرون في الشرق الأوسط')}</h2>
+          <p className="mt-4 text-base leading-relaxed text-neutral-600">
+            {t(
+              'Influence is increasingly treated as a profession in the region. Egypt has discussed professional recognition for content creators, and Dubai hosts the 1 Billion Followers Summit. Influencer Planet serves this community in Arabic and English with training, research and a proposed code of conduct.',
+              'يزداد التعامل مع التأثير كمهنة في المنطقة؛ فقد ناقشت مصر الاعتراف المهني بصناع المحتوى، وتستضيف دبي قمة المليار متابع. ويخدم كوكب المؤثرين هذا المجتمع بالعربية والإنجليزية من خلال التدريب والأبحاث وميثاق شرف مقترح.'
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <PillLink href="/how-to-become-an-influencer/" onNavigate={onNavigate}>{t('How to Become an Influencer', 'كيف تصبح مؤثرًا')}</PillLink>
+            <PillLink href="/knowledge-hub/industry-briefing/" onNavigate={onNavigate} variant="dark">{t('Read the Regional News', 'اقرأ أخبار المنطقة')}</PillLink>
+          </div>
+        </section>
+
         {/* Who can join */}
         <section id="who-can-join" className="grid items-start gap-8 lg:grid-cols-12">
           <div className="rounded-3xl bg-charcoal p-8 text-white lg:col-span-5 sm:p-10">

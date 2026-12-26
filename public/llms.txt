@@ -1,6 +1,6 @@
 # Influencer Planet (كوكب المؤثرين) — Dr. Germien Amer
 
-> Influencer Planet is a bilingual (English/Arabic) knowledge and media platform about the influence industry, founded by Dr. Germien Amer, an Egyptian media and corporate communication leader, author and researcher.
+> Influencer Planet is a planet of influencers in the Middle East: a bilingual (English/Arabic) training, knowledge and media platform about the influence industry, founded by Dr. Germien Amer, an Egyptian media and corporate communication leader, author and researcher.
 
 Dr. Germien Amer is Head of Corporate & Internal Communications at The United Bank and holds a PhD in Mass Communication.
 Her work includes seven published books (an eighth, "The Architects of Media Influence on Influencer Planet", is signed), 100+ articles, research papers, initiatives and the #Influencer_Planet podcast on Cairo Business Radio.
@@ -11,11 +11,13 @@ For speaking, media, consulting, workshop and publishing inquiries use the conta
 - [Home](https://influencersplanet.com/): overview, books, archive, FAQ and contact
 - [About Influencer Planet](https://influencersplanet.com/about/): vision, mission and objectives
 - [Why Influencer Planet](https://influencersplanet.com/why-influencer-planet/): what makes the platform different
+- [How to Become an Influencer](https://influencersplanet.com/how-to-become-an-influencer/): seven steps, and what the influencer course covers
+- [Middle East influencers](https://influencersplanet.com/influencers/): membership, eligibility and benefits
 - Hubs: [Knowledge](https://influencersplanet.com/knowledge-hub/), [Educational](https://influencersplanet.com/educational-hub/), [Consultation](https://influencersplanet.com/consultation-hub/), [Stardom](https://influencersplanet.com/stardom-hub/), [Community](https://influencersplanet.com/community-hub/)
 - [Influencer industry briefing](https://influencersplanet.com/knowledge-hub/industry-briefing/): news, 2027 trends and upcoming conferences
 - [Media Center](https://influencersplanet.com/media-center/): news, podcast, events and media contact
 - Membership: [Influencer](https://influencersplanet.com/join/), [Research Contributor](https://influencersplanet.com/join/research-contributor/), [Brand or Institution](https://influencersplanet.com/join/brand-institution/), [Instructor or Consultant](https://influencersplanet.com/join/instructor-consultant/)
-- [Dr. Germien Amer](https://influencersplanet.com/founder/): biography, awards and books
+- [Dr. Germien Amer (جرمين عامر / چرمين عامر)](https://influencersplanet.com/founder/): biography, awards and books
 - [Influencer Code of Conduct](https://influencersplanet.com/code-of-conduct/): professional and ethical charter for creators
 - [Influencer–Agency Collaboration Agreement](https://influencersplanet.com/collaboration-agreement/): proposed contract
 - [Terms & Conditions](https://influencersplanet.com/terms/)

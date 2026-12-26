@@ -12,6 +12,10 @@
     { "source": "/article", "destination": "/articles/", "permanent": true },
     { "source": "/blog", "destination": "/articles/", "permanent": true },
     { "source": "/event", "destination": "/events/", "permanent": true },
+    { "source": "/course", "destination": "/how-to-become-an-influencer/", "permanent": true },
+    { "source": "/courses", "destination": "/how-to-become-an-influencer/", "permanent": true },
+    { "source": "/influencer-course", "destination": "/how-to-become-an-influencer/", "permanent": true },
+    { "source": "/germien-amer", "destination": "/founder/", "permanent": true },
     { "source": "/en/:path*", "destination": "/:path*", "permanent": true }
   ],
   "headers": [

@@ -55,6 +55,13 @@ export function ServicesHubsSection({
               >
                 {t('For Brands', 'للعلامات التجارية')}
               </a>
+              <a
+                href={lh('/how-to-become-an-influencer/')}
+                onClick={(e) => onNavigate('/how-to-become-an-influencer/', e)}
+                className="btn-hover inline-flex items-center gap-1.5 rounded-full border border-[#dfd7c5] bg-white px-5 py-2.5 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
+              >
+                {t('How to Become an Influencer', 'كيف تصبح مؤثرًا')}
+              </a>
             </div>
           </div>
         </div>

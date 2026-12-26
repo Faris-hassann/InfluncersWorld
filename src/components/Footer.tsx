@@ -9,6 +9,7 @@ const colExplore = [
   { en: 'About Us', ar: 'من نحن', href: '/about/' },
   { en: 'Why Influencer Planet', ar: 'لماذا كوكب المؤثرين', href: '/why-influencer-planet/' },
   { en: 'Influencers', ar: 'المؤثرون', href: '/influencers/' },
+  { en: 'How to Become an Influencer', ar: 'كيف تصبح مؤثرًا', href: '/how-to-become-an-influencer/' },
   { en: 'For Brands', ar: 'للعلامات التجارية', href: '/for-brands/' },
   { en: 'Join the Planet', ar: 'انضم إلى الكوكب', href: '/join/' },
   { en: 'Founder', ar: 'المؤسسة', href: '/founder/' },

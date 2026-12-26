@@ -5,11 +5,12 @@
  *  - scripts/prerender.mjs (via the SSR bundle) to write static <head> tags,
  *    sitemap.xml and robots.txt for every route in both languages.
  *  - App.tsx on the client to keep the <head> in sync during SPA navigation.
- *
- * Keyword targets per page are documented in SEO.md.
  */
 import books from '../content/books.json';
-import { faqs } from '../content/faqs';
+import { courseFaqs, courseHero, courseTopics } from '../content/course';
+import { faqs, type Faq } from '../content/faqs';
+import { founderBio, founderFaqs } from '../content/founder';
+import { membershipFaqs } from '../content/membership';
 import { excerpt, parseDetailPath, type ContentDetail } from './content';
 import { resolveImageUrl } from './images';
 
@@ -57,12 +58,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/': {
     path: '/',
     pageType: 'WebPage',
-    titleEn: 'Influencer Planet | Influencer Media Platform by Dr. Germien Amer',
-    titleAr: 'كوكب المؤثرين | منصة إعلام المؤثرين — د. جرمين عامر',
+    titleEn: 'Influencer Planet | The Planet of Middle East Influencers',
+    titleAr: 'كوكب المؤثرين | منصة المؤثرين في الشرق الأوسط',
     descriptionEn:
-      'Influencer Planet (كوكب المؤثرين) is a bilingual platform on influencer media, the creator economy and media ethics: books, articles, podcast and events by Dr. Germien Amer.',
+      'Influencer Planet (كوكب المؤثرين) is the planet of influencers in the Middle East: influencer training, articles, books and community, founded by Dr. Germien Amer.',
     descriptionAr:
-      'كوكب المؤثرين منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر حول إعلام المؤثرين واقتصاد صناع المحتوى وأخلاقيات الإعلام: كتب ومقالات وبودكاست وفعاليات.',
+      'كوكب المؤثرين منصة عربية وإنجليزية للمؤثرين وصناع المحتوى في الشرق الأوسط: تدريب ومقالات وكتب وبودكاست ومجتمع مهني، أسستها د. جرمين عامر.',
     crumbEn: 'Home',
     crumbAr: 'الرئيسية',
     changefreq: 'weekly',
@@ -86,12 +87,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/influencers': {
     path: '/influencers/',
     pageType: 'WebPage',
-    titleEn: 'Influencer Membership | Benefits, Eligibility & 5 Hubs | Influencer Planet',
-    titleAr: 'عضوية المؤثرين | المزايا وشروط الانضمام | كوكب المؤثرين',
+    titleEn: 'Middle East Influencers | Join Influencer Planet',
+    titleAr: 'المؤثرون في الشرق الأوسط | عضوية كوكب المؤثرين',
     descriptionEn:
-      'Join Influencer Planet with no minimum follower count. See who can join, member benefits, the five hubs, how approval works, and what is free or paid.',
+      'A professional home for influencers in the Middle East and beyond. Join with no minimum follower count, see member benefits and learn what is free or paid.',
     descriptionAr:
-      'انضم إلى كوكب المؤثرين دون حد أدنى لعدد المتابعين. تعرّف على شروط الانضمام ومزايا العضوية والمراكز الخمسة وخطوات الموافقة وما هو مجاني أو مدفوع.',
+      'مجتمع مهني للمؤثرين في الشرق الأوسط والعالم العربي. انضم دون حد أدنى لعدد المتابعين، وتعرّف على مزايا العضوية وما هو مجاني أو مدفوع.',
     crumbEn: 'Influencers',
     crumbAr: 'المؤثرون',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
@@ -236,17 +237,32 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/educational-hub': {
     path: '/educational-hub/',
     pageType: 'WebPage',
-    titleEn: 'Educational Hub | Influencer Training | Influencer Planet',
-    titleAr: 'المركز التعليمي | تدريب المؤثرين | كوكب المؤثرين',
+    titleEn: 'Influencer Training & Courses | Influencer Planet',
+    titleAr: 'دورات وتدريب المؤثرين | المركز التعليمي لكوكب المؤثرين',
     descriptionEn:
-      'Training programs, practical skills and professional guidance for aspiring and emerging influencers at the Influencer Planet Educational Hub.',
+      'Influencer training at the Influencer Planet Educational Hub: personal branding, content skills and media ethics for aspiring and emerging creators. Apply now.',
     descriptionAr:
-      'برامج تدريبية ومهارات عملية وتوجيه مهني للمواهب الطموحة والمؤثرين الناشئين في المركز التعليمي لكوكب المؤثرين.',
+      'تدريب المؤثرين وصناع المحتوى في المركز التعليمي لكوكب المؤثرين: العلامة الشخصية ومهارات المحتوى وأخلاقيات الإعلام للمواهب الناشئة. قدّم الآن.',
     crumbEn: 'Educational Hub',
     crumbAr: 'المركز التعليمي',
     image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
     changefreq: 'monthly',
     priority: 0.8,
+  },
+  '/how-to-become-an-influencer': {
+    path: '/how-to-become-an-influencer/',
+    pageType: 'WebPage',
+    titleEn: 'How to Become an Influencer | Influencer Course',
+    titleAr: 'كيف تصبح مؤثرًا؟ | دورة إعداد المؤثرين — كوكب المؤثرين',
+    descriptionEn:
+      'How to become an influencer in seven steps, and what the Influencer Planet course covers. Start with no followers and apply for influencer training.',
+    descriptionAr:
+      'كيف تصبح مؤثرًا على السوشيال ميديا في سبع خطوات، وما تتناوله دورة إعداد المؤثرين في كوكب المؤثرين. ابدأ دون متابعين وقدّم للتدريب.',
+    crumbEn: 'How to Become an Influencer',
+    crumbAr: 'كيف تصبح مؤثرًا',
+    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    changefreq: 'monthly',
+    priority: 0.9,
   },
   '/consultation-hub': {
     path: '/consultation-hub/',
@@ -325,12 +341,12 @@ export const routeSeoMap: Record<string, RouteSeo> = {
   '/founder': {
     path: '/founder/',
     pageType: 'ProfilePage',
-    titleEn: 'Dr. Germien Amer | Author, Media Leader & Founder',
-    titleAr: 'د. جرمين عامر | كاتبة وإعلامية ومؤسِّسة كوكب المؤثرين',
+    titleEn: 'Germien Amer | Founder of Influencer Planet, Author',
+    titleAr: 'جرمين عامر (چرمين عامر) | مؤسِّسة كوكب المؤثرين',
     descriptionEn:
-      'Dr. Germien Amer: founder of Influencer Planet, media professional, author of seven published books and researcher. Biography, timeline, publications, awards and memberships.',
+      'Dr. Germien Amer (جرمين عامر) is the founder of Influencer Planet, a media professional, researcher and author of seven books. Biography, books and awards.',
     descriptionAr:
-      'د. جرمين عامر مؤسِّسة كوكب المؤثرين، كاتبة وباحثة وإعلامية صدر لها سبعة كتب. السيرة الذاتية والخط الزمني والإصدارات والجوائز والعضويات.',
+      'د. جرمين عامر (Germien Amer) مؤسِّسة كوكب المؤثرين، كاتبة وباحثة وإعلامية مصرية صدر لها سبعة كتب. السيرة الذاتية والإصدارات والجوائز والعضويات.',
     crumbEn: 'Founder',
     crumbAr: 'المؤسسة',
     image: DEFAULT_IMAGE,
@@ -609,6 +625,14 @@ const ids = {
   person: abs('/founder/#germien-amer'),
 };
 
+/** Pages whose visible questions are also published as FAQPage data. */
+const faqsByPath: Record<string, readonly Faq[]> = {
+  '/': faqs,
+  '/founder': founderFaqs,
+  '/influencers': membershipFaqs,
+  '/how-to-become-an-influencer': courseFaqs,
+};
+
 function buildStructuredData(normalizedPath: string, lang: Lang, detail: ContentDetail | null) {
   const seo = detail ? detailRouteSeo(detail) : getRouteSeo(normalizedPath);
   const ar = lang === 'ar';
@@ -621,7 +645,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@id': ids.website,
       url: abs('/'),
       name: SITE_NAME_EN,
-      alternateName: SITE_NAME_AR,
+      alternateName: [SITE_NAME_AR, 'Planet of Influencers', 'influencersplanet.com'],
       inLanguage: ['en', 'ar'],
       publisher: { '@id': ids.org },
     },
@@ -629,7 +653,11 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@type': 'Organization',
       '@id': ids.org,
       name: SITE_NAME_EN,
-      alternateName: SITE_NAME_AR,
+      alternateName: [SITE_NAME_AR, 'Planet of Influencers'],
+      description: ar ? routeSeoMap['/'].descriptionAr : routeSeoMap['/'].descriptionEn,
+      foundingDate: '2023-01',
+      areaServed: { '@type': 'Place', name: 'Middle East' },
+      knowsAbout: ['Influencers', 'Influencer training', 'Creator economy', 'Influencer marketing', 'Media ethics'],
       url: abs('/'),
       logo: { '@type': 'ImageObject', url: abs(LOGO) },
       email: CONTACT_EMAIL,
@@ -645,13 +673,15 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
     {
       '@type': 'Person',
       '@id': ids.person,
-      name: 'Dr. Germien Amer',
-      alternateName: ['د. چرمين عامر', 'د. جرمين عامر'],
+      name: 'Germien Amer',
+      alternateName: ['Dr. Germien Amer', 'جرمين عامر', 'چرمين عامر', 'د. جرمين عامر', 'د. چرمين عامر'],
+      givenName: 'Germien',
+      familyName: 'Amer',
+      honorificPrefix: 'Dr.',
       url: abs('/founder/'),
       image: abs(DEFAULT_IMAGE.url),
       jobTitle: 'Head of Corporate Communication',
-      description:
-        'Egyptian media and corporate communication leader, author of seven published books and researcher in influencer media; founder of Influencer Planet.',
+      description: ar ? founderBio.ar : founderBio.en,
       nationality: { '@type': 'Country', name: 'Egypt' },
       worksFor: { '@type': 'Organization', name: 'The United Bank' },
       hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'PhD in Mass Communication' },
@@ -755,17 +785,37 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
         author: { '@id': ids.person },
         publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
       },
-      {
-        '@type': 'FAQPage',
-        '@id': url + '#faq',
-        inLanguage,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: ar ? faq.qAr : faq.qEn,
-          acceptedAnswer: { '@type': 'Answer', text: ar ? faq.aAr : faq.aEn },
-        })),
-      },
     );
+  }
+
+  if (normalizedPath === '/how-to-become-an-influencer') {
+    page.mainEntity = { '@id': url + '#course' };
+    // Dates, price and certificates are left out until the team publishes them.
+    graph.push({
+      '@type': 'Course',
+      '@id': url + '#course',
+      name: ar ? 'دورة إعداد المؤثرين' : 'Influencer Course',
+      description: ar ? seo.descriptionAr : seo.descriptionEn,
+      url,
+      image: seo.image && abs(seo.image.url),
+      provider: { '@id': ids.org },
+      about: courseHero.title[lang],
+      teaches: courseTopics.map((topic) => topic[lang]),
+    });
+  }
+
+  const pageFaqs = faqsByPath[normalizedPath];
+  if (pageFaqs) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      inLanguage,
+      mainEntity: pageFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: ar ? faq.qAr : faq.qEn,
+        acceptedAnswer: { '@type': 'Answer', text: ar ? faq.aAr : faq.aEn },
+      })),
+    });
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };

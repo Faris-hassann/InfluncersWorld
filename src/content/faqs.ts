@@ -15,6 +15,18 @@ export const faqs: readonly Faq[] = [
     aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم سبعة كتب منشورة وثامناً قيد الإصدار وأكثر من ١٠٠ مقال وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
   },
   {
+    qEn: 'Is Influencer Planet for influencers in the Middle East?',
+    qAr: 'هل كوكب المؤثرين مخصص للمؤثرين في الشرق الأوسط؟',
+    aEn: 'Influencer Planet is a planet of influencers, creators, researchers and brands, with its roots in Egypt and the Arab region. Everything is published in Arabic and English, and there is no minimum follower count to join.',
+    aAr: 'كوكب المؤثرين مجتمع يجمع المؤثرين وصناع المحتوى والباحثين والعلامات التجارية، وتمتد جذوره في مصر والمنطقة العربية. يُنشر محتواه بالعربية والإنجليزية، ولا يشترط حدًا أدنى لعدد المتابعين للانضمام.',
+  },
+  {
+    qEn: 'How can I learn to become an influencer?',
+    qAr: 'كيف أتعلم أن أصبح مؤثرًا؟',
+    aEn: 'Start with our guide, How to Become an Influencer, then apply for training at the Educational Hub. Our team will contact you to understand your level and recommend the training that suits you.',
+    aAr: 'ابدأ بدليل «كيف تصبح مؤثرًا؟»، ثم قدّم للتدريب في المركز التعليمي. سيتواصل معك فريقنا للتعرف على مستواك وترشيح التدريب المناسب لك.',
+  },
+  {
     qEn: 'What books has Dr. Germien Amer written?',
     qAr: 'ما هي الكتب التي ألّفتها د. جرمين عامر؟',
     aEn: 'She has published seven books and signed the agreement for her eighth, The Architects of Media Influence on Influencer Planet. Titles include The Influence of Social Media Influencers on Youth in the Digital Revolution (2023), 50 Metaverse Snapshots (2024, also in Braille), Influencer Planet (2025), Tales of Influencer Planet (2026), and Cyber Crime Theatre (2026).',

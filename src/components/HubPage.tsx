@@ -25,7 +25,6 @@ import { ConsultationSections, StardomSections } from './HubSections';
 import { KnowledgeSections } from './KnowledgeSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type LinkCard, type Navigate } from './PageParts';
 
-const articles: LinkCard = { href: '/articles/', icon: BookOpen, titleEn: 'Articles', titleAr: 'المقالات', textEn: 'Columns and analysis on digital influence and media ethics.', textAr: 'مقالات وتحليلات حول التأثير الرقمي وأخلاقيات الإعلام.' };
 const conduct: LinkCard = { href: '/code-of-conduct/', icon: ShieldCheck, titleEn: 'Code of Conduct', titleAr: 'ميثاق الشرف', textEn: 'The professional and ethical standards for creators.', textAr: 'المعايير المهنية والأخلاقية للمؤثرين وصناع المحتوى.' };
 const consultation: LinkCard = { href: '/consultation-hub/', icon: MessagesSquare, titleEn: 'Request a Consultation', titleAr: 'اطلب استشارة', textEn: 'Five services, from personal branding to digital reputation.', textAr: 'خمس خدمات، من العلامة الشخصية إلى السمعة الرقمية.' };
 
@@ -42,9 +41,9 @@ const hubPages: Record<HubId, { icon: LucideIcon; links: readonly LinkCard[] }> 
   'educational-hub': {
     icon: GraduationCap,
     links: [
+      { href: '/how-to-become-an-influencer/', icon: BookOpen, titleEn: 'How to Become an Influencer', titleAr: 'كيف تصبح مؤثرًا', textEn: 'Seven steps, and what the influencer course covers.', textAr: 'سبع خطوات، وما تتناوله دورة إعداد المؤثرين.' },
       { href: '/join/', icon: Sparkles, titleEn: 'Influencer Membership', titleAr: 'عضوية المؤثرين', textEn: 'Join the network of creators.', textAr: 'انضم إلى شبكة صناع المحتوى.' },
       { href: '/join/instructor-consultant/', icon: Users, titleEn: 'Teach With Us', titleAr: 'كن مدرباً معنا', textEn: 'Join as an instructor or consultant.', textAr: 'انضم كمدرب أو استشاري.' },
-      articles,
       conduct,
     ],
   },

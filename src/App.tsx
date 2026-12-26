@@ -8,6 +8,7 @@ import { CodeOfConductSection } from './components/CodeOfConductSection';
 import { CollaborationAgreementPage } from './components/CollaborationAgreementPage';
 import { CollectionPage, type CollectionKind } from './components/CollectionPage';
 import { CommunitySections } from './components/CommunitySections';
+import { CoursePage } from './components/CoursePage';
 import { ContentDetailPage } from './components/ContentDetailPage';
 import { DockArchive } from './components/DockArchive';
 import { EditorialSections } from './components/EditorialSections';
@@ -181,6 +182,8 @@ function AppShell({
           <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
         ) : normalizedPath === '/knowledge-hub/industry-briefing' ? (
           <BriefingPage onNavigate={handleNavigate} />
+        ) : normalizedPath === '/how-to-become-an-influencer' ? (
+          <CoursePage onNavigate={handleNavigate} />
         ) : isWhy ? (
           <WhyPage onNavigate={handleNavigate} />
         ) : isMediaCenter ? (
