@@ -17,7 +17,7 @@ import { resolveImageUrl } from './images';
 export type Lang = 'en' | 'ar';
 export const LANGS: Lang[] = ['en', 'ar'];
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://influencersplanet.com').replace(/\/+$/, '');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.influencer-planet.com').replace(/\/+$/, '');
 export const SITE_NAME_EN = 'Influencer Planet';
 export const SITE_NAME_AR = 'كوكب المؤثرين';
 export const CONTACT_EMAIL = 'info@influencersplanet.com';
@@ -645,7 +645,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@id': ids.website,
       url: abs('/'),
       name: SITE_NAME_EN,
-      alternateName: [SITE_NAME_AR, 'Planet of Influencers', 'influencersplanet.com'],
+      alternateName: [SITE_NAME_AR, 'Planet of Influencers', 'influencer-planet.com'],
       inLanguage: ['en', 'ar'],
       publisher: { '@id': ids.org },
     },

@@ -4,6 +4,7 @@ import { founder, founderBio } from '../content/founder';
 import { trackEvent } from '../lib/analytics';
 import { api } from '../lib/api';
 import { useLanguage } from '../lib/language';
+import { SITE_URL } from '../lib/seo';
 import { FacebookIcon, LinkedInIcon, XIcon } from './SocialIcons';
 import type { Navigate } from './PageParts';
 
@@ -11,7 +12,7 @@ import type { Navigate } from './PageParts';
 export function ShareLinks({ path, title }: { path: string; title: string }) {
   const { t, lh } = useLanguage();
   const [copied, setCopied] = useState(false);
-  const url = 'https://influencersplanet.com' + lh(path);
+  const url = SITE_URL + lh(path);
   const u = encodeURIComponent(url);
   const text = encodeURIComponent(title);
   const style = 'grid h-10 w-10 place-items-center rounded-full border border-[#dfd7c5] bg-white text-charcoal hover:border-gold hover:text-gold-ink';
