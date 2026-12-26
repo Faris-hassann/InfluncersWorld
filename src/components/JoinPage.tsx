@@ -51,7 +51,7 @@ const headingClass = 'font-display text-xl font-semibold text-charcoal';
 function FieldInput({ field }: { field: JoinField }) {
   const { t } = useLanguage();
   const placeholder = field.placeholderEn ? t(field.placeholderEn, field.placeholderAr ?? field.placeholderEn) : undefined;
-  const shared = { name: field.name, required: field.required, className: inputClass };
+  const shared = { name: field.name, required: field.required, className: field.type === 'url' ? `${inputClass} rtl:text-right` : inputClass };
   return (
     <label className={`${labelClass} ${field.wide ? 'sm:col-span-2' : ''}`}>
       {t(field.en, field.ar) + (field.required ? ' *' : '')}
@@ -65,7 +65,7 @@ function FieldInput({ field }: { field: JoinField }) {
       ) : field.type === 'textarea' ? (
         <textarea {...shared} rows={field.required ? 4 : 2} maxLength={field.maxLength} placeholder={placeholder} />
       ) : (
-        <input {...shared} type={field.type ?? 'text'} maxLength={field.maxLength} placeholder={placeholder} />
+        <input {...shared} type={field.type ?? 'text'} dir={field.type === 'url' ? 'ltr' : undefined} maxLength={field.maxLength} placeholder={placeholder} />
       )}
     </label>
   );
@@ -92,6 +92,8 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
 
   const isInfluencer = roleId === 'influencer';
   const isInstructor = roleId === 'instructor';
+  // Research applications ask about the research instead of a consultation.
+  const asksConsultation = !isInfluencer && roleId !== 'research';
   const noneOption = isInstructor ? trainingOnly : noConsultation;
 
   let step = 0;
@@ -158,13 +160,13 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     if (result.ok) {
       trackEvent('generate_lead', {
         form: role.analyticsForm,
-        ...(isInfluencer ? {} : { consultation: read('consultationType') }),
+        ...(!asksConsultation ? {} : { consultation: read('consultationType') }),
       });
       form.reset();
       setState('sent');
     } else {
       setError(
-        result.message ||
+        (!isArabic && result.message) ||
           t(
             'Your application could not be submitted. Please check your details and try again.',
             'تعذر إرسال طلبك. يرجى مراجعة البيانات والمحاولة مرة أخرى.'
@@ -178,7 +180,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     <div className="bg-white">
       <PageHero
         icon={Globe2}
-        badge={role.headlineEn ? t(role.titleEn, role.titleAr) : t('Membership · Join the Planet', 'العضوية · انضم إلى الكوكب')}
+        badge={role.headlineEn ? t(role.titleEn, role.titleAr) : t('Membership · Join Influencer Planet', 'العضوية · انضم إلى كوكب المؤثرين')}
         title={t(role.headlineEn ?? role.titleEn, role.headlineAr ?? role.titleAr)}
         intro={t(role.introEn, role.introAr)}
       />
@@ -357,6 +359,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                   </div>
                 </div>
 
+                {asksConsultation && (
                 <div id="consultation" className="border-t border-[#eae4d7] pt-6">
                   <h2 className={headingClass}>{numbered('Type of Consultation', 'نوعية الاستشارة')}</h2>
                   <div className="mt-4 grid gap-4">
@@ -383,6 +386,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                     </label>
                   </div>
                 </div>
+                )}
 
                 <div className="space-y-3 border-t border-[#eae4d7] pt-6">
                   <h2 className={headingClass}>{numbered('Membership Terms & Conditions', 'شروط وأحكام العضوية')}</h2>
