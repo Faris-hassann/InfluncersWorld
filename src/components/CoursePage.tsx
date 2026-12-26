@@ -91,7 +91,7 @@ export function CoursePage({ onNavigate }: { onNavigate: Navigate }) {
 
         <section aria-labelledby="course-founder-heading" className="grid items-center gap-8 rounded-[32px] bg-charcoal p-7 text-white sm:p-11 lg:grid-cols-[220px_1fr]">
           <img
-            src="/assets/germien-amer-portrait.webp"
+            src="/assets/founder/germien-amer-portrait.webp"
             alt={t('Dr. Germien Amer, founder of Influencer Planet', 'د. جرمين عامر، مؤسِّسة كوكب المؤثرين')}
             width="780"
             height="984"

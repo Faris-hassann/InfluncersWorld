@@ -43,7 +43,7 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
             </p>
           </div>
           <img
-            src="/assets/aboutusMobile2.webp"
+            src="/assets/about/aboutusMobile2.webp"
             alt={t('A team of men and women working on a content strategy', 'فريق من الرجال والسيدات يعملون على استراتيجية محتوى')}
             width="1280"
             height="853"

@@ -5,28 +5,28 @@ import { DirectImage } from '../../lib/images';
 const initialTips = [
   {
     number: '#01',
-    icon: '/assets/tp-1.svg',
+    icon: '/assets/icons/tp-1.svg',
     title: 'Check the Motive, Not Just the Message',
     text: 'Before you share a post, ask who gains if you believe it. Look for the source, the date, and any sign that it was paid for.',
     application: 'Media Literacy',
   },
   {
     number: '#02',
-    icon: '/assets/tp-2.svg',
+    icon: '/assets/icons/tp-2.svg',
     title: 'Disclose Every Paid Partnership',
     text: "Trust is a creator's only lasting asset. Label sponsored content clearly and early; audiences forgive ads, not concealment.",
     application: 'Creator Ethics',
   },
   {
     number: '#03',
-    icon: '/assets/tp-3.svg',
+    icon: '/assets/icons/tp-3.svg',
     title: "Protect a Child's Digital Footprint",
     text: "A child cannot consent to a public archive. Limit identifiable details, set screen-time boundaries and keep any income in the child's name.",
     application: 'Child Online Safety',
   },
   {
     number: '#04',
-    icon: '/assets/tp-4.svg',
+    icon: '/assets/icons/tp-4.svg',
     title: 'Treat Employees as Your First Audience',
     text: 'Every external message is tested inside first. Staff who understand the story become its most credible messengers.',
     application: 'Corporate Communication',
@@ -79,7 +79,7 @@ export default function Tips() {
                           <DirectImage src={tip.imageUrl} alt={tip.title} className="h-full w-full object-cover" />
                         </div>
                       ) : (
-                        <img src={`/assets/tp-${(idx % 4) + 1}.svg`} alt="" />
+                        <img src={`/assets/icons/tp-${(idx % 4) + 1}.svg`} alt="" />
                       )}
                     </div>
                     <h3 className="font-display text-xl font-extrabold text-ink">{tip.title}</h3>
@@ -118,7 +118,7 @@ export default function Tips() {
         <div className="flex flex-col justify-between gap-6 rounded-3xl border-2 border-amber-500 bg-ink p-[30px] shadow-amber-6 lg:flex-row lg:items-center">
           <div className="flex items-center gap-4">
             <span className="flex size-16 shrink-0 items-center justify-center rounded-3xl bg-amber-500">
-              <img src="/assets/tp-pdf.svg" alt="" />
+              <img src="/assets/icons/tp-pdf.svg" alt="" />
             </span>
             <div>
               <p className="eyebrow text-amber-500">Free Resource</p>

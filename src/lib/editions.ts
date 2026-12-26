@@ -53,7 +53,7 @@ export const fallbackNewsAnnouncement: ReadingItem = {
   titleAr: documents.newsAr[0],
   description: documents.newsEn.slice(6).join('\n\n'),
   descriptionAr: documents.newsAr.slice(6).join('\n\n'),
-  image: '/assets/germien-amer-book-signing.webp',
+  image: '/assets/founder/germien-amer-book-signing.webp',
   date: '2026-10-06',
   kind: 'News',
 };
@@ -66,7 +66,7 @@ export const fallbackPodcasts: ReadingItem[] = [
       'Hosted by Dr. Germien Amer across two seasons on Cairo Business Radio (CBR), examining how influence is built and monetised, digital credibility, creator ethics, and the future of the creator economy.',
     descriptionAr:
       'قدمت د. جرمين عامر موسمين متتاليين على راديو بيزنس القاهرة (CBR)، تناول فيهما صناعة التأثير واقتصاد صناع المحتوى والمصداقية الرقمية وأخلاقيات المؤثرين.',
-    image: '/assets/germien-amer-book-signing.webp',
+    image: '/assets/founder/germien-amer-book-signing.webp',
     date: '2025-11-01',
     kind: 'Podcast',
     video: 'https://www.youtube.com/@GermienAmer',
@@ -78,7 +78,7 @@ export const fallbackPodcasts: ReadingItem[] = [
       'A signature conversation exploring privacy, informed consent, financial rights, and digital working conditions for children whose lives become public content.',
     descriptionAr:
       'حلقة خاصة تتناول الخصوصية والموافقة المستنيرة والحقوق المالية وحماية الأطفال المؤثرين في الفضاء الرقمي.',
-    image: '/assets/germien-amer-portrait.webp',
+    image: '/assets/founder/germien-amer-portrait.webp',
     date: '2025-09-15',
     kind: 'Podcast',
     video: 'https://www.cairobusinessradio.com/',
@@ -89,7 +89,7 @@ export const fallbackEvents: ReadingItem[] = [
   {
     title: 'Influencer Planet at the Cairo International Book Fair',
     titleAr: 'كوكب المؤثرين في معرض القاهرة الدولي للكتاب',
-    image: '/assets/germien-amer-book-signing.webp',
+    image: '/assets/founder/germien-amer-book-signing.webp',
     date: '2026-01-25',
     description:
       'Dr. Germien Amer’s books on influence, responsibility and digital culture have been showcased across four consecutive editions of the Cairo International Book Fair in Arabic and English, including book signings and reader dialogues.',
@@ -100,7 +100,7 @@ export const fallbackEvents: ReadingItem[] = [
   {
     title: 'Leaders Platform Awards & Media Ethics Panels',
     titleAr: 'منصة القادة وندوات أخلاقيات الإعلام الرقمي',
-    image: '/assets/germien-amer-leaders-award.webp',
+    image: '/assets/founder/germien-amer-leaders-award.webp',
     date: '2025-02-11',
     description:
       'Keynote appearances and panels addressing corporate communication transformation, green media, AI literacy, and Egypt’s first age-segmented code of conduct for influencers.',
@@ -117,7 +117,7 @@ export const fallbackRecognition: ReadingItem = {
     'The Leaders Platform recognized Dr. Germien Amer for her pioneering contributions to media, corporate communication, and digital influence research.',
   descriptionAr:
     'كرّمت منصة القادة د. جرمين عامر تقديراً لإسهاماتها الرائدة في الإعلام والاتصال المؤسسي وأبحاث صناعة التأثير.',
-  image: '/assets/germien-amer-leaders-award.webp',
+  image: '/assets/founder/germien-amer-leaders-award.webp',
   date: '2025-02-11',
   kind: 'Recognition',
 };

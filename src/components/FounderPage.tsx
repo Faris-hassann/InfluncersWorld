@@ -18,7 +18,7 @@ import { FitImage } from './lib_proxy';
 const founderPhones = [
   {
     href: '/#books',
-    image: '/assets/germien-amer-book-signing.webp',
+    image: '/assets/founder/germien-amer-book-signing.webp',
     altEn: 'Dr. Germien Amer signing her eighth book agreement',
     altAr: 'د. چرمين عامر توقع عقد كتابها الثامن',
     badgeEn: 'Authorship',
@@ -33,7 +33,7 @@ const founderPhones = [
   },
   {
     href: '#founder-bio',
-    image: '/assets/germien-amer-portrait.webp',
+    image: '/assets/founder/germien-amer-portrait.webp',
     altEn: 'Dr. Germien Amer portrait at Cairo International Book Fair',
     altAr: 'د. چرمين عامر في معرض القاهرة الدولي للكتاب',
     badgeEn: 'Founder',
@@ -48,7 +48,7 @@ const founderPhones = [
   },
   {
     href: '#founder-awards',
-    image: '/assets/germien-amer-leaders-award.webp',
+    image: '/assets/founder/germien-amer-leaders-award.webp',
     altEn: 'Dr. Germien Amer receiving Leaders Platform award',
     altAr: 'د. چرمين عامر تتسلم جائزة منصة القادة',
     badgeEn: 'Recognition',
@@ -118,7 +118,7 @@ export function FounderPage({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[760px] opacity-25 mix-blend-screen"
             style={{
-              backgroundImage: "url('/assets/editorial-planet.webp')",
+              backgroundImage: "url('/assets/home/editorial-planet.webp')",
               backgroundPosition: 'center 70%',
               backgroundSize: 'cover',
               maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',
@@ -373,7 +373,7 @@ export function FounderPage({
                   <FitImage
                     src={award.image}
                     alt={isArabic && award.titleAr ? award.titleAr : award.title}
-                    fallbackSrc="/assets/germien-amer-leaders-award.webp"
+                    fallbackSrc="/assets/founder/germien-amer-leaders-award.webp"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">

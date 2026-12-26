@@ -53,7 +53,7 @@ export default function Header() {
       <div className="mx-auto flex h-20 w-full max-w-[1720px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
         <a href="#top" className="flex shrink-0 items-center gap-3">
           <span className="flex size-12 items-center justify-center overflow-hidden rounded-2xl border-2 border-amber-500 bg-white p-1 shadow-sm">
-            <img src="/assets/logo.jpg" alt="Influencer Planet" className="size-full object-cover" />
+            <img src="/assets/brand/logo.jpg" alt="Influencer Planet" className="size-full object-cover" />
           </span>
           <span className="flex flex-col">
             <span className="flex items-center gap-1.5">
@@ -103,7 +103,7 @@ export default function Header() {
           </a>
           <span className="hidden border-l-2 border-zinc-200 pl-1.5 sm:flex">
             <img
-              src="/assets/germien-amer-portrait.webp"
+              src="/assets/founder/germien-amer-portrait.webp"
               alt="Dr. Germien Amer"
               className="size-9 rounded-full object-cover shadow-[0_0_0_2px_#f59e0b,0_1px_2px_0_rgba(0,0,0,0.05)]"
             />

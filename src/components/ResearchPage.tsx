@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
+import { programPath, research } from '../content/programs';
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
@@ -7,6 +8,15 @@ import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
 const academicStudies = [
+  ...research.map((item) => ({
+    badgeEn: `${item.badge.en} · ${item.date.en}`,
+    badgeAr: `${item.badge.ar} · ${item.date.ar}`,
+    titleEn: item.title.en,
+    titleAr: item.title.ar,
+    summaryEn: item.summary.en,
+    summaryAr: item.summary.ar,
+    href: programPath(item),
+  })),
   {
     badgeEn: 'Scopus-Indexed Research · 2023',
     badgeAr: 'بحث مفهرس في سكوبس · ٢٠٢٣',
@@ -107,7 +117,7 @@ export function ResearchPage({
           </a>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {academicStudies.map((study) => (
             <article
               key={study.titleEn}
@@ -205,7 +215,7 @@ export function ResearchPage({
                     <FitImage
                       src={art.image}
                       alt={isArabic && art.titleAr ? art.titleAr : art.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.webp"
+                      fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">

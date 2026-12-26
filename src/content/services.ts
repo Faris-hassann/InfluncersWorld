@@ -68,7 +68,7 @@ export const platformIdentity = {
 } as const;
 
 /**
- * The 5 Influencer Planet Hubs paired with the 5 new service images in public/assets/services/.
+ * The 5 Influencer Planet Hubs paired with the 5 new service images in public/assets/hubs/.
  */
 export const planetHubs: readonly HubItem[] = [
   {
@@ -83,8 +83,8 @@ export const planetHubs: readonly HubItem[] = [
       'Empowering aspiring and emerging influencers with specialized training programs, practical skills, and professional guidance to build their personal brands, create impactful content, and launch successful influencer careers.',
     descriptionAr:
       'نمكن المواهب الطموحة والإنفلونسر الناشئين من خلال برامج تدريبية متخصصة، وتنمية المهارات العملية، والتوجيه المهني؛ لمساعدتهم على بناء علاماتهم الشخصية، وإنتاج محتوى مؤثر، وبدء مسيرة مهنية ناجحة في عالم التأثير الرقمي.',
-    image: '/assets/services/2.webp',
-    fallbackImage: '/assets/services/2.jpeg',
+    image: '/assets/hubs/2.webp',
+    fallbackImage: '/assets/hubs/2.jpeg',
     altEn: 'Learn to Influence — Training and Talent Discovery at Influencer Planet',
     altAr: 'تعلّم التأثير — التدريب واكتشاف المواهب في كوكب المؤثرين',
     href: '/educational-hub/',
@@ -101,8 +101,8 @@ export const planetHubs: readonly HubItem[] = [
       'Providing influencers with continuous learning opportunities, industry insights, updated knowledge, and educational resources to strengthen their professional expertise, understand digital trends, and stay ahead in the evolving influencer industry.',
     descriptionAr:
       'نوفر للإنفلونسر فرص التعلم المستمر، والمعرفة المتخصصة، والرؤى الحديثة حول صناعة التأثير، وكذا الموارد التعليمية التي تساعدهم على تطوير خبراتهم المهنية، ومواكبة الاتجاهات الرقمية، ومتابعة تطورات صناعة المحتوى والتأثير.',
-    image: '/assets/services/1.webp',
-    fallbackImage: '/assets/services/1.jpeg',
+    image: '/assets/hubs/1.webp',
+    fallbackImage: '/assets/hubs/1.jpeg',
     altEn: 'Influencer Planet Knowledge Hub — Industry Insights, Panels and Continuous Learning',
     altAr: 'مركز المعرفة لكوكب المؤثرين — الرؤى المتخصصة والتعلم المستمر',
     href: '/knowledge-hub/',
@@ -119,8 +119,8 @@ export const planetHubs: readonly HubItem[] = [
       'Offering specialized professional consultations and tailored guidance to help influencers make informed decisions, develop their personal brands, improve their content strategies, understand commercial collaborations, and navigate the legal, ethical, and professional aspects of influencer marketing.',
     descriptionAr:
       'نقدم استشارات مهنية متخصصة وحلولاً تتناسب مع مختلف احتياجات الإنفلونسر، بهدف مساعدتهم على اتخاذ قرارات سليمة، وتطوير علامتهم الشخصية، وتحسين استراتيجيات المحتوى، وفهم طبيعة الشراكات التجارية، والتعامل باحترافية مع الجوانب القانونية والأخلاقية والمهنية للتسويق عبر المؤثرين.',
-    image: '/assets/services/4.webp',
-    fallbackImage: '/assets/services/4.jpeg',
+    image: '/assets/hubs/4.webp',
+    fallbackImage: '/assets/hubs/4.jpeg',
     altEn: 'Expert Consultancy — Personal Guidance and Professional Support at Influencer Planet',
     altAr: 'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني في كوكب المؤثرين',
     href: '/consultation-hub/',
@@ -137,8 +137,8 @@ export const planetHubs: readonly HubItem[] = [
       'Identifying promising talents and providing them with professional exposure, career development opportunities, media visibility, and access to relevant collaborations and partnerships that help transform their potential into meaningful and sustainable influence.',
     descriptionAr:
       'نعمل على اكتشاف المواهب الواعدة، ودعمها من خلال فرص الظهور الإعلامي، والتطوير المهني، وتعزيز الحضور الرقمي، وإتاحة فرص التعاون والشراكات المناسبة، بما يساعد على تحويل الموهبة والإمكانات إلى تأثير حقيقي ومستدام.',
-    image: '/assets/aboutusMobile1.webp',
-    fallbackImage: '/assets/aboutusMobile1.jpeg',
+    image: '/assets/about/aboutusMobile1.webp',
+    fallbackImage: '/assets/about/aboutusMobile1.jpeg',
     altEn: 'A male content creator recording an episode in his studio',
     altAr: 'صانع محتوى يسجل حلقة داخل الاستوديو',
     href: '/stardom-hub/',
@@ -155,8 +155,8 @@ export const planetHubs: readonly HubItem[] = [
       'Building an interactive professional community that brings influencers together with experts, media professionals, brands, and industry stakeholders through networking opportunities, events, knowledge exchange, collaborative initiatives, and meaningful partnerships.',
     descriptionAr:
       'نبني مجتمعاً مهنياً تفاعلياً يجمع المؤثرين بالخبراء والإعلاميين والعلامات التجارية ومختلف الأطراف المعنية بصناعة التأثير، من خلال فرص التشبيك المهني، والفعاليات والندوات، وتبادل الخبرات والمعرفة، والمبادرات المشتركة، وبناء شراكات ذات قيمة مضافة للجميع.',
-    image: '/assets/services/5.webp',
-    fallbackImage: '/assets/services/5.jpeg',
+    image: '/assets/hubs/5.webp',
+    fallbackImage: '/assets/hubs/5.jpeg',
     altEn: 'Influencer Community — Events, Opportunities and Networking at Influencer Planet',
     altAr: 'مجتمع المؤثرين — الفعاليات والفرص والتشبيك المهني في كوكب المؤثرين',
     href: '/community-hub/',

@@ -16,7 +16,7 @@ const hubStrip = [
 const heroPhones = [
   {
     href: '/educational-hub/',
-    image: '/assets/services/2.webp',
+    image: '/assets/hubs/2.webp',
     position: 'object-center',
     altEn: 'A female content creator recording with a ring light',
     altAr: 'صانعة محتوى تسجل أمام الكاميرا',
@@ -31,7 +31,7 @@ const heroPhones = [
   },
   {
     href: '/community-hub/',
-    image: '/assets/services/5.webp',
+    image: '/assets/hubs/5.webp',
     // Wider than the screen and faded out below the panel, so the stage logo and
     // all three speakers stay visible above the caption.
     position: 'hero-phone-photo',
@@ -48,7 +48,7 @@ const heroPhones = [
   },
   {
     href: '/stardom-hub/',
-    image: '/assets/mobile2.webp',
+    image: '/assets/home/mobile2.webp',
     position: 'object-center',
     altEn: 'A male content creator in his studio',
     altAr: 'صانع محتوى داخل الاستوديو',
@@ -79,7 +79,7 @@ export function Hero({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[760px] opacity-25 mix-blend-screen"
           style={{
-            backgroundImage: "url('/assets/editorial-planet.webp')",
+            backgroundImage: "url('/assets/home/editorial-planet.webp')",
             backgroundPosition: 'center 70%',
             backgroundSize: 'cover',
             maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',
@@ -151,7 +151,7 @@ export function Hero({
             <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-gold-light/30 bg-charcoal/75 px-3 py-1.5 text-xs text-neutral-200 shadow-lg backdrop-blur-md">
               <span className="hidden -space-x-2 sm:flex">
                 <img
-                  src="/assets/germien-amer-portrait.webp"
+                  src="/assets/founder/germien-amer-portrait.webp"
                   alt=""
                   width="24"
                   height="24"

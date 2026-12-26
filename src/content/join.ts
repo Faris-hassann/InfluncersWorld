@@ -90,7 +90,7 @@ export const joinRoles: readonly JoinRole[] = [
       'Leave your name, phone number and email. Our team will contact you to complete your membership and introduce you to training, consultancy and brand opportunities.',
     introAr:
       'اترك اسمك ورقم هاتفك وبريدك الإلكتروني، وسيتواصل معك فريقنا لاستكمال عضويتك وتعريفك بفرص التدريب والاستشارات والتعاون مع العلامات التجارية.',
-    image: '/assets/services/2.webp',
+    image: '/assets/hubs/2.webp',
     imageAltEn: 'Learn to Influence — Training and Talent Discovery',
     imageAltAr: 'تعلّم التأثير — التدريب واكتشاف المواهب',
     benefits: [
@@ -126,7 +126,7 @@ export const joinRoles: readonly JoinRole[] = [
       'Contribute studies, reports, and analysis that advance knowledge of the digital influence industry and the creator economy.',
     introAr:
       'شارك بدراساتك وتقاريرك وتحليلاتك في إثراء المعرفة بصناعة التأثير الرقمي واقتصاد صناع المحتوى.',
-    image: '/assets/services/1.webp',
+    image: '/assets/hubs/1.webp',
     imageAltEn: 'Influencer Planet panel discussion with an audience',
     imageAltAr: 'جلسة نقاشية لكوكب المؤثرين بحضور جمهور',
     benefits: [
@@ -257,7 +257,7 @@ export const joinRoles: readonly JoinRole[] = [
       'Join a professional community that connects brands and institutions with credible creators, experts, and media professionals.',
     introAr:
       'انضم إلى مجتمع مهني يربط العلامات التجارية والمؤسسات بصناع محتوى موثوقين وخبراء وإعلاميين.',
-    image: '/assets/aboutusMobile2.webp',
+    image: '/assets/about/aboutusMobile2.webp',
     imageAltEn: 'A team of men and women reviewing a marketing strategy together',
     imageAltAr: 'فريق من الرجال والسيدات يناقشون استراتيجية تسويق',
     benefits: [
@@ -330,7 +330,7 @@ export const joinRoles: readonly JoinRole[] = [
       'Share your expertise by training creators or offering specialized consultations across our hubs.',
     introAr:
       'شارك خبراتك من خلال تدريب صناع المحتوى أو تقديم استشارات متخصصة عبر مراكزنا.',
-    image: '/assets/aboutusMobile1.webp',
+    image: '/assets/about/aboutusMobile1.webp',
     imageAltEn: 'A male presenter speaking to camera in a studio',
     imageAltAr: 'مقدم محتوى يتحدث أمام الكاميرا داخل استوديو',
     benefits: [

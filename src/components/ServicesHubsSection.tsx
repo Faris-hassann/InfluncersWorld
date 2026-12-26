@@ -66,7 +66,7 @@ export function ServicesHubsSection({
           </div>
         </div>
 
-        {/* 5 Hubs Visual Cards Showcase using public/assets/services/1..5 */}
+        {/* 5 Hubs Visual Cards Showcase using public/assets/hubs/1..5 */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
           {planetHubs.map((hub, idx) => {
             // The fifth card is alone on its row on tablets, so it takes the full width there.

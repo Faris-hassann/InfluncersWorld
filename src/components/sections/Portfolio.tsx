@@ -5,19 +5,19 @@ import { DirectImage } from '../../lib/images';
 const cards = [
   {
     eyebrow: '1994 — 2007',
-    icon: '/assets/pf-museum.svg',
+    icon: '/assets/icons/pf-museum.svg',
     title: 'Senior Roles in Banking, Telecom & Development',
     text: 'Marketing Communications Senior Supervisor, Commercial International Bank (CIB); PR & Events Manager for a USAID export project (Expolink); Head of PR & Communications, Orascom Telecom; Assistant Advertising Manager, Dream Park; Reporter, Gulf News (Dubai).',
   },
   {
     eyebrow: 'Academic Qualifications',
-    icon: '/assets/pf-cap.svg',
+    icon: '/assets/icons/pf-cap.svg',
     title: 'Education',
     text: "PhD in Mass Communication, Lincoln University College, Malaysia (2026) · MA in Mass Communication, Liverpool John Moores University, UK (2023) · BA in Journalism & Mass Communication, minor in Political Science, The American University in Cairo · Diploma in Women's Leadership, Afro-Asian Union (2020) · Diploma in Digital Transformation Strategy, Guglielmo Marconi University, Italy",
   },
   {
     eyebrow: 'Honours & Memberships',
-    icon: '/assets/pf-shield.svg',
+    icon: '/assets/icons/pf-shield.svg',
     title: 'Awards & Recognition',
     text: '“Inspirers of Change” Award, Leaders Platform (2024) · Top 50 Most Influential Women, The Fifty Forum (2019) · One of 30 Egyptian Success Stories, Egyptian Women’s Forum (2019) · Top 25 Most Influential Women in Egyptian Banking (2020) · Member, General Union of Egyptian Writers (2025) · Member, Arab Media Professionals Union (2023)',
   },
@@ -55,7 +55,7 @@ export default function Portfolio() {
           <article className="flex flex-col gap-4 rounded-3xl border-2 border-ink bg-white p-[30px] shadow-ink-4 lg:col-span-8">
             <div className="flex items-center justify-between">
               <span className="eyebrow pill bg-amber-500">2007 — Present</span>
-              <img src="/assets/pf-award.svg" alt="" />
+              <img src="/assets/icons/pf-award.svg" alt="" />
             </div>
             <h3 className="font-display text-2xl font-extrabold text-ink">
               Head of Corporate &amp; Internal Communications
@@ -134,7 +134,7 @@ export default function Portfolio() {
                         <DirectImage
                           src={primaryImage}
                           alt={award.titleEn}
-                          fallbackSrc="/assets/pf-award.svg"
+                          fallbackSrc="/assets/icons/pf-award.svg"
                           className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                         />
                         {award.imageUrls.length > 1 && (
@@ -145,7 +145,7 @@ export default function Portfolio() {
                       </div>
                     ) : (
                       <div className="flex h-40 w-full items-center justify-center bg-amber-100">
-                        <img src="/assets/pf-award.svg" alt="" className="size-16" />
+                        <img src="/assets/icons/pf-award.svg" alt="" className="size-16" />
                       </div>
                     )}
 

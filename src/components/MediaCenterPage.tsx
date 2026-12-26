@@ -16,10 +16,10 @@ const types: readonly ArchiveType[] = [
 ];
 
 const photos = [
-  { file: '/assets/germien-amer-portrait.jpg', preview: '/assets/germien-amer-portrait.webp', en: 'Portrait', ar: 'صورة شخصية' },
-  { file: '/assets/germien-amer-book-signing.jpg', preview: '/assets/germien-amer-book-signing.webp', en: 'Book signing', ar: 'توقيع كتاب' },
-  { file: '/assets/germien-amer-leaders-award.jpg', preview: '/assets/germien-amer-leaders-award.webp', en: 'Leaders award', ar: 'جائزة Leaders' },
-  { file: '/assets/logo.jpg', preview: '/assets/logo.jpg', en: 'Influencer Planet logo', ar: 'شعار كوكب المؤثرين' },
+  { file: '/assets/founder/germien-amer-portrait.jpg', preview: '/assets/founder/germien-amer-portrait.webp', en: 'Portrait', ar: 'صورة شخصية' },
+  { file: '/assets/founder/germien-amer-book-signing.jpg', preview: '/assets/founder/germien-amer-book-signing.webp', en: 'Book signing', ar: 'توقيع كتاب' },
+  { file: '/assets/founder/germien-amer-leaders-award.jpg', preview: '/assets/founder/germien-amer-leaders-award.webp', en: 'Leaders award', ar: 'جائزة Leaders' },
+  { file: '/assets/brand/logo.jpg', preview: '/assets/brand/logo.jpg', en: 'Influencer Planet logo', ar: 'شعار كوكب المؤثرين' },
 ];
 
 function PressKit() {

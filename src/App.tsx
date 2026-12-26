@@ -24,6 +24,7 @@ import { Navbar } from './components/Navbar';
 import { NotFoundPage } from './components/NotFoundPage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ReadingDialog } from './components/ReadingDialog';
+import { ProgramPage } from './components/Programs';
 import { ResearchPage } from './components/ResearchPage';
 import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
@@ -31,6 +32,7 @@ import { WhyPage } from './components/WhyPage';
 import { findTerm } from './content/glossary';
 import { hubIds } from './content/hubs';
 import { joinRoles } from './content/join';
+import { findProgram } from './content/programs';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
 import { trackPageView } from './lib/analytics';
@@ -103,6 +105,7 @@ function AppShell({
   const isForBrands = normalizedPath === '/for-brands';
   const joinRole = joinRoles.find((role) => role.href === `${normalizedPath}/`);
   const hubId = hubIds.find((id) => normalizedPath === `/${id}`);
+  const program = findProgram(normalizedPath);
   const glossaryTerm = findTerm(normalizedPath);
   const isWhy = normalizedPath === '/why-influencer-planet';
   const isMediaCenter = normalizedPath === '/media-center';
@@ -182,6 +185,8 @@ function AppShell({
           <JoinPage key={joinRole.id} roleId={joinRole.id} onNavigate={handleNavigate} />
         ) : hubId ? (
           <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
+        ) : program ? (
+          <ProgramPage key={program.slug} item={program} editions={editions} onNavigate={handleNavigate} />
         ) : normalizedPath === '/knowledge-hub/industry-briefing' ? (
           <BriefingPage onNavigate={handleNavigate} />
         ) : normalizedPath === '/how-to-become-an-influencer' ? (

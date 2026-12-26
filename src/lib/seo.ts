@@ -12,6 +12,7 @@ import { faqs, type Faq } from '../content/faqs';
 import { founderBio, founderFaqs } from '../content/founder';
 import { findTerm, glossary, glossaryIntro, glossaryPath } from '../content/glossary';
 import { membershipFaqs } from '../content/membership';
+import { findProgram, programPath, programs } from '../content/programs';
 import { excerpt, hasArabic, parseDetailPath, type ContentDetail } from './content';
 import { resolveImageUrl } from './images';
 
@@ -24,8 +25,8 @@ export const SITE_NAME_AR = 'كوكب المؤثرين';
 export const CONTACT_EMAIL = 'info@influencer-planet.com';
 
 // Social previews use the original JPGs (WebP is not rendered by every platform).
-const DEFAULT_IMAGE = { url: '/assets/germien-amer-portrait.jpg', width: 780, height: 984 };
-const LOGO = '/assets/planet-icon.png';
+const DEFAULT_IMAGE = { url: '/assets/founder/germien-amer-portrait.jpg', width: 780, height: 984 };
+const LOGO = '/assets/brand/icon-512.png';
 
 // Canonical profile URLs (tracking parameters stripped) used for entity `sameAs`.
 const FOUNDER_PROFILES = [
@@ -79,7 +80,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'كوكب المؤثرين منصة إعلامية ومعرفية ومهنية مستقلة متخصصة في تطوير صناعة التأثير الرقمي واقتصاد صناع المحتوى. تعرّف على رؤيتنا ورسالتنا وأهدافنا.',
     crumbEn: 'About us',
     crumbAr: 'من نحن',
-    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    image: { url: '/assets/about/aboutusMobile2.jpeg', width: 1280, height: 853 },
   },
   '/influencers': {
     path: '/influencers/',
@@ -92,7 +93,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'مجتمع مهني للمؤثرين في الشرق الأوسط والعالم العربي. انضم دون حد أدنى لعدد المتابعين، وتعرّف على مزايا العضوية وما هو مجاني أو مدفوع.',
     crumbEn: 'Influencers',
     crumbAr: 'المؤثرون',
-    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    image: { url: '/assets/hubs/2.jpeg', width: 498, height: 464 },
   },
   '/for-brands': {
     path: '/for-brands/',
@@ -105,7 +106,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'يساعد كوكب المؤثرين المؤسسات والعلامات التجارية على بناء شراكات موثوقة مع صناع المحتوى من خلال الاختيار الاستراتيجي للمؤثرين واستشارات الحملات والمعايير المهنية.',
     crumbEn: 'For Brands',
     crumbAr: 'للعلامات التجارية',
-    image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
+    image: { url: '/assets/hubs/4.jpeg', width: 498, height: 550 },
   },
   '/join': {
     path: '/join/',
@@ -118,7 +119,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'قدّم طلبك للانضمام إلى مجتمع كوكب المؤثرين واستفد من التدريب وبناء العلامة الشخصية والاستشارات وفرص الشراكات المهنية.',
     crumbEn: 'Join as an Influencer',
     crumbAr: 'انضم كمؤثر',
-    image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
+    image: { url: '/assets/hubs/3.jpeg', width: 520, height: 550 },
   },
   '/join/research-contributor': {
     path: '/join/research-contributor/',
@@ -131,7 +132,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'قدّم طلبك للمساهمة بأوراق بحثية وتقارير ودراسات حالة وتحليلات حول صناعة التأثير الرقمي واقتصاد صناع المحتوى في كوكب المؤثرين.',
     crumbEn: 'Join as a Research Contributor',
     crumbAr: 'انضم كمساهم بحثي',
-    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
   },
   '/join/brand-institution': {
     path: '/join/brand-institution/',
@@ -144,7 +145,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'طلب عضوية للعلامات التجارية والوكالات والجامعات والمؤسسات الراغبة في التعاون مع صناع محتوى موثوقين وخبراء وإعلاميين.',
     crumbEn: 'Join as a Brand or Institution',
     crumbAr: 'انضم كعلامة تجارية أو مؤسسة',
-    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    image: { url: '/assets/about/aboutusMobile2.jpeg', width: 1280, height: 853 },
   },
   '/join/instructor-consultant': {
     path: '/join/instructor-consultant/',
@@ -157,7 +158,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'قدّم طلبك لتدريب صناع المحتوى أو تقديم استشارات متخصصة عبر مراكز كوكب المؤثرين، وشاركنا تخصصك وخبراتك وموضوعاتك.',
     crumbEn: 'Join as an Instructor or Consultant',
     crumbAr: 'انضم كمدرب أو استشاري',
-    image: { url: '/assets/aboutusMobile1.jpeg', width: 640, height: 357 },
+    image: { url: '/assets/about/aboutusMobile1.jpeg', width: 640, height: 357 },
   },
   '/why-influencer-planet': {
     path: '/why-influencer-planet/',
@@ -170,7 +171,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'لأن التأثير أكبر من مجرد عدد المتابعين: يجمع كوكب المؤثرين المعرفة والتطوير المهني والمعايير الأخلاقية وفرص التعاون لبناء صناعة تأثير أكثر مصداقية.',
     crumbEn: 'Why Influencer Planet',
     crumbAr: 'لماذا كوكب المؤثرين',
-    image: { url: '/assets/aboutusMobile2.jpeg', width: 1280, height: 853 },
+    image: { url: '/assets/about/aboutusMobile2.jpeg', width: 1280, height: 853 },
   },
   '/media-center': {
     path: '/media-center/',
@@ -183,7 +184,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'المركز الإعلامي لكوكب المؤثرين: الأخبار والبيانات الصحفية والبودكاست واللقاءات والفعاليات والمقالات والملف الصحفي وقناة تواصل مباشرة للصحفيين.',
     crumbEn: 'Media Center',
     crumbAr: 'المركز الإعلامي',
-    image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
+    image: { url: '/assets/founder/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
   },
   '/knowledge-hub': {
     path: '/knowledge-hub/',
@@ -196,7 +197,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'رؤى متخصصة وتعلم مستمر للمؤثرين: مقالات وأبحاث وكتب وحلقات بودكاست من مركز المعرفة لكوكب المؤثرين.',
     crumbEn: 'Knowledge Hub',
     crumbAr: 'مركز المعرفة',
-    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
   },
   '/knowledge-hub/industry-briefing': {
     path: '/knowledge-hub/industry-briefing/',
@@ -209,7 +210,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'أخبار صناعة التأثير من مصر والمنطقة العربية والعالم، وسبعة اتجاهات تستحق المتابعة في ٢٠٢٧، وأبرز مؤتمرات اقتصاد صناع المحتوى مع المصادر.',
     crumbEn: 'Industry briefing',
     crumbAr: 'ملف الصناعة',
-    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
   },
   '/educational-hub': {
     path: '/educational-hub/',
@@ -222,7 +223,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'تدريب المؤثرين وصناع المحتوى في المركز التعليمي لكوكب المؤثرين: العلامة الشخصية ومهارات المحتوى وأخلاقيات الإعلام للمواهب الناشئة. قدّم الآن.',
     crumbEn: 'Educational Hub',
     crumbAr: 'المركز التعليمي',
-    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    image: { url: '/assets/hubs/2.jpeg', width: 498, height: 464 },
   },
   '/how-to-become-an-influencer': {
     path: '/how-to-become-an-influencer/',
@@ -235,7 +236,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'كيف تصبح مؤثرًا على السوشيال ميديا في سبع خطوات، وما تتناوله دورة إعداد المؤثرين في كوكب المؤثرين. ابدأ دون متابعين وقدّم للتدريب.',
     crumbEn: 'How to Become an Influencer',
     crumbAr: 'كيف تصبح مؤثرًا',
-    image: { url: '/assets/services/2.jpeg', width: 498, height: 464 },
+    image: { url: '/assets/hubs/2.jpeg', width: 498, height: 464 },
   },
   '/consultation-hub': {
     path: '/consultation-hub/',
@@ -248,7 +249,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'خمس خدمات استشارية للمؤثرين: العلامة الشخصية، واستراتيجية المحتوى، والمسار المهني، والتفاوض مع العلامات التجارية، والأخلاقيات والسمعة الرقمية.',
     crumbEn: 'Consultation Hub',
     crumbAr: 'مركز الاستشارات',
-    image: { url: '/assets/services/4.jpeg', width: 498, height: 550 },
+    image: { url: '/assets/hubs/4.jpeg', width: 498, height: 550 },
   },
   '/stardom-hub': {
     path: '/stardom-hub/',
@@ -261,7 +262,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'تعرّف على معايير اختيار المواهب في كوكب المؤثرين وخدمات مركز النجومية في العلامة الشخصية والظهور الإعلامي والتطوير، وقدّم طلبك كموهبة.',
     crumbEn: 'Stardom Hub',
     crumbAr: 'مركز النجومية',
-    image: { url: '/assets/services/3.jpeg', width: 520, height: 550 },
+    image: { url: '/assets/hubs/3.jpeg', width: 520, height: 550 },
   },
   '/community-hub': {
     path: '/community-hub/',
@@ -274,7 +275,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'مجتمع مهني يجمع المؤثرين بالخبراء والإعلاميين والعلامات التجارية من خلال الفعاليات والتشبيك المهني والمبادرات المشتركة.',
     crumbEn: 'Community Hub',
     crumbAr: 'مركز المجتمع',
-    image: { url: '/assets/services/5.jpeg', width: 498, height: 550 },
+    image: { url: '/assets/hubs/5.jpeg', width: 498, height: 550 },
   },
   '/research': {
     path: '/research/',
@@ -287,7 +288,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'دراسات مفهرسة في سكوبس ومواثيق أخلاقية ونماذج عقود تعاون وكتب وتقارير تحليلية حول صناعة التأثير الرقمي.',
     crumbEn: 'Research & Reports',
     crumbAr: 'الأبحاث والتقارير',
-    image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+    image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
   },
   '/privacy-policy': {
     path: '/privacy-policy/',
@@ -373,7 +374,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'أحدث أخبار كوكب المؤثرين ود. جرمين عامر: إصدارات الكتب وتغطيات معرض القاهرة الدولي للكتاب والتكريمات والبيانات الصحفية.',
     crumbEn: 'News',
     crumbAr: 'الأخبار',
-    image: { url: '/assets/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
+    image: { url: '/assets/founder/germien-amer-book-signing.jpg', width: 1268, height: 1241 },
   },
   '/podcasts': {
     path: '/podcasts/',
@@ -398,7 +399,7 @@ export const routeSeoMap: Record<string, RouteSeo> = {
       'الكلمات الرئيسية والندوات ومنتديات أخلاقيات الإعلام وحفلات التوقيع في معرض القاهرة الدولي للكتاب بمشاركة د. جرمين عامر. ادعُها للتحدث في فعاليتك.',
     crumbEn: 'Events',
     crumbAr: 'الفعاليات',
-    image: { url: '/assets/germien-amer-leaders-award.jpg', width: 1280, height: 700 },
+    image: { url: '/assets/founder/germien-amer-leaders-award.jpg', width: 1280, height: 700 },
   },
 };
 
@@ -414,7 +415,7 @@ routeSeoMap['/glossary'] = {
   descriptionAr: `${glossaryIntro.ar} من معدل التفاعل إلى الإفصاح عن المحتوى المدفوع.`,
   crumbEn: 'Glossary',
   crumbAr: 'المصطلحات',
-  image: { url: '/assets/services/1.jpeg', width: 504, height: 504 },
+  image: { url: '/assets/hubs/1.jpeg', width: 504, height: 504 },
 };
 for (const term of glossary) {
   routeSeoMap[`/glossary/${term.slug}`] = {
@@ -427,6 +428,23 @@ for (const term of glossary) {
     descriptionAr: excerpt(term.definition.ar),
     crumbEn: term.name.en,
     crumbAr: term.name.ar,
+  };
+}
+
+for (const item of programs) {
+  const image = item.images[0];
+  const path = programPath(item);
+  routeSeoMap[path.slice(0, -1)] = {
+    path,
+    pageType: 'WebPage',
+    titleEn: item.seoTitle.en,
+    titleAr: item.seoTitle.ar,
+    descriptionEn: item.summary.en,
+    descriptionAr: item.summary.ar,
+    crumbEn: item.title.en,
+    crumbAr: item.title.ar,
+    // Social previews need the original photo, not the WebP copy.
+    image: { url: image.src.replace(/\.webp$/, image.src.includes('/founder/') ? '.jpg' : '.jpeg'), width: image.width, height: image.height },
   };
 }
 
@@ -579,7 +597,7 @@ export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: Conte
 
   if (normalizedPath === '/') {
     // The hero background is the largest element on the page; a CSS background is otherwise found late.
-    tags.push({ tag: 'link', attrs: { rel: 'preload', as: 'image', href: '/assets/editorial-planet.webp', fetchpriority: 'high' } });
+    tags.push({ tag: 'link', attrs: { rel: 'preload', as: 'image', href: '/assets/home/editorial-planet.webp', fetchpriority: 'high' } });
   }
 
   if (known) {
@@ -696,6 +714,8 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
   if (detail) crumbs.push(routeSeoMap['/' + detail.kind]);
   const term = findTerm(normalizedPath);
   if (term) crumbs.push(routeSeoMap['/glossary']);
+  const program = findProgram(normalizedPath);
+  if (program) crumbs.push(routeSeoMap['/educational-hub']);
   if (normalizedPath !== '/') crumbs.push(seo);
   const breadcrumbId = url + '#breadcrumb';
   graph.push({
@@ -768,6 +788,32 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
         publisher: { '@type': 'Organization', name: 'Cairo Business Radio' },
       },
     );
+  }
+
+  if (program?.kind === 'research') {
+    const { paper } = program;
+    page.mainEntity = { '@id': url + '#study' };
+    graph.push({
+      '@type': 'ScholarlyArticle',
+      '@id': url + '#study',
+      headline: program.title[lang],
+      name: program.title[lang],
+      abstract: program.overview.map((text) => text[lang]).join(' '),
+      author: { '@id': ids.person },
+      ...(paper && {
+        inLanguage: 'en',
+        url: paper.href,
+        sameAs: `https://doi.org/${paper.doi}`,
+        identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: paper.doi },
+        datePublished: paper.published,
+        pagination: paper.pages,
+        isPartOf: {
+          '@type': 'PublicationIssue',
+          issueNumber: paper.issue,
+          isPartOf: { '@type': 'PublicationVolume', volumeNumber: paper.volume, isPartOf: { '@type': 'Periodical', name: paper.journal, issn: paper.issn } },
+        },
+      }),
+    });
   }
 
   const definedTerm = (entry: (typeof glossary)[number]) => ({

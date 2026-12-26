@@ -130,7 +130,7 @@ export function ContentDetailPage({
               src={gallery[0]}
               alt={title}
               loading="eager"
-              fallbackSrc="/assets/germien-amer-book-signing.webp"
+              fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
               className="max-h-[640px] w-full object-contain"
             />
           </figure>
@@ -203,7 +203,7 @@ export function ContentDetailPage({
                     <FitImage
                       src={item.image}
                       alt={isArabic && item.titleAr ? item.titleAr : item.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.webp"
+                      fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">

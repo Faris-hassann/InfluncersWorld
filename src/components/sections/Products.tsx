@@ -11,7 +11,7 @@ const initialBooks = [
     edition: 'Arabic & English · 2023',
     text: 'Why a phone and a following now rival newspapers and broadcasters, and what that shift means for audiences, brands and regulators.',
     style: 'bg-ink text-white',
-    icon: '/assets/bk-icon1.svg',
+    icon: '/assets/icons/bk-icon1.svg',
     imageUrl: '',
     youtubeUrl: '',
   },
@@ -23,7 +23,7 @@ const initialBooks = [
     edition: '2024 · Braille edition with Al-Akhbar Braille Foundation',
     text: 'Fifty short readings on life, identity and influence in virtual worlds, also published in Braille so readers with visual impairments can access it.',
     style: 'bg-amber-600 text-white',
-    icon: '/assets/bk-icon2.svg',
+    icon: '/assets/icons/bk-icon2.svg',
     imageUrl: '',
     youtubeUrl: '',
   },
@@ -35,7 +35,7 @@ const initialBooks = [
     edition: 'Arabic & English · 2025',
     text: 'The book that named the platform: a guide to the influencer economy, digital credibility and the ethics every creator should follow.',
     style: 'bg-amber-400 text-ink',
-    icon: '/assets/bk-icon3.svg',
+    icon: '/assets/icons/bk-icon3.svg',
     imageUrl: '',
     youtubeUrl: '',
   },
@@ -43,19 +43,19 @@ const initialBooks = [
 
 const initiatives = [
   {
-    icon: '/assets/pr-icon1.svg',
+    icon: '/assets/icons/pr-icon1.svg',
     title: 'The Influencer Code of Conduct',
     text: 'The first ethical and professional code for influencers in the region segmented by age, covering transparency, paid-content disclosure and audience protection.',
     action: 'Read the Code',
   },
   {
-    icon: '/assets/pr-icon2.svg',
+    icon: '/assets/icons/pr-icon2.svg',
     title: 'Child Influencer Protection Framework',
     text: 'A dedicated framework for children on camera, addressing privacy, exploitation, financial rights and digital working conditions.',
     action: 'Request the Framework',
   },
   {
-    icon: '/assets/pr-icon3.svg',
+    icon: '/assets/icons/pr-icon3.svg',
     title: 'Influencers Planet Blogs & Vlogs',
     text: 'More than 120 short pieces on influence, AI and cybersecurity, published weekly on social media since 2025.',
     action: 'Watch the Latest',
@@ -95,7 +95,7 @@ export default function Products() {
             </p>
           </div>
           <a href="#contact" className="btn-label text-link">
-            View All Publications <img src="/assets/bk-arrow.svg" alt="" />
+            View All Publications <img src="/assets/icons/bk-arrow.svg" alt="" />
           </a>
         </div>
 
@@ -117,14 +117,14 @@ export default function Products() {
                           <DirectImage
                             src={book.imageUrl}
                             alt={book.title}
-                            fallbackSrc="/assets/germien-amer-book-signing.webp"
+                            fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                             className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
                         </div>
                       ) : (
                         <div className="flex h-[290px] w-full items-center justify-center bg-ink p-6 text-white">
-                          <img src="/assets/bk-icon1.svg" alt="" className="size-16 opacity-80" />
+                          <img src="/assets/icons/bk-icon1.svg" alt="" className="size-16 opacity-80" />
                         </div>
                       )}
 

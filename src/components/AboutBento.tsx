@@ -302,7 +302,7 @@ export function AboutBento({
             className="group md:col-span-2 relative overflow-hidden rounded-3xl bg-charcoal text-white shadow-bento min-h-[260px] flex items-end"
           >
             <img
-              src="/assets/germien-amer-portrait.webp"
+              src="/assets/founder/germien-amer-portrait.webp"
               alt={t('Dr. Germien Amer', 'د. جرمين عامر')}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"

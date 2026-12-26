@@ -17,7 +17,7 @@ import { FounderNote } from './Shared';
 const aboutPhones = [
   {
     href: '/#books',
-    image: '/assets/aboutusMobile1.webp',
+    image: '/assets/about/aboutusMobile1.webp',
     altEn: 'Influencer Planet publication and research overview',
     altAr: 'كوكب المؤثرين — نظرة عامة على البحث والإصدارات',
     badgeEn: 'Publication',
@@ -31,7 +31,7 @@ const aboutPhones = [
   },
   {
     href: '/why-influencer-planet/',
-    image: '/assets/aboutusMobile2.webp',
+    image: '/assets/about/aboutusMobile2.webp',
     altEn: 'Digital creator studio and influencer media ecosystem',
     altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
     badgeEn: 'Since Jan 2023',
@@ -45,7 +45,7 @@ const aboutPhones = [
   },
   {
     href: '/#books',
-    image: '/assets/aboutusMobile3.webp',
+    image: '/assets/about/aboutusMobile3.webp',
     altEn: 'Digital safety and cybersecurity awareness',
     altAr: 'الوعي السيبراني والأمان الرقمي',
     badgeEn: 'Digital Safety',
@@ -61,7 +61,7 @@ const aboutPhones = [
 
 const aboutGallery = [
   {
-    image: '/assets/mobile1.webp',
+    image: '/assets/about/mobile1.webp',
     labelEn: 'Global Influence',
     labelAr: 'التأثير العالمي',
     titleEn: 'Media & Mass Communication',
@@ -69,7 +69,7 @@ const aboutGallery = [
     objectPosition: 'object-center',
   },
   {
-    image: '/assets/germien-amer-book-signing.webp',
+    image: '/assets/founder/germien-amer-book-signing.webp',
     labelEn: 'Research & Authorship',
     labelAr: 'البحث والتأليف',
     titleEn: '8 Specialized Books',
@@ -115,7 +115,7 @@ export function AboutPage({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[760px] opacity-25 mix-blend-screen"
             style={{
-              backgroundImage: "url('/assets/editorial-planet.webp')",
+              backgroundImage: "url('/assets/home/editorial-planet.webp')",
               backgroundPosition: 'center 70%',
               backgroundSize: 'cover',
               maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',

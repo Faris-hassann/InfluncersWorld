@@ -23,7 +23,7 @@ export function CodeOfConductPage({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[640px] opacity-25 mix-blend-screen"
             style={{
-              backgroundImage: "url('/assets/editorial-planet.webp')",
+              backgroundImage: "url('/assets/home/editorial-planet.webp')",
               backgroundPosition: 'center 70%',
               backgroundSize: 'cover',
               maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',

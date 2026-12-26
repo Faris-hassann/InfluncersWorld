@@ -22,6 +22,7 @@ import type { Editions, ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { HubApplyForm } from './HubApplyForm';
 import { ConsultationSections, StardomSections } from './HubSections';
+import { EducationSections } from './Programs';
 import { KnowledgeSections } from './KnowledgeSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type LinkCard, type Navigate } from './PageParts';
 
@@ -104,6 +105,12 @@ export function HubPage({
         intro={t(headline?.introEn ?? hub.taglineEn, headline?.introAr ?? hub.taglineAr)}
       >
         <PillLink href={`${hub.href}#apply`} onNavigate={onNavigate}>{t(form.buttonEn, form.buttonAr)}</PillLink>
+        {hubId === 'educational-hub' && (
+          <>
+            <PillLink href="/educational-hub/#research" onNavigate={onNavigate} variant="glass">{t('Research', 'الأبحاث')}</PillLink>
+            <PillLink href="/educational-hub/#courses" onNavigate={onNavigate} variant="glass">{t('Courses', 'الدورات')}</PillLink>
+          </>
+        )}
       </PageHero>
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
@@ -129,6 +136,7 @@ export function HubPage({
           </div>
         </section>
 
+        {hubId === 'educational-hub' && <EducationSections onNavigate={onNavigate} />}
         {hubId === 'consultation-hub' && (
           <ConsultationSections
             onRequest={(value) => {

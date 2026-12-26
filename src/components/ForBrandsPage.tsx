@@ -183,7 +183,7 @@ export function ForBrandsPage({
           <div className="lg:col-span-5 space-y-6">
             <div className="overflow-hidden rounded-3xl border border-[#eae4d7] bg-charcoal text-white shadow-bento">
               <img
-                src="/assets/services/4.webp"
+                src="/assets/hubs/4.webp"
                 alt={t(
                   'Expert Consultancy — Personal Guidance and Professional Support',
                   'الاستشارات المتخصصة — التوجيه الشخصي والدعم المهني'

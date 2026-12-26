@@ -30,7 +30,7 @@ export function FounderBiography({ editions, onNavigate }: { editions: Editions;
     <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-14 sm:px-6">
       <section id="founder-bio" aria-labelledby="profile-heading" className="grid scroll-mt-28 items-center gap-8 lg:grid-cols-12">
         <img
-          src="/assets/germien-amer-leaders-award.webp"
+          src="/assets/founder/germien-amer-leaders-award.webp"
           alt={t('Dr. Germien Amer receiving an award at the Leaders Platform ceremony', 'د. چرمين عامر تتسلم جائزة في احتفالية منصة القادة')}
           width="1280"
           height="700"

@@ -63,7 +63,7 @@ export function BrandLogoBadge({
       className={`inline-flex items-center rounded-2xl bg-white ${dims} shadow-sm ring-1 ring-black/5`}
     >
       <img
-        src="/assets/logo-mark.webp"
+        src="/assets/brand/logo-mark.webp"
         alt={t('Influencer Planet', 'كوكب المؤثرين')}
         width="320"
         height="302"

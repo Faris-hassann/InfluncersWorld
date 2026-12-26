@@ -21,6 +21,8 @@ const textFixes: readonly (readonly [RegExp, string])[] = [
   [/\bInfluential Power Creator on Influencer Planet\b/g, 'The Architects of Media Influence on Influencer Planet'],
   [/\bCybercrime Theatre\b/g, 'Cyber Crime Theatre'],
   [/صُنّاع النفوذ الإعلام[يى](?: \.\.)? على كوكب المؤثرين/g, 'صناع النفوذ الإعلامي على كوكب المؤثرين'],
+  // MTI is the Modern University for Technology and Information
+  [/\bMisr University for Science and Technology(?=\s*\(MTI\))/g, 'Modern University for Technology and Information'],
   // Wording of the eighth-book announcement
   [/\bis to signs her Eighth Book\b/g, 'Signs Her Eighth Book'],
   [/\bGermien Amer- writer and communication expert has signed an issuing\s+agreement\b/g, 'Germien Amer, writer and communication expert, has signed a publishing agreement'],

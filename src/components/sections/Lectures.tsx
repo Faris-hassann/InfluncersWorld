@@ -3,9 +3,9 @@ import { api, type Podcast, htmlToPlainText } from '../../lib/api';
 import { DirectImage } from '../../lib/images';
 
 const platforms = [
-  { icon: '/assets/pc-apple.svg', label: 'Listen on CBR', href: 'https://www.cairobusinessradio.com/' },
-  { icon: '/assets/pc-spotify.svg', label: 'Spotify', href: '#contact' },
-  { icon: '/assets/pc-youtube.svg', label: 'YouTube', href: 'https://www.youtube.com/@GermienAmer' },
+  { icon: '/assets/icons/pc-apple.svg', label: 'Listen on CBR', href: 'https://www.cairobusinessradio.com/' },
+  { icon: '/assets/icons/pc-spotify.svg', label: 'Spotify', href: '#contact' },
+  { icon: '/assets/icons/pc-youtube.svg', label: 'YouTube', href: 'https://www.youtube.com/@GermienAmer' },
 ];
 
 export default function Lectures() {

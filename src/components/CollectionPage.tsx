@@ -134,7 +134,7 @@ export function CollectionPage({
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-25 mix-blend-screen"
             style={{
-              backgroundImage: "url('/assets/editorial-planet.webp')",
+              backgroundImage: "url('/assets/home/editorial-planet.webp')",
               backgroundPosition: 'center 70%',
               backgroundSize: 'cover',
               maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 92%)',
@@ -267,7 +267,7 @@ export function CollectionPage({
                   <FitImage
                     src={item.image}
                     alt={isArabic && item.titleAr ? item.titleAr : item.title}
-                    fallbackSrc="/assets/germien-amer-book-signing.webp"
+                    fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                   />
                   {kind === 'events' && isUpcoming(item) && (
                     <span className="absolute start-3 top-3 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold text-charcoal">{t('Upcoming', 'قادمة')}</span>

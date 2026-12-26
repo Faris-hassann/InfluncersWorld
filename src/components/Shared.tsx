@@ -58,7 +58,7 @@ export function FounderNote({ heading, onNavigate, invite = false }: { heading: 
   const { t, lh } = useLanguage();
   return (
     <section className="grid items-center gap-6 rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 sm:grid-cols-[140px_1fr] sm:p-8">
-      <img src="/assets/germien-amer-portrait.webp" alt={t(founder.name.en, founder.name.ar)} loading="lazy" className="h-36 w-36 rounded-2xl object-cover object-top" />
+      <img src="/assets/founder/germien-amer-portrait.webp" alt={t(founder.name.en, founder.name.ar)} loading="lazy" className="h-36 w-36 rounded-2xl object-cover object-top" />
       <div>
         <h2 className="font-display text-xl font-semibold text-charcoal">{heading}</h2>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600">{t(founderBio.en, founderBio.ar)}</p>

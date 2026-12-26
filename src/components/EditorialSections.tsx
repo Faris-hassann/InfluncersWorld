@@ -69,7 +69,7 @@ export function EditorialSections({
                     <FitImage
                       src={art.image}
                       alt={isArabic && art.titleAr ? art.titleAr : art.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.webp"
+                      fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                     />
                     {art.category && (
                       <span className="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-charcoal/85 px-3 py-1 text-[11px] font-bold leading-snug text-gold-light backdrop-blur-sm">
@@ -159,7 +159,7 @@ export function EditorialSections({
                 <FitImage
                   src={leadNews.image}
                   alt={isArabic && leadNews.titleAr ? leadNews.titleAr : leadNews.title}
-                  fallbackSrc="/assets/germien-amer-book-signing.webp"
+                  fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold text-charcoal shadow">
                   {t('Featured Dispatch', 'خبر رئيسي')}
@@ -204,7 +204,7 @@ export function EditorialSections({
                     <FitImage
                       src={item.image}
                       alt={isArabic && item.titleAr ? item.titleAr : item.title}
-                      fallbackSrc="/assets/germien-amer-book-signing.webp"
+                      fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">

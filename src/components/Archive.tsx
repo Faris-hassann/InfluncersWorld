@@ -25,7 +25,7 @@ export function ItemCard({ item, label, onRead, author }: { item: ReadingItem; l
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
     >
       <div className="aspect-[4/3] w-full overflow-hidden bg-charcoal">
-        <FitImage src={item.image} alt="" fallbackSrc="/assets/germien-amer-book-signing.webp" />
+        <FitImage src={item.image} alt="" fallbackSrc="/assets/founder/germien-amer-book-signing.webp" />
       </div>
       <div className="flex-1 p-5">
         <p className="flex flex-wrap gap-x-2 text-xs font-semibold text-neutral-600">
