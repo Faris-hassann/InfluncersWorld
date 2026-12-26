@@ -170,6 +170,18 @@ export function Footer({
               '© ٢٠٢٦ كوكب المؤثرين · د. جرمين عامر. جميع الحقوق محفوظة.'
             )}
           </span>
+          <span>
+            {t('Credit:', 'شكر وتقدير:')}{' '}
+            <a
+              href="https://elbashayer.com/"
+              target="_blank"
+              rel="noopener"
+              dir="ltr"
+              className="font-semibold text-gold-ink underline underline-offset-2 transition-colors duration-300 hover:text-charcoal"
+            >
+              elbashayer.com
+            </a>
+          </span>
           <span lang={t('ar', 'en')} className="font-semibold text-gold-ink">
             {t('كوكب المؤثرين', 'Influencer Planet')}
           </span>
