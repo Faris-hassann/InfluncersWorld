@@ -33,7 +33,7 @@ export const documents = {
     "Awards and Recognition",
     "She has received numerous awards, including:",
     "“Inspirers of Change” Award – Leaders Platform 2024",
-    "Named among the Top 50 Most Influential Women by The Fifty Forum (2018)",
+    "Named among the Top 50 Most Influential Women by The Fifty Forum (2019)",
     "Recognized as one of 30 Egyptian Success Stories by the Egyptian Women’s Forum (2019)",
     "For eight consecutive years, she has been selected by Bankers Lounge Academy as one of the leading corporate communication executives in Egypt’s banking sector.",
     "Additionally, the Corporate Communication Department at The United Bank received the “Best Communication Channels” rating for three consecutive years (2020–2021–2023) by Business News Annual Index—a testament to a sustained professional journey driven by strategic leadership and institutional belief in the power of media."

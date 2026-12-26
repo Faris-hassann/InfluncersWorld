@@ -19,7 +19,7 @@ const cards = [
     eyebrow: 'Honours & Memberships',
     icon: '/assets/pf-shield.svg',
     title: 'Awards & Recognition',
-    text: '“Inspirers of Change” Award, Leaders Platform (2024) · Top 50 Most Influential Women, The Fifty Forum (2018) · One of 30 Egyptian Success Stories, Egyptian Women’s Forum (2019) · Top 25 Most Influential Women in Egyptian Banking (2020) · Member, General Union of Egyptian Writers (2025) · Member, Arab Media Professionals Union (2023)',
+    text: '“Inspirers of Change” Award, Leaders Platform (2024) · Top 50 Most Influential Women, The Fifty Forum (2019) · One of 30 Egyptian Success Stories, Egyptian Women’s Forum (2019) · Top 25 Most Influential Women in Egyptian Banking (2020) · Member, General Union of Egyptian Writers (2025) · Member, Arab Media Professionals Union (2023)',
   },
 ];
 
