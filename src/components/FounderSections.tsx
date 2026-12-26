@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react';
-import { career, founder, memberships, publications, qualifications, STUDY_NEWS_ID, timeline, type Publication } from '../content/founder';
+import { career, founder, founderFaqs, memberships, publications, qualifications, STUDY_NEWS_ID, timeline, type Publication } from '../content/founder';
 import { detailPath } from '../lib/content';
 import type { Editions } from '../lib/editions';
 import { useLanguage } from '../lib/language';
-import type { Navigate } from './PageParts';
+import { FaqList, type Navigate } from './PageParts';
 import { ShareLinks } from './Shared';
 
 const h2 = 'font-display text-2xl font-semibold text-charcoal sm:text-3xl';
@@ -100,6 +100,11 @@ export function FounderBiography({ editions, onNavigate }: { editions: Editions;
             <li key={item.en} className="rounded-2xl border border-[#eae4d7] bg-[#faf9f6] p-5 font-semibold text-charcoal">{t(item.en, item.ar)}</li>
           ))}
         </ul>
+      </section>
+
+      <section id="founder-faq" aria-labelledby="founder-faq-heading" className="grid gap-8 lg:grid-cols-12">
+        <h2 id="founder-faq-heading" className={`${h2} lg:col-span-4`}>{t('About Germien Amer', 'عن جرمين عامر')}</h2>
+        <div className="lg:col-span-8"><FaqList items={founderFaqs} /></div>
       </section>
 
       <ShareLinks path="/founder/" title={t(founder.name.en, founder.name.ar)} />

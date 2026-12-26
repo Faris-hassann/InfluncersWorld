@@ -1,3 +1,5 @@
+import type { Faq } from './faqs';
+
 /**
  * The one approved founder biography. Every page that describes Dr. Amer
  * (home, About Us, founder page, media center, news and event pages) reads
@@ -85,4 +87,30 @@ export const timeline: readonly { year: string; items: readonly Text[] }[] = [
   { year: '2024', items: [{ en: 'Publishes 50 Metaverse Snapshots, with a Braille edition', ar: 'تصدر «50 لقطة ميتافيرسية» مع نسخة بطريقة برايل' }, { en: 'Presents the #Influencer_Planet podcast on Cairo Business Radio', ar: 'تقدم بودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة' }] },
   { year: '2025', items: [{ en: 'Publishes Influencer Planet in Arabic and English', ar: 'تصدر كتاب «كوكب المؤثرين» بالعربية والإنجليزية' }, { en: 'Receives the Leaders 2024 award and joins the Egyptian Writers’ Union', ar: 'تحصد جائزة Leaders 2024 وتنضم إلى اتحاد كتاب مصر' }] },
   { year: '2026', items: [{ en: 'Publishes Tales of Influencer Planet and Cyber Crime Theatre', ar: 'تصدر «حكايات كوكب المؤثرين» و«مسرح الجريمة الإلكترونية»' }, { en: 'Publishes a study on Generation Alpha and cybersecurity, joins G100, and signs her eighth book', ar: 'تنشر دراسة عن جيل ألفا والأمن السيبراني، وتنضم إلى G100، وتوقع عقد كتابها الثامن' }] },
+];
+
+/**
+ * Search-friendly answers for the founder page, built only from the facts above.
+ * Her Arabic name is written with چ on her books and with ج by most people
+ * searching for her, so both spellings are shown.
+ */
+export const founderFaqs: readonly Faq[] = [
+  {
+    qEn: 'Who is Germien Amer?',
+    qAr: 'من هي جرمين عامر؟',
+    aEn: founderBio.en,
+    aAr: founderBio.ar,
+  },
+  {
+    qEn: 'How is Germien Amer’s name written in Arabic?',
+    qAr: 'كيف يُكتب اسم جرمين عامر؟',
+    aEn: 'Her name is written چرمين عامر or جرمين عامر in Arabic, and Germien Amer in English. All three refer to the founder of Influencer Planet.',
+    aAr: 'يُكتب الاسم چرمين عامر أو جرمين عامر بالعربية، وGermien Amer بالإنجليزية، وجميعها تشير إلى مؤسِّسة كوكب المؤثرين.',
+  },
+  {
+    qEn: 'What is Germien Amer known for?',
+    qAr: 'بماذا تُعرف جرمين عامر؟',
+    aEn: 'She is known for founding Influencer Planet, for her seven published books, including Influencer Planet and Tales of Influencer Planet, and for presenting the #Influencer_Planet podcast on Cairo Business Radio.',
+    aAr: 'تُعرف بتأسيس منصة كوكب المؤثرين، وبكتبها السبعة المنشورة ومنها «كوكب المؤثرين» و«حكايات كوكب المؤثرين»، وبتقديم بودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
+  },
 ];
