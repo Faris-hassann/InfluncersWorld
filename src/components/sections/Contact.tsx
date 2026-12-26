@@ -180,11 +180,11 @@ export default function Contact() {
               <dl className="mt-4 flex flex-col gap-3 text-sm">
                 <div>
                   <dt className="font-bold text-ink">Media &amp; speaking</dt>
-                  <dd className="text-zinc-600">contact@influencersplanet.com</dd>
+                  <dd className="text-zinc-600">info@influencer-planet.com</dd>
                 </div>
                 <div>
                   <dt className="font-bold text-ink">Influencers Planet</dt>
-                  <dd className="text-zinc-600">info@influencersplanet.com</dd>
+                  <dd className="text-zinc-600">info@influencer-planet.com</dd>
                 </div>
                 <div>
                   <dt className="font-bold text-ink">Social</dt>

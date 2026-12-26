@@ -102,18 +102,11 @@ export function Footer({
               </p>
               <div className="mt-3 space-y-2 text-xs font-medium text-neutral-700">
                 <a
-                  href="mailto:info@influencersplanet.com"
+                  href="mailto:info@influencer-planet.com"
                   className="flex items-center gap-2 hover:text-gold-dark transition-colors"
                 >
                   <Mail size={14} className="shrink-0 text-gold-dark" />
-                  <span>info@influencersplanet.com</span>
-                </a>
-                <a
-                  href="mailto:contact@influencersplanet.com"
-                  className="flex items-center gap-2 hover:text-gold-dark transition-colors"
-                >
-                  <Mail size={14} className="shrink-0 text-gold-dark" />
-                  <span>contact@influencersplanet.com</span>
+                  <span>info@influencer-planet.com</span>
                 </a>
               </div>
             </div>

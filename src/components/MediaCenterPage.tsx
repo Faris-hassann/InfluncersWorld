@@ -130,9 +130,9 @@ export function MediaCenterPage({ editions, onRead, onNavigate }: { editions: Ed
             )}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="mailto:contact@influencersplanet.com?subject=Media%20inquiry" className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-4 py-3 text-xs font-bold text-charcoal sm:px-6 sm:text-sm">
+            <a href="mailto:info@influencer-planet.com?subject=Media%20inquiry" className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-4 py-3 text-xs font-bold text-charcoal sm:px-6 sm:text-sm">
               <Mail size={15} className="shrink-0" />
-              contact@influencersplanet.com
+              info@influencer-planet.com
             </a>
             <PillLink href="/#contact" onNavigate={onNavigate} variant="glass">{t('Contact Form', 'نموذج التواصل')}</PillLink>
             {platformSocials.map(({ name, href, icon: Icon }) => (

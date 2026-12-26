@@ -117,7 +117,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
             {item.kind === 'Book' && (
               <a
                 href={
-                  'mailto:info@influencersplanet.com?subject=' +
+                  'mailto:info@influencer-planet.com?subject=' +
                   encodeURIComponent('Book inquiry: ' + item.title)
                 }
                 className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-5 py-2.5 text-xs font-bold text-charcoal shadow-sm"

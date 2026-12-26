@@ -183,8 +183,8 @@ export function HubApplyForm({
                 {state === 'error' && (
                   <p role="alert" className="text-xs font-semibold text-rose-700">
                     {t(
-                      'We could not send your request. Check your details and try again, or email contact@influencersplanet.com.',
-                      'تعذر إرسال طلبك. راجع بياناتك وحاول مرة أخرى، أو راسلنا على contact@influencersplanet.com.'
+                      'We could not send your request. Check your details and try again, or email info@influencer-planet.com.',
+                      'تعذر إرسال طلبك. راجع بياناتك وحاول مرة أخرى، أو راسلنا على info@influencer-planet.com.'
                     )}
                   </p>
                 )}

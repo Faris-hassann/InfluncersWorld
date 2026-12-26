@@ -331,24 +331,11 @@ export function CommunitySections({
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
                   <dt className="text-sm font-bold text-charcoal">
-                    {t('Media & Speaking', 'الإعلام والندوات')}
+                    {t('Email', 'البريد الإلكتروني')}
                   </dt>
                   <dd className="text-sm text-neutral-600">
-                    <a href="mailto:contact@influencersplanet.com" className="hover:underline">
-                      contact@influencersplanet.com
-                    </a>
-                  </dd>
-                </div>
-              </div>
-              <div className="flex items-start gap-3.5">
-                <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
-                <div>
-                  <dt className="text-sm font-bold text-charcoal">
-                    {t('General & Books', 'الاستفسارات العامة والكتب')}
-                  </dt>
-                  <dd className="text-sm text-neutral-600">
-                    <a href="mailto:info@influencersplanet.com" className="hover:underline">
-                      info@influencersplanet.com
+                    <a href="mailto:info@influencer-planet.com" className="hover:underline">
+                      info@influencer-planet.com
                     </a>
                   </dd>
                 </div>

@@ -20,7 +20,7 @@ export const LANGS: Lang[] = ['en', 'ar'];
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.influencer-planet.com').replace(/\/+$/, '');
 export const SITE_NAME_EN = 'Influencer Planet';
 export const SITE_NAME_AR = 'كوكب المؤثرين';
-export const CONTACT_EMAIL = 'info@influencersplanet.com';
+export const CONTACT_EMAIL = 'info@influencer-planet.com';
 
 // Social previews use the original JPGs (WebP is not rendered by every platform).
 const DEFAULT_IMAGE = { url: '/assets/germien-amer-portrait.jpg', width: 780, height: 984 };

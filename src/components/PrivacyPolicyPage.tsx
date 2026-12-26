@@ -30,9 +30,9 @@ const sections = [
     titleEn: '4. Your Rights & Contact',
     titleAr: '٤. حقوقك والتواصل معنا',
     bodyEn:
-      'You may request access to, correction of, or deletion of your personal information at any time by emailing info@influencersplanet.com or contact@influencersplanet.com.',
+      'You may request access to, correction of, or deletion of your personal information at any time by emailing info@influencer-planet.com.',
     bodyAr:
-      'يحق لك في أي وقت طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها عبر مراسلتنا على info@influencersplanet.com أو contact@influencersplanet.com.',
+      'يحق لك في أي وقت طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها عبر مراسلتنا على info@influencer-planet.com.',
   },
 ];
 
@@ -82,8 +82,8 @@ export function PrivacyPolicyPage() {
           ))}
           <div className="pt-2 text-xs text-neutral-500">
             {t('Questions? Email ', 'لأي استفسار تواصل عبر ')}
-            <a href="mailto:info@influencersplanet.com" className="font-bold text-gold-ink underline">
-              info@influencersplanet.com
+            <a href="mailto:info@influencer-planet.com" className="font-bold text-gold-ink underline">
+              info@influencer-planet.com
             </a>
             .
           </div>

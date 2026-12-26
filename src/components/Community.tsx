@@ -81,8 +81,8 @@ export function Community() {
           <h2>Let’s talk.</h2>
           <p className="section-intro">Get in touch about speaking, interviews, workshops, publishing or collaborations.</p>
           <dl className="contact-links">
-            <div><Mail size={19} aria-hidden="true" /><div><dt>Media and speaking</dt><dd><a href="mailto:contact@influencersplanet.com">contact@influencersplanet.com</a></dd></div></div>
-            <div><Mail size={19} aria-hidden="true" /><div><dt>General inquiries</dt><dd><a href="mailto:info@influencersplanet.com">info@influencersplanet.com</a></dd></div></div>
+            <div><Mail size={19} aria-hidden="true" /><div><dt>Media and speaking</dt><dd><a href="mailto:info@influencer-planet.com">info@influencer-planet.com</a></dd></div></div>
+            <div><Mail size={19} aria-hidden="true" /><div><dt>General inquiries</dt><dd><a href="mailto:info@influencer-planet.com">info@influencer-planet.com</a></dd></div></div>
             <div><MapPin size={19} aria-hidden="true" /><div><dt>Based in Cairo</dt><dd>Available in Arabic and English</dd></div></div>
           </dl>
         </div>

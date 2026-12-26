@@ -122,7 +122,7 @@ export function NewsletterForm() {
       <div className="grid items-center gap-6 lg:grid-cols-2">
         <div>
           <h2 id="newsletter-heading" className="font-display text-2xl font-semibold">{t('Get new articles by email', 'المقالات الجديدة على بريدك')}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-300">{t('Articles, research and event news. Email contact@influencersplanet.com to unsubscribe at any time.', 'مقالات وأبحاث وأخبار الفعاليات. لإلغاء الاشتراك في أي وقت راسلنا على contact@influencersplanet.com.')}</p>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-300">{t('Articles, research and event news. Email info@influencer-planet.com to unsubscribe at any time.', 'مقالات وأبحاث وأخبار الفعاليات. لإلغاء الاشتراك في أي وقت راسلنا على info@influencer-planet.com.')}</p>
         </div>
         {state === 'sent' ? (
           <p role="status" className="inline-flex items-center gap-2 text-sm font-bold text-gold-light">

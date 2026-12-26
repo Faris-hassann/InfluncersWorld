@@ -261,7 +261,7 @@ export function ReadingDialog({ item, close }: { item: ReadingItem; close: () =>
             {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
           <div className="reader-actions">
-            {item.kind === 'Book' && <a className="action" href={'mailto:info@influencersplanet.com?subject=' + encodeURIComponent('Book inquiry: ' + item.title)}>Request a copy</a>}
+            {item.kind === 'Book' && <a className="action" href={'mailto:info@influencer-planet.com?subject=' + encodeURIComponent('Book inquiry: ' + item.title)}>Request a copy</a>}
             {video && <a className="action action-outline" href={video} target="_blank" rel="noreferrer"><Play size={15} /> {item.kind === 'Podcast' ? 'Visit YouTube' : 'Watch video'}</a>}
           </div>
         </article>
