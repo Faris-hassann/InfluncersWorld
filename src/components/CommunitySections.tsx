@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 import { ArrowRight, Globe2, Mail, MapPin } from 'lucide-react';
-import { joinRoles } from '../content/join';
+import { influencerStages, joinRoles, membershipGoals, saveMembershipDraft, type JoinRoleId } from '../content/join';
 import { api } from '../lib/api';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../lib/language';
@@ -14,26 +14,87 @@ const purposes = [
   { en: 'Other inquiry', ar: 'استفسار آخر' },
 ];
 
-function InquiryForm({
-  join = false,
-  onNavigate,
-}: {
-  join?: boolean;
-  onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+type NavigateHandler = (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+
+function MembershipChoice({ legend, name, options, value, onChange }: {
+  legend: string;
+  name: string;
+  options: readonly { value: string; label: string }[];
+  value: string;
+  onChange: (value: string) => void;
 }) {
+  return (
+    <fieldset>
+      <legend className="text-sm font-bold">{legend}</legend>
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className="flex cursor-pointer items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm font-semibold hover:border-gold-light has-[:checked]:border-gold-light has-[:checked]:bg-white has-[:checked]:text-charcoal has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-light"
+          >
+            <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} required className="h-4 w-4 shrink-0 accent-[#9e6b14]" />
+            {option.label}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/**
+ * Membership starter: finds the right application page and carries the answers
+ * there. It collects no personal details, so consent is asked for on that page.
+ */
+function MembershipStarter({ onNavigate }: { onNavigate?: NavigateHandler }) {
+  const { t } = useLanguage();
+  const [roleId, setRoleId] = useState<JoinRoleId>('influencer');
+  const [goal, setGoal] = useState('');
+  const [stage, setStage] = useState('');
+  const role = joinRoles.find((item) => item.id === roleId)!;
+  const isInfluencer = roleId === 'influencer';
+  const toOptions = (items: readonly { en: string; ar: string }[]) => items.map((item) => ({ value: item.en, label: t(item.en, item.ar) }));
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    saveMembershipDraft({ roleId, goal, stage: isInfluencer ? stage : '' });
+    trackEvent('membership_start', { role: roleId, goal });
+    onNavigate?.(role.href);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} aria-labelledby="membership-start-heading" className="space-y-6 rounded-3xl border border-white/15 bg-white/5 p-6 text-white backdrop-blur-md sm:p-8">
+      <div>
+        <h3 id="membership-start-heading" className="font-display text-xl font-semibold">{t('Start your membership application', 'ابدأ طلب العضوية')}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-300">
+          {t('Answer these questions and we will take you to the right application page.', 'أجب عن هذه الأسئلة وسننقلك إلى صفحة التقديم المناسبة.')}
+        </p>
+      </div>
+      <MembershipChoice
+        legend={t('Which membership fits you?', 'ما العضوية المناسبة لك؟')}
+        name="membershipRole"
+        options={joinRoles.map((item) => ({ value: item.id, label: t(item.nameEn, item.nameAr) }))}
+        value={roleId}
+        onChange={(value) => setRoleId(value as JoinRoleId)}
+      />
+      {isInfluencer && (
+        <MembershipChoice legend={t('Where are you now?', 'أين أنت الآن؟')} name="membershipStage" options={toOptions(influencerStages)} value={stage} onChange={setStage} />
+      )}
+      <MembershipChoice legend={t('What do you want most from membership?', 'ما أهم ما تريده من العضوية؟')} name="membershipGoal" options={toOptions(membershipGoals)} value={goal} onChange={setGoal} />
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-gold-metallic px-6 py-3 text-sm font-bold text-charcoal shadow-gold-glow">
+          {t('Continue to the application', 'تابع إلى صفحة التقديم')}
+          <ArrowRight size={14} className="rtl:rotate-180" />
+        </button>
+        <p className="text-sm text-neutral-300">{t('Influencer membership is free for the first year.', 'عضوية المؤثرين مجانية خلال السنة الأولى.')}</p>
+      </div>
+    </form>
+  );
+}
+
+function InquiryForm() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
   const { t, lh } = useLanguage();
-
-  const legalLink = (href: string, label: string) => (
-    <a
-      href={lh(href)}
-      onClick={(e) => onNavigate?.(href, e)}
-      className="font-bold text-gold-light underline underline-offset-4 hover:text-white"
-    >
-      {label}
-    </a>
-  );
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,9 +103,7 @@ function InquiryForm({
     const form = event.currentTarget;
     const data = new FormData(form);
     const read = (name: string) => String(data.get(name) ?? '').trim();
-    const description = join
-      ? 'Join Influencer Hub request\nAccepted: Membership Terms & Conditions, Code of Conduct, and Collaboration Agreement.'
-      : `[Purpose: ${read('purpose')}]\n${read('message')}`;
+    const description = `[Purpose: ${read('purpose')}]\n${read('message')}`;
 
     setState('sending');
     setError('');
@@ -55,10 +114,10 @@ function InquiryForm({
       email: read('email'),
       description,
     };
-    const result = join ? await api.submitJoinPlanet({ ...payload, source: 'Home Page' }) : await api.submitContact(payload);
+    const result = await api.submitContact(payload);
 
     if (result.ok) {
-      trackEvent('generate_lead', { form: join ? 'join_influencer_hub' : 'contact', purpose: join ? 'join' : read('purpose') });
+      trackEvent('generate_lead', { form: 'contact', purpose: read('purpose') });
       form.reset();
       setState('sent');
     } else {
@@ -70,19 +129,14 @@ function InquiryForm({
     }
   };
 
-  const inputClass = join
-    ? 'w-full rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-400 outline-none focus:border-gold-light'
-    : 'w-full rounded-xl border border-[#dfd7c5] bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 outline-none focus:border-gold';
+  const inputClass =
+    'w-full rounded-xl border border-[#dfd7c5] bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-neutral-500 outline-none focus:border-gold';
 
   return (
     <form
       onSubmit={handleSubmit}
-      aria-label={join ? t('Join Influencer Hub', 'انضم إلى Influencer Hub') : t('Contact Influencer Planet', 'تواصل مع كوكب المؤثرين')}
-      className={`rounded-3xl p-6 sm:p-8 ${
-        join
-          ? 'border border-white/15 bg-white/5 text-white backdrop-blur-md'
-          : 'border border-[#eae4d7] bg-[#faf9f6] text-charcoal shadow-bento'
-      }`}
+      aria-label={t('Contact Influencer Planet', 'تواصل مع كوكب المؤثرين')}
+      className="rounded-3xl border border-[#eae4d7] bg-[#faf9f6] p-6 text-charcoal shadow-bento sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-xs font-bold">
@@ -134,7 +188,6 @@ function InquiryForm({
         </label>
       </div>
 
-      {!join && (
         <div className="mt-4 space-y-4">
           <label className="grid gap-1.5 text-xs font-bold">
             {t('Purpose of inquiry', 'غرض التواصل')}
@@ -161,53 +214,32 @@ function InquiryForm({
             />
           </label>
         </div>
-      )}
 
-      {join && (
-        <p className="mt-5 text-xs leading-relaxed text-neutral-300">
-          {t('By joining, you confirm that you are 18 or older (or applying through a parent or guardian) and agree to the ', 'بالانضمام، تؤكد أن عمرك ١٨ عاماً أو أكثر (أو أنك تقدم من خلال ولي الأمر) وتوافق على ')}
-          {legalLink('/terms/', t('Terms & Conditions', 'الشروط والأحكام'))}
-          {t(', the ', ' و')}
-          {legalLink('/collaboration-agreement/', t('Collaboration Agreement', 'مقترح عقد التعاون'))}
-          {t(' and the ', ' و')}
-          {legalLink('/code-of-conduct/', t('Code of Conduct', 'ميثاق الشرف'))}.
-        </p>
-      )}
+      <p className="mt-4 text-xs leading-relaxed text-neutral-600">
+        {t('We only use these details to answer your message. See the ', 'نستخدم هذه البيانات للرد على رسالتك فقط. اطلع على ')}
+        <a href={lh('/privacy-policy/')} target="_blank" rel="noopener" className="font-bold text-gold-ink underline underline-offset-4">{t('Privacy Policy', 'سياسة الخصوصية')}</a>.
+      </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={state === 'sending'}
-          className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold disabled:opacity-60 ${
-            join ? 'bg-gold-metallic text-charcoal shadow-gold-glow' : 'bg-charcoal text-white hover:bg-neutral-800'
-          }`}
+          className="inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-xs font-bold text-white hover:bg-neutral-800 disabled:opacity-60"
         >
           {state === 'sending'
             ? t('Sending…', 'جارٍ الإرسال…')
-            : join
-              ? t('Join Influencer Hub', 'انضم إلى Influencer Hub')
-              : t('Send inquiry', 'إرسال الاستفسار')}
+            : t('Send inquiry', 'إرسال الاستفسار')}
           <ArrowRight size={14} />
         </button>
 
         <p
           role="status"
           className={`text-xs font-semibold ${
-            state === 'sent'
-              ? join
-                ? 'text-emerald-300'
-                : 'text-emerald-700'
-              : state === 'error'
-                ? join
-                  ? 'text-rose-300'
-                  : 'text-rose-700'
-                : 'hidden'
+            state === 'sent' ? 'text-emerald-700' : state === 'error' ? 'text-rose-700' : 'hidden'
           }`}
         >
           {state === 'sent'
-            ? join
-              ? t('Your request to join Influencer Hub has been received.', 'تم استلام طلب انضمامك إلى Influencer Hub بنجاح.')
-              : t('Your inquiry has been received. Thank you.', 'تم استلام رسالتك بنجاح. شكراً لتواصلك.')
+            ? t('Your inquiry has been received. Thank you.', 'تم استلام رسالتك بنجاح. شكراً لتواصلك.')
             : state === 'error'
               ? error
               : ''}
@@ -220,7 +252,7 @@ function InquiryForm({
 export function CommunitySections({
   onNavigate,
 }: {
-  onNavigate?: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
+  onNavigate?: NavigateHandler;
 }) {
   const [joinExpanded, setJoinExpanded] = useState(false);
   const { t, lh } = useLanguage();
@@ -303,7 +335,7 @@ export function CommunitySections({
               </ul>
             </div>
             <div className="lg:col-span-7">
-              <InquiryForm join onNavigate={onNavigate} />
+              <MembershipStarter onNavigate={onNavigate} />
             </div>
           </div>
         </div>
@@ -326,32 +358,32 @@ export function CommunitySections({
               )}
             </p>
 
-            <dl className="mt-8 space-y-5 border-t border-[#eae4d7] pt-6">
+            <div className="mt-8 space-y-5 border-t border-[#eae4d7] pt-6">
               <div className="flex items-start gap-3.5">
                 <Mail size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
-                  <dt className="text-sm font-bold text-charcoal">
+                  <p className="text-sm font-bold text-charcoal">
                     {t('Email', 'البريد الإلكتروني')}
-                  </dt>
-                  <dd className="text-sm text-neutral-600">
+                  </p>
+                  <p className="text-sm text-neutral-600">
                     <a href="mailto:info@influencer-planet.com" className="hover:underline">
                       info@influencer-planet.com
                     </a>
-                  </dd>
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-gold-dark" />
                 <div>
-                  <dt className="text-sm font-bold text-charcoal">
+                  <p className="text-sm font-bold text-charcoal">
                     {t('Based in Cairo', 'المقر في القاهرة')}
-                  </dt>
-                  <dd className="text-sm text-neutral-600">
+                  </p>
+                  <p className="text-sm text-neutral-600">
                     {t('Available in Arabic and English', 'متاح باللغتين العربية والإنجليزية')}
-                  </dd>
+                  </p>
                 </div>
               </div>
-            </dl>
+            </div>
           </div>
 
           <div className="lg:col-span-7">

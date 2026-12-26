@@ -1,9 +1,10 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, Check, ShieldCheck, Sparkles, Users } from 'lucide-react';
-import { benefits, membershipCosts, membershipFaqs, requirements, steps, tracks } from '../content/membership';
+import { benefits, membershipCosts, membershipFaqs, requirements, tracks } from '../content/membership';
 import { brandTaglines, platformIdentity } from '../content/services';
 import { useLanguage } from '../lib/language';
 import { charterTabs } from './CodeOfConductSection';
+import { MembershipJourney } from './MembershipJourney';
 import { FaqList, PillLink } from './PageParts';
 import { ServicesHubsSection } from './ServicesHubsSection';
 
@@ -14,7 +15,7 @@ export function InfluencersPage({
 }: {
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { isArabic, t, lh } = useLanguage();
+  const { t, lh } = useLanguage();
 
   return (
     <div className="bg-white">
@@ -191,17 +192,7 @@ export function InfluencersPage({
         {/* Process */}
         <section id="process">
           <h2 className={headingClass}>{t('How Membership Works', 'كيف تتم العضوية؟')}</h2>
-          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, idx) => (
-              <li key={step.titleEn}>
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-metallic font-display text-base font-bold text-charcoal">
-                  {isArabic ? (idx + 1).toLocaleString('ar-EG') : idx + 1}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold text-charcoal">{t(step.titleEn, step.titleAr)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{t(step.textEn, step.textAr)}</p>
-              </li>
-            ))}
-          </ol>
+          <MembershipJourney className="mt-8" />
         </section>
 
         {/* Ethics */}

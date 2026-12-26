@@ -1,4 +1,6 @@
 import { Lock } from 'lucide-react';
+import { applicationPrivacy, PRIVACY_UPDATED } from '../content/privacy';
+import { dateLabel } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 
 const sections = [
@@ -6,9 +8,9 @@ const sections = [
     titleEn: '1. Information We Collect',
     titleAr: '١. المعلومات التي نجمعها',
     bodyEn:
-      'When you submit an influencer membership application, brand inquiry, or contact form on Influencer Planet, we collect only the details you voluntarily provide—such as your name, email address, phone number, social media profile links, content category, and inquiry notes.',
+      'When you submit an influencer membership application, brand inquiry, or contact form on Influencer Planet, we collect only the details you voluntarily provide—such as your name, email address, phone number, social media profile links, content category, and inquiry notes. With each application we also record that you accepted this policy, and the date.',
     bodyAr:
-      'عند تقديم طلب عضوية مؤثر أو استفسار للعلامات التجارية أو نموذج تواصل على كوكب المؤثرين، نجمع فقط البيانات التي تقدمها طوعاً مثل الاسم، البريد الإلكتروني، رقم الهاتف، روابط الحسابات، مجال المحتوى، وتفاصيل الاستفسار.',
+      'عند تقديم طلب عضوية مؤثر أو استفسار للعلامات التجارية أو نموذج تواصل على كوكب المؤثرين، نجمع فقط البيانات التي تقدمها طوعاً مثل الاسم، البريد الإلكتروني، رقم الهاتف، روابط الحسابات، مجال المحتوى، وتفاصيل الاستفسار. ونسجل مع كل طلب موافقتك على هذه السياسة وتاريخها.',
   },
   {
     titleEn: '2. How We Use Your Information',
@@ -19,20 +21,42 @@ const sections = [
       'نستخدم بياناتك حصرياً لمراجعة طلبات العضوية، والرد على استفسارات العلامات التجارية والإعلام، وتنسيق برامج التدريب أو الاستشارات، وإرسال التحديثات التي اشتركت بها. نحن لا نبيع أو نؤجر بياناتك الشخصية لأي طرف ثالث.',
   },
   {
-    titleEn: '3. Data Protection & Retention',
-    titleAr: '٣. حماية البيانات والاحتفاظ بها',
+    titleEn: '3. Your Consent',
+    titleAr: '٣. موافقتك',
     bodyEn:
-      'All form submissions are transmitted over HTTPS encryption and stored securely with restricted administrative access. We retain submitted data only as long as necessary to fulfill your request or comply with legal obligations.',
+      'Membership and hub applications are sent only after you tick a box to accept this policy and consent to the processing of your data. The box is never ticked for you. A parent or legal guardian must apply and consent for anyone under 18.',
     bodyAr:
-      'تُرسل جميع النماذج عبر اتصال مشفر HTTPS وتُحفظ بشكل آمن مع صلاحيات وصول إدارية مقيدة. نحتفظ بالبيانات فقط للمدة اللازمة لتنفيذ طلبك أو الامتثال للالتزامات القانونية.',
+      'لا تُرسل طلبات العضوية والمراكز إلا بعد أن تضع بنفسك علامة الموافقة على هذه السياسة وعلى معالجة بياناتك، ولا نحدد هذا الخيار نيابةً عنك. ويجب أن يتولى ولي الأمر أو الممثل القانوني التقديم والموافقة لمن هم دون ١٨ عاماً.',
   },
   {
-    titleEn: '4. Your Rights & Contact',
-    titleAr: '٤. حقوقك والتواصل معنا',
-    bodyEn:
-      'You may request access to, correction of, or deletion of your personal information at any time by emailing info@influencer-planet.com.',
-    bodyAr:
-      'يحق لك في أي وقت طلب الاطلاع على بياناتك الشخصية أو تصحيحها أو حذفها عبر مراسلتنا على info@influencer-planet.com.',
+    titleEn: '4. Who Can Access Applications and Introduction Videos',
+    titleAr: '٤. من يطّلع على الطلبات والفيديوهات التعريفية',
+    bodyEn: applicationPrivacy.access.en,
+    bodyAr: applicationPrivacy.access.ar,
+  },
+  {
+    titleEn: '5. Introduction Videos and Promotion',
+    titleAr: '٥. الفيديوهات التعريفية والترويج',
+    bodyEn: applicationPrivacy.video.en,
+    bodyAr: applicationPrivacy.video.ar,
+  },
+  {
+    titleEn: '6. How Long We Keep Your Data',
+    titleAr: '٦. مدة الاحتفاظ ببياناتك',
+    bodyEn: `${applicationPrivacy.rejected.en} ${applicationPrivacy.members.en}`,
+    bodyAr: `${applicationPrivacy.rejected.ar} ${applicationPrivacy.members.ar}`,
+  },
+  {
+    titleEn: '7. Data Protection',
+    titleAr: '٧. حماية البيانات',
+    bodyEn: 'All form submissions are transmitted over HTTPS encryption and stored securely with restricted administrative access.',
+    bodyAr: 'تُرسل جميع النماذج عبر اتصال مشفر HTTPS وتُحفظ بشكل آمن مع صلاحيات وصول إدارية مقيدة.',
+  },
+  {
+    titleEn: '8. Your Rights & Contact',
+    titleAr: '٨. حقوقك والتواصل معنا',
+    bodyEn: applicationPrivacy.rights.en,
+    bodyAr: applicationPrivacy.rights.ar,
   },
 ];
 
@@ -80,7 +104,11 @@ export function PrivacyPolicyPage() {
               </p>
             </div>
           ))}
-          <div className="pt-2 text-xs text-neutral-500">
+          <div className="pt-2 text-xs text-neutral-600">
+            <p className="mb-2">
+              {t('Last updated: ', 'آخر تحديث: ')}
+              <time dateTime={PRIVACY_UPDATED}>{dateLabel(PRIVACY_UPDATED)}</time>
+            </p>
             {t('Questions? Email ', 'لأي استفسار تواصل عبر ')}
             <a href="mailto:info@influencer-planet.com" className="font-bold text-gold-ink underline">
               info@influencer-planet.com

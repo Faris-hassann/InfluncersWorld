@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowRight,
   Briefcase,
@@ -13,6 +13,9 @@ import {
 import {
   consultationTypes,
   joinRoles,
+  membershipGoals,
+  influencerStages,
+  readMembershipDraft,
   noConsultation,
   trainingOnly,
   type JoinField,
@@ -21,7 +24,9 @@ import {
 import { api } from '../lib/api';
 import { trackEvent } from '../lib/analytics';
 import { useLanguage } from '../lib/language';
+import { MembershipJourney } from './MembershipJourney';
 import { PageHero, type Navigate } from './PageParts';
+import { CONSENT_FIELD, PrivacyConsent, consentRecord } from './PrivacyConsent';
 
 const roleIcons: Record<JoinRoleId, LucideIcon> = {
   influencer: Sparkles,
@@ -81,6 +86,9 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
   const role = joinRoles.find((item) => item.id === roleId)!;
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [error, setError] = useState('');
+  // Answers from the short home page form. Read after mount because the page is prerendered.
+  const [draft, setDraft] = useState<ReturnType<typeof readMembershipDraft>>(null);
+  useEffect(() => setDraft(readMembershipDraft(roleId)), [roleId]);
 
   const isInfluencer = roleId === 'influencer';
   const isInstructor = roleId === 'instructor';
@@ -105,6 +113,12 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
       return;
     }
 
+    if (!data.get(CONSENT_FIELD)) {
+      setError(t('Please tick the privacy consent box to submit your application.', 'يرجى الموافقة على سياسة الخصوصية ومعالجة البيانات لإرسال طلبك.'));
+      setState('error');
+      return;
+    }
+
     if (!isInfluencer && (!data.get('acceptTerms') || !data.get('acceptCodeOfConduct'))) {
       setError(
         t(
@@ -120,10 +134,13 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
     const line = (label: string, value: string) => (value ? `${label}: ${value}` : '');
     const lines = [
       role.tag,
+      line('Membership Goal', draft?.goal ?? ''),
+      line('Current Stage', draft?.stage ?? ''),
       ...role.fields.map((field) => line(field.summary, read(field.name))),
       line(isInstructor ? 'Consultation Type Offered' : 'Consultation Type Requested', read('consultationType')),
       line('Consultation Details', read('consultationDetails')),
       `Accepted: Membership Terms & Conditions, Code of Conduct${role.needsCollaborationAgreement ? ', and Collaboration Agreement' : ''}.`,
+      consentRecord(),
     ].filter(Boolean);
 
     setState('sending');
@@ -231,6 +248,7 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                 {role.checklist.map((item) => (
                   <li key={item.en}>{t(item.en, item.ar)}</li>
                 ))}
+                <li>{t('Your consent to the Privacy Policy.', 'الموافقة على سياسة الخصوصية.')}</li>
                 <li>{t('Agreement to the Membership Terms & Conditions and Code of Conduct.', 'الموافقة على شروط وأحكام العضوية وميثاق الشرف.')}</li>
               </ol>
             </div>
@@ -247,8 +265,8 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-700">
                   {t(
-                    'Thank you for applying to join Influencer Planet. Our team will review your application and contact you via email within 3–5 business days with your next steps.',
-                    'شكراً لتقديمك للانضمام إلى كوكب المؤثرين. سيقوم فريقنا بمراجعة طلبك والتواصل معك عبر البريد الإلكتروني خلال ٣ إلى ٥ أيام عمل بالخطوات التالية.'
+                    'Thank you for applying to join Influencer Planet. Our team will review your application and contact you via email within 3–5 business days. After the review we will email you the decision, whether or not you are approved.',
+                    'شكراً لتقديمك للانضمام إلى كوكب المؤثرين. سيقوم فريقنا بمراجعة طلبك والتواصل معك عبر البريد الإلكتروني خلال ٣ إلى ٥ أيام عمل. وبعد المراجعة سنخطرك بالقرار عبر البريد الإلكتروني سواء بالقبول أو عدم القبول.'
                   )}
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -281,6 +299,21 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                     <input type="text" name="websiteUrl" tabIndex={-1} autoComplete="off" />
                   </label>
                 </div>
+
+                {draft && (
+                  <div className="rounded-2xl border border-gold/40 bg-[#faf6eb] p-4 text-sm leading-relaxed text-charcoal">
+                    <p className="font-bold">{t('Your answers so far', 'إجاباتك حتى الآن')}</p>
+                    <p className="mt-1">
+                      {[membershipGoals.find((item) => item.en === draft.goal), influencerStages.find((item) => item.en === draft.stage)]
+                        .filter((item) => item !== undefined)
+                        .map((item) => t(item.en, item.ar))
+                        .join(t(', ', '، '))}
+                    </p>
+                    <a href={lh('/#join')} onClick={(e) => onNavigate('/#join', e)} className="mt-1 inline-block font-bold text-gold-ink underline underline-offset-4">
+                      {t('Change', 'تغيير')}
+                    </a>
+                  </div>
+                )}
 
                 <div>
                   <h2 className={headingClass}>{isInfluencer ? t('Your Contact Details', 'بيانات التواصل') : numbered('Personal & Contact Details', 'البيانات الشخصية وبيانات التواصل')}</h2>
@@ -402,6 +435,8 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
                   </p>
                 )}
 
+                <PrivacyConsent />
+
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <button
                     type="submit"
@@ -418,6 +453,15 @@ export function JoinPage({ roleId, onNavigate }: { roleId: JoinRoleId; onNavigat
               </form>
             )}
           </div>
+        </div>
+      </section>
+
+      <section id="after-you-apply" aria-labelledby="after-you-apply-heading" className="scroll-mt-28 border-t border-[#eae4d7] bg-[#faf9f6] py-14 sm:py-20">
+        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+          <h2 id="after-you-apply-heading" className="font-display text-2xl font-semibold text-charcoal sm:text-4xl">
+            {t('What Happens After You Apply', 'ماذا يحدث بعد تقديم الطلب؟')}
+          </h2>
+          <MembershipJourney className="mt-8" />
         </div>
       </section>
     </div>

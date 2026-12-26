@@ -11,6 +11,7 @@ import {
 import { trackEvent } from '../lib/analytics';
 import { api } from '../lib/api';
 import { useLanguage } from '../lib/language';
+import { PrivacyConsent, consentRecord } from './PrivacyConsent';
 
 export const inputClass =
   'w-full rounded-xl border border-[#dfd7c5] bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-neutral-400 outline-none focus:border-gold';
@@ -49,7 +50,7 @@ export function HubApplyForm({
   category?: string;
   onCategoryChange?: (value: string) => void;
 }) {
-  const { isArabic, t, lh } = useLanguage();
+  const { isArabic, t } = useLanguage();
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const copy = hubForms[hubId];
   const consultation = hubId === 'consultation-hub';
@@ -79,6 +80,7 @@ export function HubApplyForm({
             ]
           : []),
         `Website language: ${isArabic ? 'Arabic' : 'English'}`,
+        consentRecord(),
       ].join('\n'),
     });
     if (result.ok) {
@@ -163,13 +165,7 @@ export function HubApplyForm({
                 </label>
               </div>
 
-              <p className="text-xs leading-relaxed text-neutral-600">
-                {t('We only use these details to answer your request. See the ', 'نستخدم هذه البيانات للرد على طلبك فقط. اطلع على ')}
-                <a href={lh('/privacy-policy/')} target="_blank" rel="noopener" className="font-bold text-gold-ink underline underline-offset-4">
-                  {t('Privacy Policy', 'سياسة الخصوصية')}
-                </a>
-                .
-              </p>
+              <PrivacyConsent />
 
               <div className="flex flex-wrap items-center gap-4">
                 <button

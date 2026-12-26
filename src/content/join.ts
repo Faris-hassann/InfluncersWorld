@@ -30,6 +30,9 @@ export type JoinRole = {
   analyticsForm: string;
   titleEn: string;
   titleAr: string;
+  /** Short name used as an answer on the home page. */
+  nameEn: string;
+  nameAr: string;
   /** Page headline; without one the page uses the title. */
   headlineEn?: string;
   headlineAr?: string;
@@ -79,6 +82,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_influencer_page',
     titleEn: 'Join as an Influencer',
     titleAr: 'انضم كمؤثر',
+    nameEn: 'Influencer or content creator',
+    nameAr: 'مؤثر أو صانع محتوى',
     shortEn: 'For content creators at every level',
     shortAr: 'لصناع المحتوى والمؤثرين بمختلف مستوياتهم',
     introEn:
@@ -111,6 +116,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_research_contributor',
     titleEn: 'Join as a Research Contributor',
     titleAr: 'انضم كمساهم بحثي',
+    nameEn: 'Research contributor',
+    nameAr: 'مساهم بحثي',
     headlineEn: 'Your Knowledge Can Shape the Future of Digital Influence.',
     headlineAr: 'معرفتك قادرة على تشكيل مستقبل صناعة التأثير الرقمي',
     shortEn: 'For researchers, academics & analysts',
@@ -180,6 +187,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_brand_institution',
     titleEn: 'Join as a Brand or Institution',
     titleAr: 'انضم كعلامة تجارية أو مؤسسة',
+    nameEn: 'Brand or institution',
+    nameAr: 'علامة تجارية أو مؤسسة',
     headlineEn: 'Become a Strategic Partner in the Influencer Economy.',
     headlineAr: 'كن شريكًا استراتيجيًا في اقتصاد صناعة التأثير',
     shortEn: 'For companies, agencies & organizations',
@@ -251,6 +260,8 @@ export const joinRoles: readonly JoinRole[] = [
     analyticsForm: 'join_as_instructor_consultant',
     titleEn: 'Join as an Instructor or Consultant',
     titleAr: 'انضم كمدرب أو استشاري',
+    nameEn: 'Instructor or consultant',
+    nameAr: 'مدرب أو استشاري',
     headlineEn: 'Share Your Expertise. Empower the Next Generation of Influencers.',
     headlineAr: 'شارك معرفتك وخبرتك.. لتمكين الجيل الجديد من المؤثرين',
     shortEn: 'For trainers, mentors & experts',
@@ -310,3 +321,38 @@ export const joinRoles: readonly JoinRole[] = [
     needsCollaborationAgreement: false,
   },
 ];
+
+/** The two membership questions on the home page. The answers travel to the application page. */
+export const membershipGoals: readonly Option[] = [
+  { en: 'Training and new skills', ar: 'التدريب واكتساب مهارات جديدة' },
+  { en: 'Professional visibility', ar: 'الظهور المهني' },
+  { en: 'Partnerships and opportunities', ar: 'الشراكات والفرص' },
+  { en: 'Community and knowledge exchange', ar: 'المجتمع وتبادل المعرفة' },
+];
+
+export const influencerStages: readonly Option[] = [
+  { en: 'Just starting', ar: 'في بداية الطريق' },
+  { en: 'Publishing regularly', ar: 'أنشر بانتظام' },
+  { en: 'Working with brands', ar: 'أتعاون مع علامات تجارية' },
+];
+
+export type MembershipDraft = { roleId: JoinRoleId; goal: string; stage: string };
+const DRAFT_KEY = 'influencer-planet-membership-draft';
+
+/** Kept in this browser tab only, and holds no personal details. */
+export function saveMembershipDraft(draft: MembershipDraft) {
+  try {
+    window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    // Storage is unavailable; the application page still works without the answers.
+  }
+}
+
+export function readMembershipDraft(roleId: JoinRoleId): MembershipDraft | null {
+  try {
+    const draft = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) ?? 'null') as MembershipDraft | null;
+    return draft?.roleId === roleId ? draft : null;
+  } catch {
+    return null;
+  }
+}

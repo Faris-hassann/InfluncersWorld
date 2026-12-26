@@ -1,4 +1,5 @@
 import type { Faq } from './faqs';
+import { applicationPrivacy } from './privacy';
 
 /**
  * Influencer membership copy for /influencers/. Every rule here restates the
@@ -101,30 +102,55 @@ export const membershipCosts: readonly (Card & { tagEn: string; tagAr: string })
   },
 ];
 
+/** Shown on /influencers/ and under every application form. */
 export const steps: readonly Card[] = [
   {
-    titleEn: 'Apply',
-    titleAr: 'قدّم طلبك',
-    textEn: 'Send your name, phone number and email. It takes about a minute.',
-    textAr: 'أرسل اسمك ورقم هاتفك وبريدك الإلكتروني في نحو دقيقة واحدة.',
+    titleEn: 'Confirmation',
+    titleAr: 'تأكيد الاستلام',
+    textEn:
+      'As soon as you send the form, the page confirms that we received your application.',
+    textAr:
+      'بمجرد إرسال النموذج، تظهر لك على الصفحة رسالة تؤكد استلام طلبك.',
   },
   {
-    titleEn: 'Share your profile',
-    titleAr: 'شاركنا ملفك',
-    textEn: 'Our team contacts you by email within 3–5 business days and asks for your account links and content field.',
-    textAr: 'يتواصل معك فريقنا عبر البريد الإلكتروني خلال ٣ إلى ٥ أيام عمل ويطلب روابط حساباتك ومجال محتواك.',
+    titleEn: 'First reply within 3–5 business days',
+    titleAr: 'رد أولي خلال ٣ إلى ٥ أيام عمل',
+    textEn:
+      'Our team contacts you by email. We ask for anything still needed, such as your account links, content field or a short introduction video.',
+    textAr:
+      'يتواصل معك فريقنا عبر البريد الإلكتروني ويطلب ما ينقص طلبك، مثل روابط حساباتك أو مجال محتواك أو فيديو تعريفي قصير.',
   },
   {
-    titleEn: 'Verification and approval',
-    titleAr: 'التحقق والموافقة',
-    textEn: 'We review your accounts and information before approving membership. Applying does not guarantee approval.',
-    textAr: 'نراجع حساباتك وبياناتك قبل الموافقة على العضوية، ولا يعني تقديم الطلب قبوله تلقائياً.',
+    titleEn: 'Review',
+    titleAr: 'المراجعة',
+    textEn:
+      'We check your accounts and information, and that your work fits the Code of Conduct. Follower numbers do not decide the result.',
+    textAr:
+      'نراجع حساباتك وبياناتك ومدى توافق عملك مع ميثاق الشرف، ولا يحدد عدد المتابعين نتيجة الطلب.',
   },
   {
-    titleEn: 'Learn and grow',
-    titleAr: 'تعلّم وتطور',
-    textEn: 'Start with the hub that fits your stage, then move on to training, consultation and opportunities.',
-    textAr: 'ابدأ بالمركز المناسب لمرحلتك، ثم انتقل إلى التدريب والاستشارات والفرص.',
+    titleEn: 'Decision by email',
+    titleAr: 'القرار عبر البريد الإلكتروني',
+    textEn:
+      'We tell you whether you were approved or not. Applying does not guarantee approval, and you can apply again if your situation changes.',
+    textAr:
+      'نخطرك بقبول طلبك أو عدم قبوله. ولا يضمن تقديم الطلب القبول، ويمكنك التقديم مرة أخرى إذا تغيرت ظروفك.',
+  },
+  {
+    titleEn: 'Activation',
+    titleAr: 'تفعيل العضوية',
+    textEn:
+      'Your membership starts when we send your approval email. It tells you which hub suits your stage and how to begin.',
+    textAr:
+      'تبدأ عضويتك عند إرسال رسالة الموافقة، وتوضح لك المركز المناسب لمرحلتك وكيفية البدء.',
+  },
+  {
+    titleEn: 'Fees',
+    titleAr: 'الرسوم',
+    textEn:
+      'Applying costs nothing, and influencer membership is free for the first year. Training, consultation and brand services may have fees, which we tell you before you commit.',
+    textAr:
+      'التقديم مجاني، وعضوية المؤثرين مجانية خلال السنة الأولى. وقد تترتب رسوم على التدريب والاستشارات وخدمات العلامات التجارية، ونوضحها لك قبل أي التزام.',
   },
 ];
 
@@ -158,5 +184,17 @@ export const membershipFaqs: readonly Faq[] = [
     qAr: 'ماذا يحدث إذا خالف العضو ميثاق الشرف؟',
     aEn: 'Repeated violations, false information or manipulated performance figures can lead to suspension or termination of membership.',
     aAr: 'قد تؤدي المخالفات المتكررة أو تقديم معلومات مضللة أو التلاعب بمؤشرات الأداء إلى تعليق العضوية أو إنهائها.',
+  },
+  {
+    qEn: 'What happens after I apply for membership?',
+    qAr: 'ماذا يحدث بعد تقديم طلب العضوية؟',
+    aEn: 'The page confirms that we received your application, and our team replies by email within 3–5 business days. We then review your accounts and information and email you the decision. Your membership starts with the approval email.',
+    aAr: 'تؤكد لك الصفحة استلام طلبك، ثم يرد عليك فريقنا عبر البريد الإلكتروني خلال ٣ إلى ٥ أيام عمل. بعد ذلك نراجع حساباتك وبياناتك ونرسل إليك القرار، وتبدأ عضويتك مع رسالة الموافقة.',
+  },
+  {
+    qEn: 'Who can see my application, and how long is it kept?',
+    qAr: 'من يمكنه الاطلاع على طلبي؟ وما مدة الاحتفاظ به؟',
+    aEn: `${applicationPrivacy.access.en} ${applicationPrivacy.rejected.en} ${applicationPrivacy.members.en}`,
+    aAr: `${applicationPrivacy.access.ar} ${applicationPrivacy.rejected.ar} ${applicationPrivacy.members.ar}`,
   },
 ];
