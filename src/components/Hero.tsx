@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, Award, BookOpen, GraduationCap, MessagesSquare, PenLine, Sparkles, Star, TrendingUp, Users, Wifi } from 'lucide-react';
 import { useLanguage } from '../lib/language';
+import { LogoMark } from './BrandMark';
 
 const hubStrip = [
   { icon: GraduationCap, en: 'Educational Hub', ar: 'المركز التعليمي', noteEn: 'Training & talent', noteAr: 'تدريب وتنمية مواهب', href: '/educational-hub/' },
@@ -162,7 +163,7 @@ export function Hero({
                   className="h-6 w-6 rounded-full object-cover ring-2 ring-charcoal"
                 />
                 <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-charcoal">
-                  <img src="/assets/brand/logo-mark.webp" alt="" width="320" height="301" className="h-auto w-[18px]" />
+                  <LogoMark className="h-auto w-[18px]" />
                 </span>
               </span>
               <span className="font-medium">

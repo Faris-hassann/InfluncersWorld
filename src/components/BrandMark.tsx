@@ -1,5 +1,16 @@
 import { useLanguage } from '../lib/language';
 
+/** The logo artwork for each language, cropped to its edges. */
+const logoMarks = {
+  en: { src: '/assets/brand/logo-mark.webp', width: 320, height: 301 },
+  ar: { src: '/assets/brand/logo-mark-ar.webp', width: 320, height: 280 },
+} as const;
+
+export function LogoMark({ alt = '', className }: { alt?: string; className?: string }) {
+  const { isArabic } = useLanguage();
+  return <img {...logoMarks[isArabic ? 'ar' : 'en']} alt={alt} className={className} />;
+}
+
 /**
  * Renders the official Influencer Planet logo on a pure-white rounded badge.
  * The badge is a rounded rectangle because a circle clips the logo's corners.
@@ -24,11 +35,8 @@ export function BrandLogoBadge({
     <span
       className={`inline-flex items-center rounded-2xl bg-white ${dims} shadow-sm ring-1 ring-black/5`}
     >
-      <img
-        src="/assets/brand/logo-mark.webp"
+      <LogoMark
         alt={t('Influencer Planet', 'كوكب المؤثرين')}
-        width="320"
-        height="301"
         className={`${imgDims} w-auto shrink-0 object-contain`}
       />
       {!logoOnly && (
