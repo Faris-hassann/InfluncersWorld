@@ -95,8 +95,8 @@ export function HubPage({
   const form = hubForms[hubId];
   const [category, setCategory] = useState('');
   const services = platformServices.filter((service) => service.hubId === hubId);
-  // The Educational Hub opens with its application; the other hubs end with theirs.
-  const applyFirst = hubId === 'educational-hub';
+  // The Educational Hub shows its application right after the brief; the other hubs end with theirs.
+  const applyAfterBrief = hubId === 'educational-hub';
   const applyForm = <HubApplyForm hubId={hubId} category={category} onCategoryChange={setCategory} />;
 
   return (
@@ -117,8 +117,6 @@ export function HubPage({
       </PageHero>
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
-        {applyFirst && applyForm}
-
         <section className="grid items-center gap-8 lg:grid-cols-12">
           <img
             src={hub.image}
@@ -141,6 +139,7 @@ export function HubPage({
           </div>
         </section>
 
+        {applyAfterBrief && applyForm}
         {hubId === 'educational-hub' && <EducationSections onNavigate={onNavigate} />}
         {hubId === 'consultation-hub' && (
           <ConsultationSections
@@ -153,7 +152,7 @@ export function HubPage({
         {hubId === 'knowledge-hub' && <KnowledgeSections editions={editions} onRead={onRead} onNavigate={onNavigate} />}
         {hubId === 'stardom-hub' && <StardomSections onNavigate={onNavigate} />}
 
-        {!applyFirst && applyForm}
+        {!applyAfterBrief && applyForm}
 
         <section>
           <h2 className="mb-6 font-display text-2xl font-semibold text-charcoal sm:text-3xl">
