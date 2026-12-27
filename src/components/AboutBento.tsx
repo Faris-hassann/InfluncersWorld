@@ -98,7 +98,7 @@ export function AboutBento({
             <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
               {t(
                 'A Specialized Media Communication and Knowledge Platform for the Digital Influence Industry.',
-                'اول منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين (Influencer Media)، وصناعة التاثير الرقمي.'
+                'منصة إعلامية ومعرفية متخصصة في إعلام المؤثرين وصناعة التأثير الرقمي.'
               )}
             </h2>
           </div>
@@ -214,7 +214,7 @@ export function AboutBento({
                   {t('Jan 2023', 'يناير ٢٠٢٣')}
                 </p>
                 <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">
-                  {t('Influencer Media', 'إعلام المؤثرين')}
+                  {t('Digital Influence', 'إعلام المؤثرين')}
                 </p>
               </div>
               <div className="rounded-2xl border border-[#eae4d7] bg-white p-3">

@@ -32,11 +32,11 @@ const aboutPhones = [
   {
     href: '/why-influencer-planet/',
     image: '/assets/about/aboutusMobile2.webp',
-    altEn: 'Digital creator studio and influencer media ecosystem',
+    altEn: 'Digital creator studio and digital influence ecosystem',
     altAr: 'استوديو صناعة المحتوى وإعلام المؤثرين',
     badgeEn: 'Since Jan 2023',
     badgeAr: 'منذ يناير ٢٠٢٣',
-    titleEn: 'Influencer Media Platform',
+    titleEn: 'Digital Influence Platform',
     titleAr: 'منصة إعلام المؤثرين',
     subtitleEn: 'Knowledge · Research · Ethics',
     subtitleAr: 'معرفة · بحث · أخلاقيات',
@@ -134,7 +134,7 @@ export function AboutPage({
                 {t('Jan 2023', 'يناير ٢٠٢٣')}
               </p>
               <p className="mt-1 text-xs text-neutral-300">
-                {t('Specialized Influencer Media', 'إعلام المؤثرين المتخصص')}
+                {t('Specialized Media Platform', 'إعلام المؤثرين المتخصص')}
               </p>
             </div>
 
