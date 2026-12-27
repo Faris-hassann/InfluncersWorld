@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 import { ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
 import { programPath, research } from '../content/programs';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
+import { dateLabel, homeOrder, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
@@ -62,7 +62,7 @@ export function ResearchPage({
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const { isArabic, t, lh } = useLanguage();
-  const featuredArticles = editions.articles.slice(0, 6);
+  const featuredArticles = homeOrder(editions.articles).slice(0, 6);
 
   return (
     <div className="bg-white">

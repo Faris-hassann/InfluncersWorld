@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, type ReadingItem } from '../lib/editions';
+import { dateLabel, homeOrder, type ReadingItem } from '../lib/editions';
 import { FitImage } from '../lib/images';
 import { useLanguage } from '../lib/language';
 import { ReadCard } from './ReadCard';
@@ -91,7 +91,13 @@ export function Archive({
   );
   const events = splitEvents && type === 'events';
   const upcoming = events ? matches.filter(({ item }) => isUpcoming(item)).reverse() : [];
-  const list = events ? matches.filter(({ item }) => !isUpcoming(item)) : matches;
+  // The full article list follows the home page; every other view stays newest first.
+  const allArticles = type === 'articles' && topic === 'all' && selectedYear === 'all' && !q;
+  const list = events
+    ? matches.filter(({ item }) => !isUpcoming(item))
+    : allArticles
+      ? homeOrder(matches.map(({ item }) => item)).map((item) => ({ item, type }))
+      : matches;
   const pages = Math.max(1, Math.ceil(list.length / pageSize));
   const current = Math.min(page, pages);
   const reset = (action: () => void) => {

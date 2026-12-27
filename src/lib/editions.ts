@@ -142,6 +142,17 @@ const kindNamesAr: Record<string, string> = {
   Report: 'تقرير',
   Recognition: 'جائزة',
 };
+
+/** The latest article of each CMS category, in the order the home page shows them. */
+export const latestPerCategory = (articles: readonly ReadingItem[]) =>
+  articles.filter((article, index) => articles.findIndex((other) => other.category === article.category) === index);
+
+/** Home page order for full lists: the latest of each category first, then the rest. Expects newest first. */
+export function homeOrder(articles: readonly ReadingItem[]): ReadingItem[] {
+  const lead = latestPerCategory(articles);
+  return [...lead, ...articles.filter((article) => !lead.includes(article))];
+}
+
 export const kindLabel = (kind: string, isArabic: boolean) => (isArabic ? kindNamesAr[kind] ?? kind : kind);
 
 export function textParagraphs(description: string): string[] {

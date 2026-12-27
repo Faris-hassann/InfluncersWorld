@@ -11,7 +11,7 @@ import {
   Radio,
 } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, kindLabel, type Editions, type ReadingItem } from '../lib/editions';
+import { dateLabel, kindLabel, latestPerCategory, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
@@ -29,10 +29,7 @@ export function EditorialSections({
 }) {
   const { isArabic, t, lh } = useLanguage();
 
-  // Articles arrive newest first, so the first one seen in each CMS category is its latest.
-  const visibleArticles = editions.articles
-    .filter((art, idx, all) => all.findIndex((other) => other.category === art.category) === idx)
-    .slice(0, 4);
+  const visibleArticles = latestPerCategory(editions.articles).slice(0, 4);
   const leadNews = editions.news[0];
   const moreNews = editions.news.slice(1, 5);
 

@@ -10,7 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
-import { dateLabel, kindLabel, type Editions, type ReadingItem } from '../lib/editions';
+import { dateLabel, homeOrder, kindLabel, type Editions, type ReadingItem } from '../lib/editions';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS } from '../lib/topics';
 import { FitImage } from './lib_proxy';
@@ -122,7 +122,8 @@ export function CollectionPage({
           htmlToPlainText(item.description).toLowerCase().includes(q)
       );
     }
-    return base;
+    // The full article list follows the home page; filtered lists stay newest first.
+    return kind === 'articles' && base === rawItems ? homeOrder(base) : base;
   }, [kind, query, rawItems, selectedCategory]);
 
   return (
