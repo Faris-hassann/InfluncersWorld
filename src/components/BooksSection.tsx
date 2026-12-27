@@ -36,7 +36,7 @@ export function BooksSection({ onRead, onNavigate }: { onRead: (item: ReadingIte
           <p className="max-w-[420px] text-sm leading-relaxed text-neutral-300 sm:text-base">
             {t(
               'Showcased at the Cairo International Book Fair in Arabic, English, and Braille. Here are the four latest titles; click a cover to read its full overview.',
-              'عُرضت في معرض القاهرة الدولي للكتاب بالعربية والإنجليزية وبطريقة برايل. إليك أحدث أربعة إصدارات، انقر على أي غلاف لقراءة الملخص الكامل.'
+              'عُرضت في معرض القاهرة الدولي للكتاب بالعربية والإنجليزية وبطريقة برايل. إليك أحدث أربعة كتب، انقر على أي غلاف لقراءة الملخص الكامل.'
             )}
           </p>
         </div>

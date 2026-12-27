@@ -90,20 +90,14 @@ export function Hero({
         {/* Floating Tilted Glassmorphic Cards */}
         <div className="pointer-events-none mx-auto max-w-[1380px] relative px-4 sm:px-8">
           <div className="hidden xl:block absolute -left-2 top-6 -rotate-6 animate-hero-float rounded-2xl border border-gold-light/25 bg-charcoal/80 p-4 text-white shadow-2xl backdrop-blur-md w-56">
-            {isArabic && (
-              <div className="mb-2 flex items-center justify-between text-[11px] font-semibold text-gold-light">
-                <span>الكتب</span>
-                <BookOpen size={14} />
-              </div>
-            )}
             <div className="flex items-start justify-between gap-2">
               <p className="font-display text-3xl font-bold tracking-tight">
-                {t('8 Books', '٨ إصدارات')}
+                {t('8 Books', '٨ كتب')}
               </p>
-              {!isArabic && <BookOpen size={14} className="mt-1 shrink-0 text-gold-light" />}
+              <BookOpen size={14} className="mt-1 shrink-0 text-gold-light" />
             </div>
             <p className="mt-1 text-xs text-neutral-300">
-              {t('Arabic, English & Braille editions', 'إصدارات بالعربية والإنجليزية وبرايل')}
+              {t('In Arabic, English & Braille', 'بالعربية والإنجليزية وبرايل')}
             </p>
           </div>
 
