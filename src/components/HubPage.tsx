@@ -21,6 +21,7 @@ import type { Editions, ReadingItem } from '../lib/editions';
 import { useHubData } from '../lib/hub-data';
 import { DirectImage } from '../lib/images';
 import { useLanguage } from '../lib/language';
+import { LatestArticles } from './EditorialSections';
 import { HubApplyForm } from './HubApplyForm';
 import { ConsultationSections, StardomSections } from './HubSections';
 import { CardSection, EducationSections } from './Programs';
@@ -54,11 +55,13 @@ const linkIcons: Record<string, LucideIcon> = {
 
 export function HubPage({
   hubId,
+  hash,
   editions,
   onRead,
   onNavigate,
 }: {
   hubId: HubId;
+  hash: string;
   editions: Editions;
   onRead: (item: ReadingItem) => void;
   onNavigate: Navigate;
@@ -128,10 +131,14 @@ export function HubPage({
         {hubId === 'consultation-hub' && (
           <ConsultationSections hub={hub} onNavigate={onNavigate} />
         )}
-        {hubId === 'knowledge-hub' && <KnowledgeSections hub={hub} editions={editions} onRead={onRead} onNavigate={onNavigate} />}
+        {hubId === 'knowledge-hub' && <KnowledgeSections hub={hub} showArchive={hash === '#archive'} editions={editions} onRead={onRead} onNavigate={onNavigate} />}
         {hubId === 'stardom-hub' && <StardomSections hub={hub} onNavigate={onNavigate} />}
 
         {hubId === 'community-hub' && <CardSection kind="events" title={text('cardsTitle')} onNavigate={onNavigate} />}
+
+        {hubId !== 'knowledge-hub' && (
+          <LatestArticles inHub editions={editions} onRead={onRead} onNavigate={onNavigate} />
+        )}
 
         {!applyAfterBrief && applyForm}
 

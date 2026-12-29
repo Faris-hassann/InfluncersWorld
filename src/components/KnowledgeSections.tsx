@@ -8,6 +8,7 @@ import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS, resolveArticleTopic } from '../lib/topics';
 import { Archive, type ArchiveEntry, type ArchiveType } from './Archive';
 import { BriefingPreview } from './Briefing';
+import { LatestArticles } from './EditorialSections';
 import { PillLink, type Navigate } from './PageParts';
 import { CardSection } from './Programs';
 import { FounderNote, NewsletterForm } from './Shared';
@@ -22,7 +23,7 @@ const formats: readonly Format[] = [
   { id: 'podcasts', icon: Mic2, en: 'Podcasts', ar: 'البودكاست', textKey: 'formatPodcasts' },
 ];
 
-export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: Hub; editions: Editions; onRead: (item: ReadingItem) => void; onNavigate: Navigate }) {
+export function KnowledgeSections({ hub, showArchive, editions, onRead, onNavigate }: { hub: Hub; showArchive: boolean; editions: Editions; onRead: (item: ReadingItem) => void; onNavigate: Navigate }) {
   const { isArabic, t, lh } = useLanguage();
   const text = (key: string) => t(hub.texts[key].en, hub.texts[key].ar);
   const { programs } = useHubData();
@@ -56,7 +57,7 @@ export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: 
   const show = (nextType: string, nextTopic: string) => {
     setType(nextType);
     setTopic(nextTopic);
-    document.getElementById('archive')?.scrollIntoView();
+    onNavigate('/knowledge-hub/#archive');
   };
   const studies = publications.filter((item) => item.type === 'study');
   const h2 = 'font-display text-2xl font-semibold text-charcoal sm:text-3xl';
@@ -102,21 +103,30 @@ export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: 
 
       <CardSection kind="reports" title={text('reportsTitle')} onNavigate={onNavigate} />
 
-      <section id="archive" aria-labelledby="archive-heading" className="scroll-mt-28">
-        <h2 id="archive-heading" className={`${h2} mb-6`}>{text('archiveTitle')}</h2>
-        <Archive
-          entries={entries}
-          types={formats}
-          type={type}
-          onType={setType}
-          topics={ARTICLE_TOPICS.map((entry) => ({ id: entry.id, en: entry.nameEn, ar: entry.nameAr }))}
-          topic={topic}
-          onTopic={setTopic}
-          author={t('Dr. Germien Amer', 'د. جرمين عامر')}
-          loading={editions.loading}
-          onRead={onRead}
-        />
-      </section>
+      {showArchive ? (
+        <section id="archive" aria-labelledby="archive-heading" className="scroll-mt-28">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="archive-heading" className={h2}>{t('Browse resources', 'تصفح الموارد')}</h2>
+            <PillLink href="/knowledge-hub/#articles" onNavigate={onNavigate}>
+              {t('Latest articles & research', 'أحدث المقالات والأبحاث')}
+            </PillLink>
+          </div>
+          <Archive
+            entries={entries}
+            types={formats}
+            type={type}
+            onType={setType}
+            topics={ARTICLE_TOPICS.map((entry) => ({ id: entry.id, en: entry.nameEn, ar: entry.nameAr }))}
+            topic={topic}
+            onTopic={setTopic}
+            author={t('Dr. Germien Amer', 'د. جرمين عامر')}
+            loading={editions.loading}
+            onRead={onRead}
+          />
+        </section>
+      ) : (
+        <LatestArticles inHub editions={editions} onRead={onRead} onNavigate={onNavigate} />
+      )}
 
       <section aria-labelledby="glossary-heading">
         <h2 id="glossary-heading" className={h2}>{text('glossaryTitle')}</h2>

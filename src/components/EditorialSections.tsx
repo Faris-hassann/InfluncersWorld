@@ -18,112 +18,121 @@ import { ReadCard } from './ReadCard';
 import { faqs } from '../content/faqs';
 import { FaqList } from './PageParts';
 
-export function EditorialSections({
-  editions,
-  onRead,
-  onNavigate,
-}: {
+type EditorialProps = {
   editions: Editions;
   onRead: (item: ReadingItem) => void;
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
-}) {
-  const { isArabic, t, lh } = useLanguage();
+};
 
+export function LatestArticles({ editions, onRead, onNavigate, inHub = false }: EditorialProps & { inHub?: boolean }) {
+  const { isArabic, t, lh } = useLanguage();
   const visibleArticles = latestPerCategory(editions.articles).slice(0, 4);
+
+  return (
+    <section
+      id="articles"
+      className={inHub
+        ? 'scroll-mt-28 rounded-3xl bg-[#faf9f6] py-10 sm:py-14'
+        : 'bg-[#faf9f6] py-20 sm:py-28 border-t border-[#eae4d7]'}
+    >
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-[660px]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
+              <FileText size={13} />
+              {t('Knowledge Hub · Latest Articles & Research', 'مركز المعرفة · أحدث المقالات والأبحاث')}
+            </p>
+            <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
+              {t(
+                'Specialized Columns on Influence & Digital Culture.',
+                'مقالات متخصصة في صناعة التأثير والثقافة الرقمية.'
+              )}
+            </h2>
+          </div>
+        </div>
+
+        {visibleArticles.length > 0 ? (
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {visibleArticles.map((art, idx) => (
+              <ReadCard
+                key={art.id ?? idx}
+                item={art}
+                onRead={onRead}
+                className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
+                  <FitImage
+                    src={art.image}
+                    alt={isArabic && art.titleAr ? art.titleAr : art.title}
+                    fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
+                  />
+                  {art.category && (
+                    <span className="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-charcoal/85 px-3 py-1 text-[11px] font-bold leading-snug text-gold-light backdrop-blur-sm">
+                      {isArabic ? art.categoryAr || art.category : art.category}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <p className="text-xs font-semibold text-neutral-500">
+                      {dateLabel(art.date, isArabic) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
+                    </p>
+                    <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">
+                      {isArabic && art.titleAr ? art.titleAr : art.title}
+                    </h3>
+                    {!isArabic && art.titleAr && (
+                      <p lang="ar" dir="rtl" className="mt-1 text-xs font-medium text-gold-ink line-clamp-1">
+                        {art.titleAr}
+                      </p>
+                    )}
+                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 line-clamp-3">
+                      {htmlToPlainText(
+                        isArabic && art.descriptionAr ? art.descriptionAr : art.description
+                      )}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-gold-ink">
+                    {t('Read article', 'اقرأ المقال')}
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </ReadCard>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-10 rounded-3xl border border-[#eae4d7] bg-white p-8 text-center text-sm text-neutral-500">
+            {editions.loading
+              ? t('Loading articles from Influencer Planet…', 'جارٍ تحميل المقالات من كوكب المؤثرين…')
+              : t('No articles to show right now.', 'لا توجد مقالات لعرضها حالياً.')}
+          </p>
+        )}
+
+        <div className="mt-10 text-center">
+          <a
+            href={lh('/articles/')}
+            onClick={(e) => onNavigate('/articles/', e)}
+            className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
+          >
+            {t(
+              `View all articles (${editions.articles.length})`,
+              `عرض جميع المقالات (${editions.articles.length})`
+            )}
+            <ArrowRight size={14} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EditorialSections({ editions, onRead, onNavigate }: EditorialProps) {
+  const { isArabic, t, lh } = useLanguage();
   const leadNews = editions.news[0];
   const moreNews = editions.news.slice(1, 5);
 
   return (
     <>
-      {/* ARTICLES SECTION */}
-      <section id="articles" className="bg-[#faf9f6] py-20 sm:py-28 border-t border-[#eae4d7]">
-        <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div className="max-w-[660px]">
-              <p className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-white px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-gold-ink">
-                <FileText size={13} />
-                {t('Knowledge Hub · Latest Articles & Research', 'مركز المعرفة · أحدث المقالات والأبحاث')}
-              </p>
-              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.035em] text-charcoal sm:text-5xl">
-                {t(
-                  'Specialized Columns on Influence & Digital Culture.',
-                  'مقالات متخصصة في صناعة التأثير والثقافة الرقمية.'
-                )}
-              </h2>
-            </div>
-          </div>
-
-          {visibleArticles.length > 0 ? (
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {visibleArticles.map((art, idx) => (
-                <ReadCard
-                  key={art.id ?? idx}
-                  item={art}
-                  onRead={onRead}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-white text-start shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/50"
-                >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-charcoal">
-                    <FitImage
-                      src={art.image}
-                      alt={isArabic && art.titleAr ? art.titleAr : art.title}
-                      fallbackSrc="/assets/founder/germien-amer-book-signing.webp"
-                    />
-                    {art.category && (
-                      <span className="absolute top-3 start-3 max-w-[calc(100%-1.5rem)] rounded-2xl bg-charcoal/85 px-3 py-1 text-[11px] font-bold leading-snug text-gold-light backdrop-blur-sm">
-                        {isArabic ? art.categoryAr || art.category : art.category}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <p className="text-xs font-semibold text-neutral-500">
-                        {dateLabel(art.date, isArabic) || t('Article', 'مقال')} · {t(art.authorEn || 'Dr. Germien Amer', art.authorAr || 'د. جرمين عامر')}
-                      </p>
-                      <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors line-clamp-2">
-                        {isArabic && art.titleAr ? art.titleAr : art.title}
-                      </h3>
-                      {!isArabic && art.titleAr && (
-                        <p lang="ar" dir="rtl" className="mt-1 text-xs font-medium text-gold-ink line-clamp-1">
-                          {art.titleAr}
-                        </p>
-                      )}
-                      <p className="mt-2.5 text-sm leading-relaxed text-neutral-600 line-clamp-3">
-                        {htmlToPlainText(
-                          isArabic && art.descriptionAr ? art.descriptionAr : art.description
-                        )}
-                      </p>
-                    </div>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-gold-ink">
-                      {t('Read article', 'اقرأ المقال')}
-                      <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </ReadCard>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-10 rounded-3xl border border-[#eae4d7] bg-white p-8 text-center text-sm text-neutral-500">
-              {editions.loading
-                ? t('Loading articles from Influencer Planet…', 'جارٍ تحميل المقالات من كوكب المؤثرين…')
-                : t('No articles to show right now.', 'لا توجد مقالات لعرضها حالياً.')}
-            </p>
-          )}
-
-          <div className="mt-10 text-center">
-            <a
-              href={lh('/articles/')}
-              onClick={(e) => onNavigate('/articles/', e)}
-              className="btn-hover inline-flex items-center gap-2 rounded-full border border-[#d7cebb] bg-white px-6 py-3 text-xs font-bold text-charcoal hover:bg-charcoal hover:text-white"
-            >
-              {t(
-                `View all articles (${editions.articles.length})`,
-                `عرض جميع المقالات (${editions.articles.length})`
-              )}
-              <ArrowRight size={14} />
-            </a>
-          </div>
-        </div>
-      </section>
+      <LatestArticles editions={editions} onRead={onRead} onNavigate={onNavigate} />
 
       {/* NEWS SECTION */}
       <section id="news" className="bg-white py-20 sm:py-28 border-t border-[#eae4d7]">

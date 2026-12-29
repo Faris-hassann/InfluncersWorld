@@ -197,7 +197,7 @@ function AppShell({
         ) : joinRole ? (
           <JoinPage key={joinRole.id} roleId={joinRole.id} onNavigate={handleNavigate} />
         ) : hubId ? (
-          <HubPage key={hubId} hubId={hubId} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
+          <HubPage key={hubId} hubId={hubId} hash={hash} editions={editions} onRead={openItem} onNavigate={handleNavigate} />
         ) : program ? (
           <ProgramPage key={program.slug} item={program} editions={editions} onNavigate={handleNavigate} />
         ) : normalizedPath === '/knowledge-hub/industry-briefing' ? (
