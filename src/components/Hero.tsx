@@ -4,8 +4,8 @@ import { useLanguage } from '../lib/language';
 import { LogoMark } from './BrandMark';
 
 const hubStrip = [
-  { icon: GraduationCap, en: 'Educational Hub', ar: 'المركز التعليمي', noteEn: 'Training & talent', noteAr: 'تدريب وتنمية مواهب', href: '/educational-hub/' },
-  { icon: BookOpen, en: 'Knowledge Hub', ar: 'مركز المعرفة', noteEn: 'Influencer industry news, trends and events', noteAr: 'مقالات وأبحاث وكتب', href: '/knowledge-hub/' },
+  { icon: GraduationCap, en: 'Educational Hub', ar: 'المركز التعليمي', noteEn: 'Training and Research for Talents', noteAr: 'التدريب والبحث عن المواهب', href: '/educational-hub/' },
+  { icon: BookOpen, en: 'Knowledge Hub', ar: 'مركز المعرفة', noteEn: 'Influencer industry news, trends and events', noteAr: 'أخبار صناعة التأثير واتجاهاتها وفعالياتها', href: '/knowledge-hub/' },
   { icon: MessagesSquare, en: 'Consultation Hub', ar: 'مركز الاستشارات', noteEn: 'Professional guidance', noteAr: 'إرشاد مهني متخصص', href: '/consultation-hub/' },
   { icon: Star, en: 'Stardom Hub', ar: 'مركز النجومية', noteEn: 'Personal brand & visibility', noteAr: 'علامة شخصية وظهور إعلامي', href: '/stardom-hub/' },
   { icon: Users, en: 'Community Hub', ar: 'مركز المجتمع', noteEn: 'Events & networking', noteAr: 'فعاليات وتشبيك مهني', href: '/community-hub/' },

@@ -222,7 +222,7 @@ export function AboutBento({
                   {t('Aspiration', 'الهدف')}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-bold leading-tight text-charcoal">
-                  {t('Sustainable', 'مستدامة')}
+                  {t('Sustainable', 'الأثر المستدام')}
                 </p>
                 <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">
                   {t('Credible & responsible', 'أكثر وعياً ومصداقية')}
