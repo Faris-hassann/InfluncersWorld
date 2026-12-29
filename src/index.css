@@ -191,6 +191,76 @@ button:not(:disabled):active,
   flex-direction: column;
 }
 
+/* 0.3s entrances. usePageMotion marks what is still below the fold. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-reveal='wait'] {
+  opacity: 0;
+}
+
+[data-reveal='in'] {
+  animation: rise-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+details[open] > summary ~ * {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Website alert, in the colours of the dark page headers */
+.alert-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(520px, calc(100% - 28px));
+  max-height: 90dvh;
+  overflow: hidden auto;
+  border: 1px solid rgba(232, 185, 72, 0.45);
+  border-radius: 28px;
+  background: #ffffff;
+  color: #1a1a1a;
+  box-shadow: 0 28px 90px rgba(26, 26, 26, 0.45);
+}
+
+.alert-surface {
+  background:
+    radial-gradient(ellipse 80% 90% at 50% 115%, rgba(232, 185, 72, 0.4) 0%, rgba(212, 154, 42, 0.16) 48%, transparent 78%),
+    #1a1a1a;
+}
+
+.reader-dialog[open],
+.alert-dialog[open] {
+  animation: rise-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reader-dialog[open]::backdrop,
+.alert-dialog[open]::backdrop {
+  animation: fade-in 0.3s ease-out;
+}
+
+.alert-dialog,
+.alert-dialog::backdrop {
+  transition: opacity 0.3s ease-in, transform 0.3s ease-in;
+}
+
+.alert-dialog.is-closing {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.alert-dialog.is-closing::backdrop {
+  opacity: 0;
+}
+
 .modal-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(212, 154, 42, 0.55) transparent;
@@ -213,7 +283,8 @@ button:not(:disabled):active,
   background: rgba(212, 154, 42, 0.75);
 }
 
-.reader-dialog::backdrop {
+.reader-dialog::backdrop,
+.alert-dialog::backdrop {
   background: rgba(18, 16, 12, 0.76);
   backdrop-filter: blur(6px);
 }
@@ -228,7 +299,9 @@ button:not(:disabled):active,
   }
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

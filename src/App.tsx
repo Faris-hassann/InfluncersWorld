@@ -26,6 +26,7 @@ import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { ReadingDialog } from './components/ReadingDialog';
 import { ProgramPage } from './components/Programs';
 import { ResearchPage } from './components/ResearchPage';
+import { SiteAlert } from './components/SiteAlert';
 import { ServicesHubsSection } from './components/ServicesHubsSection';
 import { TermsPage } from './components/TermsPage';
 import { WhyPage } from './components/WhyPage';
@@ -250,6 +251,7 @@ function AppShell({
       <Footer onNavigate={handleNavigate} />
 
       {activeItem && <ReadingDialog item={activeItem} close={() => setActiveItem(null)} />}
+      <SiteAlert onNavigate={handleNavigate} />
     </>
   );
 }

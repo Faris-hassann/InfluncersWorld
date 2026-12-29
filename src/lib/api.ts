@@ -90,6 +90,18 @@ export interface JoinPayload extends ContactPayload {
   source?: string;
 }
 
+/** The website pop-up message; the three button fields are set together or not at all. */
+export interface SiteAlertRecord {
+  titleEn: string;
+  titleAr: string;
+  messageEn: string;
+  messageAr: string;
+  buttonEn: string | null;
+  buttonAr: string | null;
+  buttonUrl: string | null;
+  updatedOn: string;
+}
+
 export interface PaginatedResponse<T> {
   data: T[];
   pagination: {
@@ -198,7 +210,17 @@ async function subscribe(email: string, language: 'en' | 'ar'): Promise<{ ok: bo
   }
 }
 
+async function getSiteAlert(): Promise<SiteAlertRecord | null> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/site-alert/current`, { headers: { Accept: 'application/json' } });
+    return res.ok ? (await res.json()).alert : null;
+  } catch {
+    return null;
+  }
+}
+
 export const api = {
+  getSiteAlert,
   subscribe,
   getBooks: () => fetchCollection<Book>('books', { sortBy: 'publishedOn', order: 'desc' }),
   getNews: () => fetchCollection<News>('news', { sortBy: 'publishedOn', order: 'desc' }),
