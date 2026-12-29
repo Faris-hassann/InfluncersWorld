@@ -1,22 +1,13 @@
 import type { MouseEvent } from 'react';
 import { ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
-import { programPath, research } from '../content/programs';
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, homeOrder, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
+import { programPath, useHubData } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
 
-const academicStudies = [
-  ...research.map((item) => ({
-    badgeEn: `${item.badge.en} · ${item.date.en}`,
-    badgeAr: `${item.badge.ar} · ${item.date.ar}`,
-    titleEn: item.title.en,
-    titleAr: item.title.ar,
-    summaryEn: item.summary.en,
-    summaryAr: item.summary.ar,
-    href: programPath(item),
-  })),
+const otherStudies = [
   {
     badgeEn: 'Scopus-Indexed Research · 2023',
     badgeAr: 'بحث مفهرس في سكوبس · ٢٠٢٣',
@@ -62,6 +53,21 @@ export function ResearchPage({
   onNavigate: (href: string, event?: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const { isArabic, t, lh } = useLanguage();
+  const { programs } = useHubData();
+  const academicStudies = [
+    ...programs
+      .filter((item) => item.kind === 'research')
+      .map((item) => ({
+        badgeEn: `${item.badge.en} · ${item.date.en}`,
+        badgeAr: `${item.badge.ar} · ${item.date.ar}`,
+        titleEn: item.title.en,
+        titleAr: item.title.ar,
+        summaryEn: item.summary.en,
+        summaryAr: item.summary.ar,
+        href: programPath(item),
+      })),
+    ...otherStudies,
+  ];
   const featuredArticles = homeOrder(editions.articles).slice(0, 6);
 
   return (

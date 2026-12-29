@@ -2,10 +2,9 @@ import type { MouseEvent } from 'react';
 import { ArrowRight, CheckCircle2, Compass, Sparkles, Star } from 'lucide-react';
 import {
   brandTaglines,
-  planetHubs,
   platformIdentity,
-  platformServices,
 } from '../content/services';
+import { useHubData } from '../lib/hub-data';
 import { FitImage } from '../lib/images';
 import { useLanguage } from '../lib/language';
 
@@ -17,6 +16,8 @@ export function ServicesHubsSection({
   showFullServices?: boolean;
 }) {
   const { isArabic, t, lh } = useLanguage();
+  const { hubs } = useHubData();
+  const services = hubs.flatMap((hub) => hub.services).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true }));
 
   return (
     <section id="services" className="bg-[#faf9f6] py-20 sm:py-28 border-t border-[#eae4d7]">
@@ -66,9 +67,9 @@ export function ServicesHubsSection({
           </div>
         </div>
 
-        {/* 5 Hubs Visual Cards Showcase using public/assets/hubs/1..5 */}
+        {/* 5 Hubs Visual Cards Showcase (texts and images come from the dashboard) */}
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-          {planetHubs.map((hub, idx) => {
+          {hubs.map((hub, idx) => {
             // The fifth card is alone on its row on tablets, so it takes the full width there.
             const spanClass = idx < 2 ? 'lg:col-span-3' : idx === 4 ? 'md:col-span-2' : 'lg:col-span-2';
             return (
@@ -77,7 +78,7 @@ export function ServicesHubsSection({
                 className={`group flex flex-col overflow-hidden rounded-[28px] border border-[#e5decb] bg-white shadow-bento transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 ${spanClass}`}
               >
                 <div className={`relative ${idx === 3 ? 'aspect-video' : 'aspect-square'} md:aspect-[4/3] ${idx === 4 ? 'md:max-lg:aspect-[16/9]' : ''} w-full overflow-hidden bg-charcoal`}>
-                  <FitImage src={hub.image} alt={t(hub.altEn, hub.altAr)} fallbackSrc={hub.fallbackImage} />
+                  <FitImage src={hub.image} alt={t(hub.alt.en, hub.alt.ar)} fallbackSrc={hub.fallbackImage} />
                   <span className="absolute top-3.5 start-3.5 rounded-full bg-gold-metallic px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-charcoal shadow">
                     {isArabic ? hub.arabicOrder : `Hub ${hub.roman}`}
                   </span>
@@ -86,13 +87,13 @@ export function ServicesHubsSection({
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <h3 className="font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark transition-colors sm:text-xl">
-                      {t(hub.titleEn, hub.titleAr)}
+                      {t(hub.title.en, hub.title.ar)}
                     </h3>
                     <p className="mt-2 text-xs font-bold text-gold-ink">
-                      {t(hub.taglineEn, hub.taglineAr)}
+                      {t(hub.tagline.en, hub.tagline.ar)}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-                      {t(hub.descriptionEn, hub.descriptionAr)}
+                      {t(hub.description.en, hub.description.ar)}
                     </p>
                   </div>
 
@@ -134,9 +135,9 @@ export function ServicesHubsSection({
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {platformServices.map((service) => (
+              {services.map((service) => (
                 <div
-                  key={service.number}
+                  key={service.number + service.title.en}
                   className="rounded-2xl border border-[#eee7d8] bg-[#faf9f6] p-5 transition-colors hover:border-gold/50 hover:bg-white"
                 >
                   <div className="flex items-center justify-between">
@@ -146,10 +147,10 @@ export function ServicesHubsSection({
                     <Star size={14} className="text-gold" aria-hidden="true" />
                   </div>
                   <h4 className="mt-4 font-display text-base font-semibold text-charcoal">
-                    {t(service.titleEn, service.titleAr)}
+                    {t(service.title.en, service.title.ar)}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                    {t(service.descriptionEn, service.descriptionAr)}
+                    {t(service.text.en, service.text.ar)}
                   </p>
                 </div>
               ))}

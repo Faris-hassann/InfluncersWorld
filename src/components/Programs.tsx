@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ExternalLink, FileSpreadsheet, GraduationCap, Newspaper } from 'lucide-react';
-import { courses, programPath, programs, research, smallImage, type Program } from '../content/programs';
 import type { Editions } from '../lib/editions';
+import { programPath, smallImage, useHubData, type Hub, type Program } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { PageHero, PillLink, type Navigate } from './PageParts';
 
@@ -19,12 +19,12 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
       <img
         src={smallImage(image.src)}
         alt={t(image.alt.en, image.alt.ar)}
-        width={image.width}
-        height={image.height}
+        width={image.width ?? undefined}
+        height={image.height ?? undefined}
         loading="lazy"
         decoding="async"
         className="aspect-[16/10] w-full bg-charcoal object-cover"
-        style={{ objectPosition: image.focus ?? '50% 30%' }}
+        style={{ objectPosition: image.focus || '50% 30%' }}
       />
       <span className="flex flex-1 flex-col p-6">
         <span className="text-xs font-bold text-gold-ink">
@@ -42,26 +42,28 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
 }
 
 /** Courses, then research, on the Educational Hub page. */
-export function EducationSections({ onNavigate }: { onNavigate: Navigate }) {
+export function EducationSections({ hub, onNavigate }: { hub: Hub; onNavigate: Navigate }) {
   const { t } = useLanguage();
+  const { programs } = useHubData();
+  const text = (key: string) => t(hub.texts[key].en, hub.texts[key].ar);
   return (
     <>
       <section id="courses" aria-labelledby="hub-courses-heading" className="scroll-mt-28">
-        <h2 id="hub-courses-heading" className={h2}>{t('Courses', 'الدورات')}</h2>
+        <h2 id="hub-courses-heading" className={h2}>{text('coursesTitle')}</h2>
         <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
-          {t('Training, seminars and sessions already delivered, with their outlines, photos and media coverage.', 'تدريبات وندوات وجلسات سبق تقديمها، مع محاورها وصورها وتغطيتها الإعلامية.')}
+          {text('coursesIntro')}
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {courses.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
+          {programs.filter((item) => item.kind === 'courses').map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
         </div>
       </section>
       <section id="research" aria-labelledby="hub-research-heading" className="scroll-mt-28">
-        <h2 id="hub-research-heading" className={h2}>{t('Research', 'الأبحاث')}</h2>
+        <h2 id="hub-research-heading" className={h2}>{text('researchTitle')}</h2>
         <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
-          {t('Studies by Dr. Germien Amer on Generation Alpha, artificial intelligence and online safety.', 'دراسات د. جرمين عامر حول جيل ألفا والذكاء الاصطناعي والسلامة الرقمية.')}
+          {text('researchIntro')}
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {research.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
+          {programs.filter((item) => item.kind === 'research').map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
         </div>
       </section>
     </>
@@ -70,9 +72,10 @@ export function EducationSections({ onNavigate }: { onNavigate: Navigate }) {
 
 export function ProgramPage({ item, editions, onNavigate }: { item: Program; editions: Editions; onNavigate: Navigate }) {
   const { isArabic, t, lh } = useLanguage();
+  const { programs } = useHubData();
   const isResearch = item.kind === 'research';
   const [lead, ...gallery] = item.images;
-  const others = programs.filter((entry) => entry.kind === item.kind && entry !== item);
+  const others = programs.filter((entry) => entry.kind === item.kind && entry.slug !== item.slug);
 
   return (
     <div className="bg-white">
@@ -102,8 +105,8 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
             srcSet={smallImage(lead.src) === lead.src ? undefined : `${smallImage(lead.src)} 640w, ${lead.src} ${lead.width}w`}
             sizes="(min-width: 1024px) 480px, 100vw"
             alt={t(lead.alt.en, lead.alt.ar)}
-            width={lead.width}
-            height={lead.height}
+            width={lead.width ?? undefined}
+            height={lead.height ?? undefined}
             className="h-auto max-h-[640px] w-full rounded-3xl object-cover object-[50%_60%] shadow-bento lg:col-span-5"
           />
           <div className="lg:col-span-7">
@@ -122,7 +125,7 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
           </div>
         </section>
 
-        <section aria-labelledby="outline-heading">
+        {item.outline.length > 0 && <section aria-labelledby="outline-heading">
           <h2 id="outline-heading" className={h2}>{t(item.outlineTitle.en, item.outlineTitle.ar)}</h2>
           <ol className="mt-6 grid gap-x-10 md:grid-cols-2">
             {item.outline.map((entry, index) => (
@@ -135,9 +138,9 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
               </li>
             ))}
           </ol>
-        </section>
+        </section>}
 
-        <section aria-labelledby="points-heading" className="rounded-[32px] border border-gold/30 bg-[#faf6eb] p-7 sm:p-10">
+        {item.points.length > 0 && <section aria-labelledby="points-heading" className="rounded-[32px] border border-gold/30 bg-[#faf6eb] p-7 sm:p-10">
           <h2 id="points-heading" className={h2}>{t(item.pointsTitle.en, item.pointsTitle.ar)}</h2>
           <ul className="mt-6 space-y-4">
             {item.points.map((point) => (
@@ -147,7 +150,7 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
 
         {gallery.length > 0 && (
           <section aria-labelledby="photos-heading">
@@ -159,12 +162,12 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
                     <img
                       src={smallImage(image.src)}
                       alt={t(image.alt.en, image.alt.ar)}
-                      width={image.width}
-                      height={image.height}
+                      width={image.width ?? undefined}
+                      height={image.height ?? undefined}
                       loading="lazy"
                       decoding="async"
                       className="aspect-[4/3] w-full object-cover transition-opacity hover:opacity-90"
-                      style={{ objectPosition: image.focus ?? '50% 30%' }}
+                      style={{ objectPosition: image.focus || '50% 30%' }}
                     />
                   </a>
                 </li>
@@ -173,15 +176,15 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
           </section>
         )}
 
-        <section aria-labelledby="coverage-heading">
+        {item.coverage.length > 0 && <section aria-labelledby="coverage-heading">
           <h2 id="coverage-heading" className={h2}>{t('Media coverage', 'التغطية الإعلامية')}</h2>
           <ul className="mt-6 divide-y divide-[#eae4d7] border-y border-[#eae4d7]">
             {item.coverage.map((entry) => {
               const newsHref = entry.newsId ? editions.news.find((news) => news.id === entry.newsId)?.href : undefined;
-              const title = t(entry.en, entry.ar);
+              const title = t(entry.title.en, entry.title.ar);
               const linkClass = 'font-semibold text-charcoal underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark';
               return (
-                <li key={entry.source.en + entry.en} className="flex items-start gap-4 py-4">
+                <li key={entry.source.en + entry.title.en} className="flex items-start gap-4 py-4">
                   <Newspaper size={18} className="mt-1 shrink-0 text-gold-dark" />
                   <div className="leading-relaxed">
                     {newsHref ? (
@@ -199,14 +202,14 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
               );
             })}
           </ul>
-        </section>
+        </section>}
 
-        <section aria-labelledby="more-heading">
+        {others.length > 0 && <section aria-labelledby="more-heading">
           <h2 id="more-heading" className={h2}>{isResearch ? t('More research', 'أبحاث أخرى') : t('More courses', 'دورات أخرى')}</h2>
           <div className={`mt-6 grid gap-6 md:grid-cols-2 ${others.length > 2 ? 'lg:grid-cols-3' : ''}`}>
             {others.map((entry) => <ProgramCard key={entry.slug} item={entry} onNavigate={onNavigate} />)}
           </div>
-        </section>
+        </section>}
       </div>
     </div>
   );

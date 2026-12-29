@@ -32,10 +32,11 @@ import { WhyPage } from './components/WhyPage';
 import { findTerm } from './content/glossary';
 import { hubIds } from './content/hubs';
 import { joinRoles } from './content/join';
-import { findProgram } from './content/programs';
 import { useEditions, type ReadingItem } from './lib/editions';
 import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content';
 import { trackPageView } from './lib/analytics';
+import { API_BASE_URL } from './lib/api';
+import { findProgram, isProgramPath, refreshHubData, useHubData } from './lib/hub-data';
 import { LANGUAGE_STORAGE_KEY, LanguageProvider, useLanguage } from './lib/language';
 import { applyHead, buildHead, isKnownPath, localizeHref, splitLangPath, type Lang } from './lib/seo';
 
@@ -58,6 +59,8 @@ function AppShell({
   const [currentPath, fragment = ''] = currentHref.split('#');
   const hash = fragment ? `#${fragment}` : '';
   const editions = useEditions();
+  const hubData = useHubData();
+  useEffect(() => void refreshHubData(API_BASE_URL), []);
   const [activeItem, setActiveItem] = useState<ReadingItem | null>(null);
   const { language, t } = useLanguage();
 
@@ -99,6 +102,8 @@ function AppShell({
   }, [normalizedPath, hash, language, navigate]);
 
   const isKnown = detailRoute ? currentDetail !== null : isKnownPath(normalizedPath);
+  // A course or study added after the last build is unknown until the API has answered.
+  const isProgramPending = !isKnown && !hubData.checked && isProgramPath(normalizedPath);
   const isFounder = normalizedPath === '/founder';
   const isAbout = normalizedPath === '/about';
   const isInfluencers = normalizedPath === '/influencers';
@@ -130,7 +135,8 @@ function AppShell({
   // with the route and language, then record the page view.
   useEffect(() => {
     applyHead(buildHead(normalizedPath, language, currentDetail));
-  }, [normalizedPath, language, currentDetail]);
+    // hubData: hub, course and research titles can change once the API has answered.
+  }, [normalizedPath, language, currentDetail, hubData]);
 
   useEffect(() => {
     trackPageView(currentPath, language);
@@ -166,7 +172,9 @@ function AppShell({
       <Navbar pathname={normalizedPath} hash={hash} onNavigate={handleNavigate} />
 
       <main id="main" tabIndex={-1}>
-        {!isKnown ? (
+        {isProgramPending ? (
+          <div className="min-h-[80vh]" aria-busy="true" />
+        ) : !isKnown ? (
           <NotFoundPage onNavigate={handleNavigate} />
         ) : detailRoute ? (
           <ContentDetailPage

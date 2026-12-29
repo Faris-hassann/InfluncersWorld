@@ -1,11 +1,13 @@
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { about } from '../content/about';
-import { brandTaglines, planetHubs, platformIdentity } from '../content/services';
+import { brandTaglines, platformIdentity } from '../content/services';
+import { useHubData } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { PageHero, PillLink, type Navigate } from './PageParts';
 
 export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
   const { isArabic, t, lh } = useLanguage();
+  const { hubs } = useHubData();
   const points = isArabic ? platformIdentity.differentPointsAr : platformIdentity.differentPointsEn;
   const intro = isArabic ? platformIdentity.introParagraphsAr : platformIdentity.introParagraphsEn;
 
@@ -70,7 +72,7 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
             {t('Five Hubs, One Professional Journey', 'خمسة مراكز.. ورحلة مهنية واحدة')}
           </h2>
           <ul className="mt-8 divide-y divide-[#eae4d7] border-y border-[#eae4d7]">
-            {planetHubs.map((hub) => (
+            {hubs.map((hub) => (
               <li key={hub.id}>
                 <a
                   href={lh(hub.href)}
@@ -79,9 +81,9 @@ export function WhyPage({ onNavigate }: { onNavigate: Navigate }) {
                 >
                   <span>
                     <span className="block font-display text-lg font-semibold text-charcoal group-hover:text-gold-dark">
-                      {t(hub.titleEn, hub.titleAr)}
+                      {t(hub.title.en, hub.title.ar)}
                     </span>
-                    <span className="mt-1 block text-sm text-neutral-600">{t(hub.taglineEn, hub.taglineAr)}</span>
+                    <span className="mt-1 block text-sm text-neutral-600">{t(hub.tagline.en, hub.tagline.ar)}</span>
                   </span>
                   <ArrowRight size={18} className="shrink-0 text-gold-dark rtl:rotate-180" />
                 </a>

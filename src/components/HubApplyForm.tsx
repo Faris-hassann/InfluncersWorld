@@ -1,15 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
-  consultationCategories,
   consultationFormats,
   consultationLanguages,
-  hubForms,
-  type HubId,
+  hubFormSource,
   type Text,
 } from '../content/hubs';
 import { trackEvent } from '../lib/analytics';
 import { api } from '../lib/api';
+import type { Hub } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { PrivacyConsent, consentRecord } from './PrivacyConsent';
 
@@ -42,18 +41,19 @@ function Choice({ legend, name, options, defaultValue }: { legend: string; name:
  * email and a phone number; the Consultation Hub adds the request details.
  */
 export function HubApplyForm({
-  hubId,
+  hub,
   category = '',
   onCategoryChange,
 }: {
-  hubId: HubId;
+  hub: Hub;
   category?: string;
   onCategoryChange?: (value: string) => void;
 }) {
   const { isArabic, t } = useLanguage();
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const copy = hubForms[hubId];
-  const consultation = hubId === 'consultation-hub';
+  const copy = hub.form;
+  const source = hubFormSource[hub.id];
+  const consultation = hub.id === 'consultation-hub';
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -69,9 +69,9 @@ export function HubApplyForm({
       lastName: read('lastName'),
       email: read('email'),
       phoneNumber: read('phoneNumber'),
-      source: copy.source,
+      source,
       description: [
-        `[${copy.source}] ${copy.titleEn}`,
+        `[${source}] ${copy.title.en}`,
         ...(consultation
           ? [
               `Consultation category: ${read('category')}`,
@@ -84,7 +84,7 @@ export function HubApplyForm({
       ].join('\n'),
     });
     if (result.ok) {
-      trackEvent('generate_lead', { form: hubId, ...(consultation ? { consultation: read('category') } : {}) });
+      trackEvent('generate_lead', { form: hub.id, ...(consultation ? { consultation: read('category') } : {}) });
       setState('sent');
     } else {
       setState('error');
@@ -95,8 +95,8 @@ export function HubApplyForm({
     <section id="apply" aria-labelledby="apply-heading" className="scroll-mt-28 overflow-hidden rounded-[32px] border border-[#eae4d7] bg-[#faf9f6]">
       <div className="grid lg:grid-cols-12">
         <div className="bg-charcoal p-7 text-white sm:p-10 lg:col-span-5">
-          <h2 id="apply-heading" className="font-display text-2xl font-semibold sm:text-3xl">{t(copy.titleEn, copy.titleAr)}</h2>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">{t(copy.introEn, copy.introAr)}</p>
+          <h2 id="apply-heading" className="font-display text-2xl font-semibold sm:text-3xl">{t(copy.title.en, copy.title.ar)}</h2>
+          <p className="mt-4 text-sm leading-relaxed text-neutral-300 sm:text-base">{t(copy.intro.en, copy.intro.ar)}</p>
         </div>
 
         <div className="p-6 sm:p-10 lg:col-span-7">
@@ -125,8 +125,8 @@ export function HubApplyForm({
                     {t('Consultation category', 'نوع الاستشارة')}
                     <select name="category" required value={category} onChange={(e) => onCategoryChange?.(e.target.value)} className={inputClass}>
                       <option value="" disabled>{t('Please choose…', 'اختر…')}</option>
-                      {consultationCategories.map((item) => (
-                        <option key={item.id} value={item.titleEn}>{t(item.titleEn, item.titleAr)}</option>
+                      {hub.consultations.map((item) => (
+                        <option key={item.title.en} value={item.title.en}>{t(item.title.en, item.title.ar)}</option>
                       ))}
                     </select>
                   </label>
@@ -173,7 +173,7 @@ export function HubApplyForm({
                   disabled={state === 'sending'}
                   className="btn-hover inline-flex items-center gap-2 rounded-full bg-gold-metallic px-7 py-3.5 text-sm font-bold text-charcoal shadow-gold-glow disabled:opacity-60"
                 >
-                  {state === 'sending' ? t('Sending…', 'جارٍ الإرسال…') : t(copy.buttonEn, copy.buttonAr)}
+                  {state === 'sending' ? t('Sending…', 'جارٍ الإرسال…') : t(copy.button.en, copy.button.ar)}
                   <ArrowRight size={15} className="rtl:rotate-180" />
                 </button>
                 {state === 'error' && (

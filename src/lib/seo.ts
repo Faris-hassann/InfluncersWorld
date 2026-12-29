@@ -12,8 +12,8 @@ import { faqs, type Faq } from '../content/faqs';
 import { founderBio, founderFaqs } from '../content/founder';
 import { findTerm, glossary, glossaryIntro, glossaryPath } from '../content/glossary';
 import { membershipFaqs } from '../content/membership';
-import { courses, findProgram, programPath, programs, research } from '../content/programs';
 import { excerpt, hasArabic, parseDetailPath, type ContentDetail } from './content';
+import { findProgram, getHubData, isProgramPath, onHubData, programPath, type Program } from './hub-data';
 import { resolveImageUrl } from './images';
 
 export type Lang = 'en' | 'ar';
@@ -431,22 +431,41 @@ for (const term of glossary) {
   };
 }
 
-for (const item of programs) {
-  const image = item.images[0];
-  const path = programPath(item);
-  routeSeoMap[path.slice(0, -1)] = {
-    path,
-    pageType: 'WebPage',
-    titleEn: item.seoTitle.en,
-    titleAr: item.seoTitle.ar,
-    descriptionEn: item.summary.en,
-    descriptionAr: item.summary.ar,
-    crumbEn: item.title.en,
-    crumbAr: item.title.ar,
-    // Social previews need the original photo, not the WebP copy.
-    image: { url: image.src.replace(/\.webp$/, image.src.includes('/founder/') ? '.jpg' : '.jpeg'), width: image.width, height: image.height },
-  };
+/** Hub, course and research pages are edited in the dashboard, so their entries follow the hub data. */
+function syncHubRoutes() {
+  const { hubs, programs } = getHubData();
+  for (const hub of hubs) {
+    Object.assign(routeSeoMap[`/${hub.id}`], {
+      titleEn: hub.seo.title.en,
+      titleAr: hub.seo.title.ar,
+      descriptionEn: hub.seo.description.en,
+      descriptionAr: hub.seo.description.ar,
+    });
+  }
+  for (const path of Object.keys(routeSeoMap)) if (isProgramPath(path)) delete routeSeoMap[path];
+  for (const item of programs) {
+    const image = item.images[0];
+    const path = programPath(item);
+    routeSeoMap[path.slice(0, -1)] = {
+      path,
+      pageType: 'WebPage',
+      titleEn: item.seoTitle.en,
+      titleAr: item.seoTitle.ar,
+      descriptionEn: item.summary.en,
+      descriptionAr: item.summary.ar,
+      crumbEn: item.title.en,
+      crumbAr: item.title.ar,
+      image: {
+        // Social previews need the original of a website photo, not the WebP copy.
+        url: image.src.startsWith('/') ? image.src.replace(/\.webp$/, image.src.includes('/founder/') ? '.jpg' : '.jpeg') : resolveImageUrl(image.src),
+        width: image.width ?? undefined,
+        height: image.height ?? undefined,
+      },
+    };
+  }
 }
+syncHubRoutes();
+onHubData(syncHubRoutes);
 
 const notFoundSeo: RouteSeo = {
   path: '/404/',
@@ -790,7 +809,9 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
     );
   }
 
-  const programList = (id: string, name: string, items: typeof programs) => ({
+  const courses = getHubData().programs.filter((item) => item.kind === 'courses');
+  const research = getHubData().programs.filter((item) => item.kind === 'research');
+  const programList = (id: string, name: string, items: Program[]) => ({
     '@type': 'ItemList',
     '@id': url + id,
     name,
