@@ -15,6 +15,12 @@ export const faqs: readonly Faq[] = [
     aAr: 'كوكب المؤثرين هو منصة معرفية وإعلامية ثنائية اللغة أسستها د. جرمين عامر ومخصصة لصناعة التأثير. تضم سبعة كتب منشورة وثامناً قيد الإصدار وأكثر من ١٢٠ مقالًا وأبحاثاً أكاديمية وبودكاست #كوكب_المؤثرين على راديو بيزنس القاهرة.',
   },
   {
+    qEn: 'Is Influencer Planet the same as Influencers Planet or Planet of Influencers?',
+    qAr: 'هل «كوكب المؤثرين» هو نفسه Influencers Planet أو Planet of Influencers؟',
+    aEn: 'Yes. Influencer Planet is the official English name of كوكب المؤثرين. People also search for it as Influencers Planet, Influencer Planets or Planet of Influencers. They all mean this platform, founded by Dr. Germien Amer, and its official website is influencer-planet.com.',
+    aAr: 'نعم. «كوكب المؤثرين» هو الاسم العربي للمنصة، واسمها الرسمي بالإنجليزية Influencer Planet. ويبحث عنها البعض أيضًا باسم Influencers Planet أو Planet of Influencers أو «كوكب الإنفلونسرز». وكلها تشير إلى هذه المنصة التي أسستها د. جرمين عامر، وموقعها الرسمي influencer-planet.com.',
+  },
+  {
     qEn: 'Is Influencer Planet for influencers in the Middle East?',
     qAr: 'هل كوكب المؤثرين مخصص للمؤثرين في الشرق الأوسط؟',
     aEn: 'Influencer Planet is a planet of influencers, creators, researchers and brands, with its roots in Egypt and the Arab region. Everything is published in Arabic and English, and there is no minimum follower count to join.',

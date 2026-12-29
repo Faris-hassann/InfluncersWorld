@@ -22,6 +22,21 @@ export const LANGS: Lang[] = ['en', 'ar'];
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://www.influencer-planet.com').replace(/\/+$/, '');
 export const SITE_NAME_EN = 'Influencer Planet';
 export const SITE_NAME_AR = 'كوكب المؤثرين';
+/**
+ * Other ways people type the name in a search. Published on every page as the
+ * site's alternate names and keywords; visible text always says "Influencer Planet".
+ */
+const NAME_VARIANTS_EN = [
+  'Influencers Planet',
+  'Influencer Planets',
+  'Influencers Planets',
+  'Planet of Influencers',
+  'Planet of Influencer',
+  'Planet of the Influencers',
+  'InfluencerPlanet',
+];
+const NAME_VARIANTS_AR = ['كوكب المؤثر', 'كوكب صناع التأثير', 'كوكب الإنفلونسرز', 'كوكب الانفلونسرز', 'كوكب الإنفلونسر'];
+const NAME_VARIANTS = [...NAME_VARIANTS_EN, ...NAME_VARIANTS_AR];
 export const CONTACT_EMAIL = 'info@influencer-planet.com';
 
 // Social previews use the original JPGs (WebP is not rendered by every platform).
@@ -545,6 +560,16 @@ function resolveRoute(normalizedPath: string, detail?: ContentDetail | null) {
 
 export type HeadTag = { tag: 'title' | 'meta' | 'link' | 'script'; attrs: Record<string, string>; content?: string };
 
+/** The page's own subject first, then the platform name in the ways people search for it. */
+function pageKeywords(seo: RouteSeo, ar: boolean) {
+  const separator = ar ? '، ' : ', ';
+  const names = ar
+    ? [SITE_NAME_AR, ...NAME_VARIANTS_AR, SITE_NAME_EN, 'Planet of Influencers']
+    : [SITE_NAME_EN, ...NAME_VARIANTS_EN, SITE_NAME_AR];
+  const subject = seo.path === '/' ? [] : [ar ? seo.crumbAr : seo.crumbEn];
+  return [...new Set([...subject, ...names])].join(separator);
+}
+
 export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: ContentDetail | null): HeadTag[] {
   const { known, seo, detail } = resolveRoute(normalizedPath, pageDetail);
   const ar = lang === 'ar';
@@ -556,6 +581,7 @@ export function buildHead(normalizedPath: string, lang: Lang, pageDetail?: Conte
   const tags: HeadTag[] = [
     { tag: 'title', attrs: {}, content: title },
     { tag: 'meta', attrs: { name: 'description', content: description } },
+    ...(known ? [{ tag: 'meta', attrs: { name: 'keywords', content: pageKeywords(seo, ar) } } as HeadTag] : []),
     {
       tag: 'meta',
       attrs: {
@@ -659,7 +685,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@id': ids.website,
       url: abs('/'),
       name: SITE_NAME_EN,
-      alternateName: [SITE_NAME_AR, 'Planet of Influencers', 'influencer-planet.com'],
+      alternateName: [SITE_NAME_AR, ...NAME_VARIANTS, 'influencer-planet.com'],
       inLanguage: ['en', 'ar'],
       publisher: { '@id': ids.org },
     },
@@ -667,7 +693,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       '@type': 'Organization',
       '@id': ids.org,
       name: SITE_NAME_EN,
-      alternateName: [SITE_NAME_AR, 'Planet of Influencers'],
+      alternateName: [SITE_NAME_AR, ...NAME_VARIANTS],
       description: ar ? routeSeoMap['/'].descriptionAr : routeSeoMap['/'].descriptionEn,
       foundingDate: '2023-01',
       areaServed: { '@type': 'Place', name: 'Middle East' },
