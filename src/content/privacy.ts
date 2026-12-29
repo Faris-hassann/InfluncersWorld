@@ -10,7 +10,7 @@ const REJECTED_MONTHS = { en: '6 months', ar: '٦ أشهر' };
 /** Months member records are kept after the membership ends. */
 const FORMER_MEMBER_MONTHS = { en: '12 months', ar: '١٢ شهراً' };
 
-export const PRIVACY_UPDATED = '2026-12-26';
+export const PRIVACY_UPDATED = '2026-12-29';
 
 export const applicationPrivacy = {
   access: {

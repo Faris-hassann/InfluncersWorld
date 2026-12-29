@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { AboutBento } from './components/AboutBento';
 import { AboutPage } from './components/AboutPage';
@@ -255,6 +256,7 @@ function AppShell({
 
       {activeItem && <ReadingDialog item={activeItem} close={() => setActiveItem(null)} />}
       <SiteAlert onNavigate={handleNavigate} />
+      <Analytics />
     </>
   );
 }

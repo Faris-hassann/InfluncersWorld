@@ -1,4 +1,9 @@
+import { track } from '@vercel/analytics';
+
 /**
+ * Vercel Web Analytics counts visits and page views through <Analytics /> in App.tsx;
+ * trackEvent below also sends it the form and engagement events.
+ *
  * Google Analytics 4 (optional). Enabled only when VITE_GA_MEASUREMENT_ID is set,
  * so local/dev builds send nothing. Page views are sent manually because the
  * site navigates client-side.
@@ -42,7 +47,8 @@ export function trackPageView(path: string, language: string) {
 }
 
 /** Conversion / engagement events (mark `generate_lead` as a key event in GA4). */
-export function trackEvent(name: string, params: Record<string, unknown> = {}) {
+export function trackEvent(name: string, params: Record<string, string | number | boolean | null | undefined> = {}) {
+  track(name, params);
   init();
   if (!initialized) return;
   window.gtag?.('event', name, params);

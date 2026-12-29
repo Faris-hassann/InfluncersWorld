@@ -53,8 +53,16 @@ const sections = [
     bodyAr: 'تُرسل جميع النماذج عبر اتصال مشفر HTTPS وتُحفظ بشكل آمن مع صلاحيات وصول إدارية مقيدة.',
   },
   {
-    titleEn: '8. Your Rights & Contact',
-    titleAr: '٨. حقوقك والتواصل معنا',
+    titleEn: '8. Visit Statistics',
+    titleAr: '٨. إحصاءات الزيارات',
+    bodyEn:
+      'We use Vercel Web Analytics to understand how the website is used: which pages are opened, the site a visit came from, the country, the type of device and browser, and actions such as sending a form. These statistics are anonymous and do not use cookies, and never include your name, contact details or message. When a form is sent, only the type of request is counted.',
+    bodyAr:
+      'نستخدم خدمة Vercel Web Analytics لفهم كيفية استخدام الموقع: الصفحات التي تُفتح، والموقع الذي جاءت منه الزيارة، والدولة، ونوع الجهاز والمتصفح، وإجراءات مثل إرسال نموذج. هذه الإحصاءات مجهولة الهوية ولا تستخدم ملفات تعريف الارتباط (الكوكيز)، ولا تتضمن اسمك أو بيانات التواصل معك أو رسالتك. وعند إرسال نموذج، لا يُحتسب سوى نوع الطلب.',
+  },
+  {
+    titleEn: '9. Your Rights & Contact',
+    titleAr: '٩. حقوقك والتواصل معنا',
     bodyEn: applicationPrivacy.rights.en,
     bodyAr: applicationPrivacy.rights.ar,
   },
