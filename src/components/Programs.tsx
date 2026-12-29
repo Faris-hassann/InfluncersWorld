@@ -1,14 +1,26 @@
-import { ArrowRight, Check, ExternalLink, FileSpreadsheet, GraduationCap, Newspaper } from 'lucide-react';
+import { ArrowRight, CalendarDays, Check, ExternalLink, FileSpreadsheet, GraduationCap, MessagesSquare, Newspaper, ScrollText, Star, type LucideIcon } from 'lucide-react';
+import { cardHubs, type CardKind, type Text } from '../content/hubs';
 import type { Editions } from '../lib/editions';
-import { programPath, smallImage, useHubData, type Hub, type Program } from '../lib/hub-data';
+import { programMeta, programPath, smallImage, useHubData, type Hub, type Program } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { PageHero, PillLink, type Navigate } from './PageParts';
 
 const h2 = 'font-display text-2xl font-semibold text-charcoal sm:text-3xl';
 
+/** Fixed wording of each kind of page. */
+const kinds: Record<CardKind, { icon: LucideIcon; about: Text; all: Text; more: Text }> = {
+  courses: { icon: GraduationCap, about: { en: 'Course details', ar: 'تفاصيل الدورة' }, all: { en: 'All courses', ar: 'جميع الدورات' }, more: { en: 'More courses', ar: 'دورات أخرى' } },
+  research: { icon: FileSpreadsheet, about: { en: 'About the research', ar: 'عن البحث' }, all: { en: 'All research', ar: 'جميع الأبحاث' }, more: { en: 'More research', ar: 'أبحاث أخرى' } },
+  consultations: { icon: MessagesSquare, about: { en: 'About the consultation', ar: 'عن الاستشارة' }, all: { en: 'All consultations', ar: 'جميع الاستشارات' }, more: { en: 'More consultations', ar: 'استشارات أخرى' } },
+  reports: { icon: ScrollText, about: { en: 'About the report', ar: 'عن التقرير' }, all: { en: 'All reports', ar: 'جميع التقارير' }, more: { en: 'More reports', ar: 'تقارير أخرى' } },
+  stories: { icon: Star, about: { en: 'The story', ar: 'القصة' }, all: { en: 'All success stories', ar: 'جميع قصص النجاح' }, more: { en: 'More success stories', ar: 'قصص نجاح أخرى' } },
+  events: { icon: CalendarDays, about: { en: 'About the event', ar: 'عن الفعالية' }, all: { en: 'All events', ar: 'جميع الفعاليات' }, more: { en: 'More events', ar: 'فعاليات أخرى' } },
+};
+
 function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate }) {
-  const { t, lh } = useLanguage();
+  const { language, t, lh } = useLanguage();
   const href = programPath(item);
+  const meta = programMeta(item, language);
   const image = item.images[0];
   return (
     <a
@@ -27,9 +39,7 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
         style={{ objectPosition: image.focus || '50% 30%' }}
       />
       <span className="flex flex-1 flex-col p-6">
-        <span className="text-xs font-bold text-gold-ink">
-          {t(item.badge.en, item.badge.ar)} · {t(item.date.en, item.date.ar)}
-        </span>
+        {meta && <span className="text-xs font-bold text-gold-ink">{meta}</span>}
         <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-charcoal group-hover:text-gold-dark">{t(item.title.en, item.title.ar)}</h3>
         <span className="mt-3 text-sm leading-relaxed text-neutral-600">{t(item.summary.en, item.summary.ar)}</span>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold text-gold-ink">
@@ -41,47 +51,46 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
   );
 }
 
+/** The cards of one kind on their hub page; nothing while there are none. */
+export function CardSection({ kind, title, intro, onNavigate }: { kind: CardKind; title: string; intro?: string; onNavigate: Navigate }) {
+  const items = useHubData().programs.filter((item) => item.kind === kind);
+  if (!items.length) return null;
+  return (
+    <section id={kind} aria-labelledby={`hub-${kind}-heading`} className="scroll-mt-28">
+      <h2 id={`hub-${kind}-heading`} className={h2}>{title}</h2>
+      {intro && <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">{intro}</p>}
+      <div className={`mt-6 grid gap-6 md:grid-cols-2 ${items.length % 3 === 0 || items.length > 4 ? 'lg:grid-cols-3' : ''}`}>
+        {items.map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
+      </div>
+    </section>
+  );
+}
+
 /** Courses, then research, on the Educational Hub page. */
 export function EducationSections({ hub, onNavigate }: { hub: Hub; onNavigate: Navigate }) {
   const { t } = useLanguage();
-  const { programs } = useHubData();
   const text = (key: string) => t(hub.texts[key].en, hub.texts[key].ar);
   return (
     <>
-      <section id="courses" aria-labelledby="hub-courses-heading" className="scroll-mt-28">
-        <h2 id="hub-courses-heading" className={h2}>{text('coursesTitle')}</h2>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
-          {text('coursesIntro')}
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {programs.filter((item) => item.kind === 'courses').map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
-        </div>
-      </section>
-      <section id="research" aria-labelledby="hub-research-heading" className="scroll-mt-28">
-        <h2 id="hub-research-heading" className={h2}>{text('researchTitle')}</h2>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-neutral-600">
-          {text('researchIntro')}
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {programs.filter((item) => item.kind === 'research').map((item) => <ProgramCard key={item.slug} item={item} onNavigate={onNavigate} />)}
-        </div>
-      </section>
+      <CardSection kind="courses" title={text('coursesTitle')} intro={text('coursesIntro')} onNavigate={onNavigate} />
+      <CardSection kind="research" title={text('researchTitle')} intro={text('researchIntro')} onNavigate={onNavigate} />
     </>
   );
 }
 
 export function ProgramPage({ item, editions, onNavigate }: { item: Program; editions: Editions; onNavigate: Navigate }) {
-  const { isArabic, t, lh } = useLanguage();
-  const { programs } = useHubData();
-  const isResearch = item.kind === 'research';
+  const { isArabic, language, t, lh } = useLanguage();
+  const { hubs, programs } = useHubData();
+  const copy = kinds[item.kind];
+  const hub = hubs.find((entry) => entry.id === cardHubs[item.kind])!;
   const [lead, ...gallery] = item.images;
   const others = programs.filter((entry) => entry.kind === item.kind && entry.slug !== item.slug);
 
   return (
     <div className="bg-white">
       <PageHero
-        icon={isResearch ? FileSpreadsheet : GraduationCap}
-        badge={`${t(item.badge.en, item.badge.ar)} · ${t(item.date.en, item.date.ar)}`}
+        icon={copy.icon}
+        badge={programMeta(item, language) || t(hub.title.en, hub.title.ar)}
         title={<span className="block text-3xl leading-tight sm:text-5xl rtl:leading-[1.35]">{t(item.title.en, item.title.ar)}</span>}
         intro={t(item.summary.en, item.summary.ar)}
       >
@@ -91,10 +100,14 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
             <ExternalLink size={15} />
           </a>
         ) : (
-          !isResearch && <PillLink href="/educational-hub/#apply" onNavigate={onNavigate}>{t('Apply for Training', 'قدّم للتدريب')}</PillLink>
+          (item.kind === 'courses' || item.kind === 'consultations') && (
+            <PillLink href={`${hub.href}${item.kind === 'consultations' ? `?service=${item.slug}` : ''}#apply`} onNavigate={onNavigate}>
+              {t(hub.form.button.en, hub.form.button.ar)}
+            </PillLink>
+          )
         )}
-        <PillLink href={`/educational-hub/#${item.kind}`} onNavigate={onNavigate} variant="glass">
-          {isResearch ? t('All research', 'جميع الأبحاث') : t('All courses', 'جميع الدورات')}
+        <PillLink href={`${hub.href}#${item.kind}`} onNavigate={onNavigate} variant="glass">
+          {t(copy.all.en, copy.all.ar)}
         </PillLink>
       </PageHero>
 
@@ -110,18 +123,18 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
             className="h-auto max-h-[640px] w-full rounded-3xl object-cover object-[50%_60%] shadow-bento lg:col-span-5"
           />
           <div className="lg:col-span-7">
-            <h2 id="overview-heading" className={h2}>{isResearch ? t('About the research', 'عن البحث') : t('Course details', 'تفاصيل الدورة')}</h2>
+            <h2 id="overview-heading" className={h2}>{t(copy.about.en, copy.about.ar)}</h2>
             {item.overview.map((text) => (
               <p key={text.en} className="mt-4 max-w-[68ch] text-base leading-relaxed text-neutral-700">{t(text.en, text.ar)}</p>
             ))}
-            <dl className="mt-7 divide-y divide-[#eae4d7] border-y border-[#eae4d7] text-sm leading-relaxed">
+            {item.facts.length > 0 && <dl className="mt-7 divide-y divide-[#eae4d7] border-y border-[#eae4d7] text-sm leading-relaxed">
               {item.facts.map((fact) => (
                 <div key={fact.label.en} className="grid gap-x-6 gap-y-0.5 py-3 sm:grid-cols-[170px_1fr]">
                   <dt className="font-bold text-charcoal">{t(fact.label.en, fact.label.ar)}</dt>
                   <dd className="text-neutral-600">{t(fact.value.en, fact.value.ar)}</dd>
                 </div>
               ))}
-            </dl>
+            </dl>}
           </div>
         </section>
 
@@ -205,7 +218,7 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
         </section>}
 
         {others.length > 0 && <section aria-labelledby="more-heading">
-          <h2 id="more-heading" className={h2}>{isResearch ? t('More research', 'أبحاث أخرى') : t('More courses', 'دورات أخرى')}</h2>
+          <h2 id="more-heading" className={h2}>{t(copy.more.en, copy.more.ar)}</h2>
           <div className={`mt-6 grid gap-6 md:grid-cols-2 ${others.length > 2 ? 'lg:grid-cols-3' : ''}`}>
             {others.map((entry) => <ProgramCard key={entry.slug} item={entry} onNavigate={onNavigate} />)}
           </div>

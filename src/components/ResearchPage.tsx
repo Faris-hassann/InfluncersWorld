@@ -2,7 +2,7 @@ import type { MouseEvent } from 'react';
 import { ArrowRight, BookOpen, FileSpreadsheet, GraduationCap, ShieldCheck } from 'lucide-react';
 import { htmlToPlainText } from '../lib/api';
 import { dateLabel, homeOrder, staticBookItems, type Editions, type ReadingItem } from '../lib/editions';
-import { programPath, useHubData } from '../lib/hub-data';
+import { programMeta, programPath, useHubData } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { FitImage } from './lib_proxy';
 import { ReadCard } from './ReadCard';
@@ -58,8 +58,8 @@ export function ResearchPage({
     ...programs
       .filter((item) => item.kind === 'research')
       .map((item) => ({
-        badgeEn: `${item.badge.en} · ${item.date.en}`,
-        badgeAr: `${item.badge.ar} · ${item.date.ar}`,
+        badgeEn: programMeta(item, 'en'),
+        badgeAr: programMeta(item, 'ar'),
         titleEn: item.title.en,
         titleAr: item.title.ar,
         summaryEn: item.summary.en,

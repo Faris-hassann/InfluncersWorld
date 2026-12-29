@@ -8,7 +8,7 @@ import {
 } from '../content/hubs';
 import { trackEvent } from '../lib/analytics';
 import { api } from '../lib/api';
-import type { Hub } from '../lib/hub-data';
+import { useHubData, type Hub } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { PrivacyConsent, consentRecord } from './PrivacyConsent';
 
@@ -54,6 +54,7 @@ export function HubApplyForm({
   const copy = hub.form;
   const source = hubFormSource[hub.id];
   const consultation = hub.id === 'consultation-hub';
+  const services = useHubData().programs.filter((item) => item.kind === 'consultations');
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -121,15 +122,15 @@ export function HubApplyForm({
 
               {consultation && (
                 <>
-                  <label className={labelClass}>
+                  {services.length > 0 && <label className={labelClass}>
                     {t('Consultation category', 'نوع الاستشارة')}
                     <select name="category" required value={category} onChange={(e) => onCategoryChange?.(e.target.value)} className={inputClass}>
                       <option value="" disabled>{t('Please choose…', 'اختر…')}</option>
-                      {hub.consultations.map((item) => (
-                        <option key={item.title.en} value={item.title.en}>{t(item.title.en, item.title.ar)}</option>
+                      {services.map((item) => (
+                        <option key={item.slug} value={item.title.en}>{t(item.title.en, item.title.ar)}</option>
                       ))}
                     </select>
-                  </label>
+                  </label>}
                   <Choice legend={t('Preferred language', 'اللغة المفضلة')} name="preferredLanguage" options={consultationLanguages} defaultValue={isArabic ? 'Arabic' : 'English'} />
                   <Choice legend={t('Preferred format', 'طريقة الاستشارة المفضلة')} name="preferredFormat" options={consultationFormats} defaultValue={consultationFormats[0].en} />
                 </>

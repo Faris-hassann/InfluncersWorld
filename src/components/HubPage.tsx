@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -22,7 +22,7 @@ import { useHubData } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { HubApplyForm } from './HubApplyForm';
 import { ConsultationSections, StardomSections } from './HubSections';
-import { EducationSections } from './Programs';
+import { CardSection, EducationSections } from './Programs';
 import { KnowledgeSections } from './KnowledgeSections';
 import { EditionStrip, LinkCards, PageHero, PillLink, type Navigate } from './PageParts';
 
@@ -63,12 +63,19 @@ export function HubPage({
   onNavigate: Navigate;
 }) {
   const { t, lh } = useLanguage();
-  const { hubs } = useHubData();
+  const { hubs, programs } = useHubData();
   const hub = hubs.find((item) => item.id === hubId)!;
   const text = (key: string) => t(hub.texts[key].en, hub.texts[key].ar);
   const headline = hub.headline.en ? hub.headline : null;
   const intro = hub.intro.en ? hub.intro : hub.tagline;
   const [category, setCategory] = useState('');
+  // A consultation page links here with ?service=…, so its service is already chosen in the form.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('service');
+    const service = slug && programs.find((item) => item.kind === 'consultations' && item.slug === slug);
+    if (service) setCategory(service.title.en);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // The Educational Hub shows its application right after the brief; the other hubs end with theirs.
   const applyAfterBrief = hubId === 'educational-hub';
   const applyForm = <HubApplyForm hub={hub} category={category} onCategoryChange={setCategory} />;
@@ -116,16 +123,12 @@ export function HubPage({
         {applyAfterBrief && applyForm}
         {hubId === 'educational-hub' && <EducationSections hub={hub} onNavigate={onNavigate} />}
         {hubId === 'consultation-hub' && (
-          <ConsultationSections
-            hub={hub}
-            onRequest={(value) => {
-              setCategory(value);
-              onNavigate(`${hub.href}#apply`);
-            }}
-          />
+          <ConsultationSections hub={hub} onNavigate={onNavigate} />
         )}
         {hubId === 'knowledge-hub' && <KnowledgeSections hub={hub} editions={editions} onRead={onRead} onNavigate={onNavigate} />}
         {hubId === 'stardom-hub' && <StardomSections hub={hub} onNavigate={onNavigate} />}
+
+        {hubId === 'community-hub' && <CardSection kind="events" title={text('cardsTitle')} onNavigate={onNavigate} />}
 
         {!applyAfterBrief && applyForm}
 
@@ -140,7 +143,7 @@ export function HubPage({
         </section>
 
         {hubId === 'community-hub' && (
-          <EditionStrip title={text('eventsTitle')} items={editions.events} allHref="/events/" onRead={onRead} onNavigate={onNavigate} />
+          <EditionStrip title={text('eventsTitle')} items={editions.events.filter((item) => item.id)} allHref="/events/" onRead={onRead} onNavigate={onNavigate} />
         )}
 
         <nav aria-label={t('Other hubs', 'المراكز الأخرى')} className="rounded-3xl bg-charcoal p-7 text-white sm:p-9">

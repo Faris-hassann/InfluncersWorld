@@ -1,5 +1,5 @@
 /**
- * Hub pages, courses and research, edited in the dashboard.
+ * Hub pages and their cards (courses, research, consultations…), edited in the dashboard.
  *
  * vite.config.ts replaces hub-data.json with the current API records at build
  * time, so the prerendered pages and the bundle hold the same copy. The browser
@@ -7,7 +7,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import bundled from '../content/hub-data.json';
-import { hubIds, type HubId, type Text } from '../content/hubs';
+import { cardHubs, hubIds, type CardKind, type HubId, type Text } from '../content/hubs';
 import type { ArticleTopicId } from './topics';
 
 type Titled = { title: Text; text: Text };
@@ -26,12 +26,9 @@ export type HubContent = {
   texts: Record<string, Text>;
   services: (Titled & { number: string })[];
   links: (Titled & { icon: string; href: string })[];
-  consultations: { id: string; title: Text; scope: Text; audience: Text; deliverables: Text[]; format: Text }[];
   steps: Text[];
   criteria: Titled[];
   benefits: Titled[];
-  stories: { name: Text; image: string; story: Text; link: string }[];
-  reports: (Titled & { image: string; date: string; topic: ArticleTopicId; href: string })[];
 };
 
 export type Hub = HubContent & {
@@ -46,9 +43,10 @@ export type Hub = HubContent & {
 export type ProgramImage = { src: string; width: number | null; height: number | null; alt: Text; /** Part kept visible when a card crops the photo. */ focus: string };
 
 export type Program = {
-  kind: 'research' | 'courses';
+  kind: CardKind;
   slug: string;
   title: Text;
+  /** Label and date may be empty. */
   badge: Text;
   seoTitle: Text;
   summary: Text;
@@ -64,6 +62,11 @@ export type Program = {
   images: ProgramImage[];
   /** `href` is an external page, `newsId` a news record on this site. */
   coverage: { title: Text; source: Text; href: string; newsId: number | null }[];
+  /** Page the card opens when the website already has one; the card then has no page of its own. */
+  link?: string;
+  /** Category and date of a report in the Knowledge Hub archive. */
+  topic?: ArticleTopicId;
+  publishedOn?: string;
 };
 
 type HubRecord = { slug: string; titleEn: string; titleAr: string; content: HubContent };
@@ -126,9 +129,14 @@ export async function refreshHubData(apiBaseUrl: string) {
   listeners.forEach((listener) => listener());
 }
 
-export const programPath = (item: Program) => `/educational-hub/${item.kind}/${item.slug}/`;
-export const isProgramPath = (normalizedPath: string) => /^\/educational-hub\/(?:courses|research)\/[a-z0-9-]+$/.test(normalizedPath);
-export const findProgram = (normalizedPath: string) => state.programs.find((item) => programPath(item) === `${normalizedPath}/`);
+export const programPath = (item: Program) => item.link || `/${cardHubs[item.kind]}/${item.kind}/${item.slug}/`;
+export function isProgramPath(normalizedPath: string) {
+  const [, hub, kind, slug, rest] = normalizedPath.split('/');
+  return rest === undefined && cardHubs[kind as CardKind] === hub && /^[a-z0-9-]+$/.test(slug ?? '');
+}
+export const findProgram = (normalizedPath: string) => state.programs.find((item) => !item.link && programPath(item) === `${normalizedPath}/`);
+/** "Seminar · July 2026"; either part may be empty. */
+export const programMeta = (item: Program, language: 'en' | 'ar') => [item.badge[language], item.date[language]].filter(Boolean).join(' · ');
 
 const folder = '/assets/educational-hub';
 /** Small copy for photo grids; only the Educational Hub folders have one. */

@@ -8,6 +8,17 @@ export type Text = { en: string; ar: string };
 export const hubIds = ['educational-hub', 'knowledge-hub', 'consultation-hub', 'stardom-hub', 'community-hub'] as const;
 export type HubId = (typeof hubIds)[number];
 
+/** The cards of each hub. Every card has its own page at /{hub}/{kind}/{slug}/. */
+export const cardHubs = {
+  courses: 'educational-hub',
+  research: 'educational-hub',
+  consultations: 'consultation-hub',
+  reports: 'knowledge-hub',
+  stories: 'stardom-hub',
+  events: 'community-hub',
+} as const satisfies Record<string, HubId>;
+export type CardKind = keyof typeof cardHubs;
+
 /** Stored with each application so the team can tell which hub it came from (dashboard column "Applied through"). */
 export const hubFormSource: Record<HubId, string> = {
   'educational-hub': 'Educational Hub',

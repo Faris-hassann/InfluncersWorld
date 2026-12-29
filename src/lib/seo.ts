@@ -13,6 +13,7 @@ import { founderBio, founderFaqs } from '../content/founder';
 import { findTerm, glossary, glossaryIntro, glossaryPath } from '../content/glossary';
 import { membershipFaqs } from '../content/membership';
 import { excerpt, hasArabic, parseDetailPath, type ContentDetail } from './content';
+import { cardHubs, type CardKind } from '../content/hubs';
 import { findProgram, getHubData, isProgramPath, onHubData, programPath, type Program } from './hub-data';
 import { resolveImageUrl } from './images';
 
@@ -459,6 +460,7 @@ function syncHubRoutes() {
   }
   for (const path of Object.keys(routeSeoMap)) if (isProgramPath(path)) delete routeSeoMap[path];
   for (const item of programs) {
+    if (item.link) continue;
     const image = item.images[0];
     const path = programPath(item);
     routeSeoMap[path.slice(0, -1)] = {
@@ -760,7 +762,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
   const term = findTerm(normalizedPath);
   if (term) crumbs.push(routeSeoMap['/glossary']);
   const program = findProgram(normalizedPath);
-  if (program) crumbs.push(routeSeoMap['/educational-hub']);
+  if (program) crumbs.push(routeSeoMap[`/${cardHubs[program.kind]}`]);
   if (normalizedPath !== '/') crumbs.push(seo);
   const breadcrumbId = url + '#breadcrumb';
   graph.push({
@@ -835,12 +837,19 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
     );
   }
 
-  const courses = getHubData().programs.filter((item) => item.kind === 'courses');
-  const research = getHubData().programs.filter((item) => item.kind === 'research');
-  const programList = (id: string, name: string, items: Program[]) => ({
+  const cards = (kind: CardKind) => getHubData().programs.filter((item) => item.kind === kind);
+  const listNames: Record<CardKind, string> = {
+    courses: ar ? 'الدورات' : 'Courses',
+    research: ar ? 'الأبحاث' : 'Research',
+    consultations: ar ? 'الاستشارات' : 'Consultations',
+    reports: ar ? 'التقارير' : 'Reports',
+    stories: ar ? 'قصص النجاح' : 'Success stories',
+    events: ar ? 'الفعاليات' : 'Events',
+  };
+  const programList = (kind: CardKind, items: Program[]) => ({
     '@type': 'ItemList',
-    '@id': url + id,
-    name,
+    '@id': `${url}#${kind}-list`,
+    name: listNames[kind],
     numberOfItems: items.length,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
@@ -849,16 +858,16 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       url: abs(localizeHref(programPath(item), lang)),
     })),
   });
-  if (normalizedPath === '/educational-hub') {
-    page.hasPart = [{ '@id': url + '#courses-list' }, { '@id': url + '#research-list' }];
-    graph.push(
-      programList('#courses-list', ar ? 'الدورات' : 'Courses', courses),
-      programList('#research-list', ar ? 'الأبحاث' : 'Research', research),
-    );
+  const hubLists = (Object.keys(cardHubs) as CardKind[])
+    .filter((kind) => normalizedPath === `/${cardHubs[kind]}` && cards(kind).length > 0)
+    .map((kind) => programList(kind, cards(kind)));
+  if (hubLists.length) {
+    page.hasPart = hubLists.map((list) => ({ '@id': list['@id'] }));
+    graph.push(...hubLists);
   }
   if (normalizedPath === '/research') {
     page.hasPart = [{ '@id': url + '#research-list' }];
-    graph.push(programList('#research-list', ar ? 'الأبحاث' : 'Research', research));
+    graph.push(programList('research', cards('research')));
   }
   if (program?.kind === 'courses') {
     // Sessions already delivered, so no Course offer or Event date is claimed.
@@ -874,6 +883,19 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       teaches: program.outline.map((entry) => entry.title[lang]),
       author: { '@id': ids.person },
       publisher: { '@id': ids.org },
+    });
+  }
+  if (program?.kind === 'consultations') {
+    page.mainEntity = { '@id': url + '#service' };
+    graph.push({
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: program.title[lang],
+      description: program.summary[lang],
+      serviceType: program.badge[lang] || undefined,
+      url,
+      image: program.images.map((image) => abs(image.src)),
+      provider: { '@id': ids.org },
     });
   }
   if (program?.kind === 'research') {

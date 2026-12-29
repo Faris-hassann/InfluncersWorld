@@ -3,12 +3,13 @@ import { ArrowRight, BookOpen, FileText, GraduationCap, Mic2, ScrollText, type L
 import { glossary, glossaryPath } from '../content/glossary';
 import { publications, STUDY_NEWS_ID } from '../content/founder';
 import type { Editions, ReadingItem } from '../lib/editions';
-import type { Hub } from '../lib/hub-data';
+import { programPath, useHubData, type Hub } from '../lib/hub-data';
 import { useLanguage } from '../lib/language';
 import { ARTICLE_TOPICS, resolveArticleTopic } from '../lib/topics';
 import { Archive, type ArchiveEntry, type ArchiveType } from './Archive';
 import { BriefingPreview } from './Briefing';
 import { PillLink, type Navigate } from './PageParts';
+import { CardSection } from './Programs';
 import { FounderNote, NewsletterForm } from './Shared';
 
 type Format = ArchiveType & { icon: LucideIcon; textKey: string };
@@ -24,6 +25,7 @@ const formats: readonly Format[] = [
 export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: Hub; editions: Editions; onRead: (item: ReadingItem) => void; onNavigate: Navigate }) {
   const { isArabic, t, lh } = useLanguage();
   const text = (key: string) => t(hub.texts[key].en, hub.texts[key].ar);
+  const { programs } = useHubData();
   const [type, setType] = useState('all');
   const [topic, setTopic] = useState('all');
 
@@ -32,24 +34,24 @@ export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: 
     return [
       ...editions.articles.map((item) => ({ item, type: 'articles' })),
       ...(study ? [{ item: { ...study, topicId: 'cybersecurity' as const }, type: 'research' }] : []),
-      ...hub.reports.map((report) => ({
+      ...programs.filter((item) => item.kind === 'reports').map((report) => ({
         item: {
           title: report.title.en,
           titleAr: report.title.ar,
-          description: report.text.en,
-          descriptionAr: report.text.ar,
-          image: report.image,
-          date: report.date || undefined,
+          description: report.summary.en,
+          descriptionAr: report.summary.ar,
+          image: report.images[0].src,
+          date: report.publishedOn || undefined,
           kind: 'Report',
-          topicId: report.topic,
-          href: report.href,
+          topicId: report.topic ?? 'influencer-industry',
+          href: programPath(report),
         },
         type: 'reports',
       })),
       ...editions.books.map((item) => ({ item: { ...item, topicId: 'research-publications' as const }, type: 'books' })),
       ...editions.podcast.map((item) => ({ item: { ...item, topicId: resolveArticleTopic({ title: item.title, titleAr: item.titleAr, description: item.description }).id }, type: 'podcasts' })),
     ];
-  }, [editions, hub.reports]);
+  }, [editions, programs]);
 
   const show = (nextType: string, nextTopic: string) => {
     setType(nextType);
@@ -97,6 +99,8 @@ export function KnowledgeSections({ hub, editions, onRead, onNavigate }: { hub: 
           ))}
         </dl>
       </section>
+
+      <CardSection kind="reports" title={text('reportsTitle')} onNavigate={onNavigate} />
 
       <section id="archive" aria-labelledby="archive-heading" className="scroll-mt-28">
         <h2 id="archive-heading" className={`${h2} mb-6`}>{text('archiveTitle')}</h2>
