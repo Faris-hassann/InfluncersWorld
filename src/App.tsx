@@ -38,6 +38,7 @@ import { fetchDetail, parseDetailPath, type ContentDetail } from './lib/content'
 import { trackPageView } from './lib/analytics';
 import { API_BASE_URL } from './lib/api';
 import { findProgram, isProgramPath, refreshHubData, useHubData } from './lib/hub-data';
+import { usePageMotion } from './lib/motion';
 import { LANGUAGE_STORAGE_KEY, LanguageProvider, useLanguage } from './lib/language';
 import { applyHead, buildHead, isKnownPath, localizeHref, splitLangPath, type Lang } from './lib/seo';
 
@@ -138,6 +139,8 @@ function AppShell({
     applyHead(buildHead(normalizedPath, language, currentDetail));
     // hubData: hub, course and research titles can change once the API has answered.
   }, [normalizedPath, language, currentDetail, hubData]);
+
+  usePageMotion(normalizedPath);
 
   useEffect(() => {
     trackPageView(currentPath, language);

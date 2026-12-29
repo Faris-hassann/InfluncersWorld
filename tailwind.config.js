@@ -3,6 +3,8 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      // Every hover and state change on the site takes 0.3s.
+      transitionDuration: { DEFAULT: '300ms' },
       fontFamily: {
         display: ['"Poppins"', '"Plus Jakarta Sans Variable"', 'sans-serif'],
         sans: ['"Plus Jakarta Sans Variable"', '"Plus Jakarta Sans"', '"Poppins"', 'sans-serif'],
