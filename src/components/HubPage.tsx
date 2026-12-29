@@ -19,6 +19,7 @@ import {
 import type { HubId } from '../content/hubs';
 import type { Editions, ReadingItem } from '../lib/editions';
 import { useHubData } from '../lib/hub-data';
+import { DirectImage } from '../lib/images';
 import { useLanguage } from '../lib/language';
 import { HubApplyForm } from './HubApplyForm';
 import { ConsultationSections, StardomSections } from './HubSections';
@@ -99,8 +100,10 @@ export function HubPage({
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         <section className="grid items-center gap-8 lg:grid-cols-12">
-          <img
+          <DirectImage
             src={hub.image}
+            fallbackSrc={hub.fallbackImage}
+            loading="eager"
             alt={t(hub.alt.en, hub.alt.ar)}
             className="h-auto w-full rounded-3xl shadow-bento lg:col-span-5"
           />

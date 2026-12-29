@@ -13,7 +13,7 @@ export function extractGoogleDriveId(url?: string | null): string | null {
   const trimmed = url.trim();
 
   // Pattern: /file/d/{id}
-  const fileDMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  const fileDMatch = trimmed.match(/\/file\/(?:u\/\d+\/)?d\/([a-zA-Z0-9_-]+)/);
   if (fileDMatch) return fileDMatch[1];
 
   // Pattern: id={id}
@@ -104,6 +104,8 @@ export function DirectImage({
       onError={handleError}
       loading="lazy"
       decoding="async"
+      // Google refuses Drive images for some page addresses (localhost, for one).
+      referrerPolicy="no-referrer"
       {...rest}
     />
   );

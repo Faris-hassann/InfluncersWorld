@@ -2,6 +2,7 @@ import { ArrowRight, CalendarDays, Check, ExternalLink, FileSpreadsheet, Graduat
 import { cardHubs, type CardKind, type Text } from '../content/hubs';
 import type { Editions } from '../lib/editions';
 import { programMeta, programPath, smallImage, useHubData, type Hub, type Program } from '../lib/hub-data';
+import { DirectImage, resolveImageUrl } from '../lib/images';
 import { useLanguage } from '../lib/language';
 import { PageHero, PillLink, type Navigate } from './PageParts';
 
@@ -22,14 +23,17 @@ function ProgramCard({ item, onNavigate }: { item: Program; onNavigate: Navigate
   const href = programPath(item);
   const meta = programMeta(item, language);
   const image = item.images[0];
+  const { fallbackImage } = useHubData().hubs.find((hub) => hub.id === cardHubs[item.kind])!;
   return (
     <a
       href={lh(href)}
       onClick={(e) => onNavigate(href, e)}
       className="group flex flex-col overflow-hidden rounded-3xl border border-[#eae4d7] bg-[#faf9f6] transition-colors hover:border-gold hover:bg-white"
     >
-      <img
+      <DirectImage
         src={smallImage(image.src)}
+        fallbackSrc={fallbackImage}
+        driveSize={800}
         alt={t(image.alt.en, image.alt.ar)}
         width={image.width ?? undefined}
         height={image.height ?? undefined}
@@ -113,8 +117,10 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
 
       <div className="mx-auto max-w-[1240px] space-y-16 px-4 py-12 sm:px-6 sm:py-16">
         <section aria-labelledby="overview-heading" className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          <img
+          <DirectImage
             src={lead.src}
+            fallbackSrc={hub.fallbackImage}
+            loading="eager"
             srcSet={smallImage(lead.src) === lead.src ? undefined : `${smallImage(lead.src)} 640w, ${lead.src} ${lead.width}w`}
             sizes="(min-width: 1024px) 480px, 100vw"
             alt={t(lead.alt.en, lead.alt.ar)}
@@ -171,9 +177,11 @@ export function ProgramPage({ item, editions, onNavigate }: { item: Program; edi
             <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
               {gallery.map((image) => (
                 <li key={image.src}>
-                  <a href={image.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl bg-charcoal">
-                    <img
+                  <a href={resolveImageUrl(image.src, 2000)} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl bg-charcoal">
+                    <DirectImage
                       src={smallImage(image.src)}
+                      fallbackSrc={hub.fallbackImage}
+                      driveSize={800}
                       alt={t(image.alt.en, image.alt.ar)}
                       width={image.width ?? undefined}
                       height={image.height ?? undefined}

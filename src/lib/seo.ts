@@ -879,7 +879,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       description: program.summary[lang],
       learningResourceType: program.badge[lang],
       url,
-      image: program.images.map((image) => abs(image.src)),
+      image: program.images.map((image) => abs(resolveImageUrl(image.src))),
       teaches: program.outline.map((entry) => entry.title[lang]),
       author: { '@id': ids.person },
       publisher: { '@id': ids.org },
@@ -894,7 +894,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       description: program.summary[lang],
       serviceType: program.badge[lang] || undefined,
       url,
-      image: program.images.map((image) => abs(image.src)),
+      image: program.images.map((image) => abs(resolveImageUrl(image.src))),
       provider: { '@id': ids.org },
     });
   }
@@ -907,7 +907,7 @@ function buildStructuredData(normalizedPath: string, lang: Lang, detail: Content
       headline: program.title[lang],
       name: program.title[lang],
       abstract: program.overview.map((text) => text[lang]).join(' '),
-      image: program.images.map((image) => abs(image.src)),
+      image: program.images.map((image) => abs(resolveImageUrl(image.src))),
       author: { '@id': ids.person },
       ...(paper && {
         inLanguage: 'en',
@@ -1037,7 +1037,7 @@ export function buildSitemap(details: ContentDetail[] = []): string {
       .map((lang) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${pageUrl(seo, lang)}" />`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(seo, 'en')}" />`)
       .join('\n');
-    const photos = images.map((image) => `\n    <image:image><image:loc>${abs(image.src)}</image:loc></image:image>`).join('');
+    const photos = images.map((image) => `\n    <image:image><image:loc>${escapeText(abs(resolveImageUrl(image.src)))}</image:loc></image:image>`).join('');
     return langs.map(
       (lang) => `  <url>
     <loc>${pageUrl(seo, lang)}</loc>
